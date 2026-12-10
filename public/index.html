@@ -80,8 +80,7 @@
     #sidebarBackdrop{transition:opacity .2s ease}
     @media(min-width:1024px){#appView.sidebar-collapsed #sidebar{width:4.65rem;padding-left:.55rem;padding-right:.55rem}#appView.sidebar-collapsed #sidebarBrandCopy,#appView.sidebar-collapsed #sideNav .nav-section-label,#appView.sidebar-collapsed #cloudStatusLabel,#appView.sidebar-collapsed #cloudStatusDetail{display:none}#appView.sidebar-collapsed #sidebarBrand{justify-content:center;padding-left:0;padding-right:0}#appView.sidebar-collapsed #sidebarBrand .brand-mark{margin-inline:auto}#appView.sidebar-collapsed #sidebar .navbtn{justify-content:center;padding-left:.5rem;padding-right:.5rem}#appView.sidebar-collapsed #sideNav .navbtn span{display:none}#appView.sidebar-collapsed #cloudStatusCard{display:flex;justify-content:center;margin-inline:0;padding:.8rem .35rem}#appView.sidebar-collapsed #cloudStatusCard>div{justify-content:center}#appView.sidebar-collapsed #cloudStatusCard #cloudStatusDot{width:.62rem;height:.62rem}#appView.sidebar-collapsed #sidebar>.h-px{margin-left:.2rem;margin-right:.2rem}}
     @media(max-width:1023px){#sidebar{width:min(19rem,86vw)}}
-    .page:not(.hidden){animation:page-enter .24s ease both}
-    @keyframes page-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    .page:not(.hidden){animation:none}
     tbody tr{transition:background-color .16s ease}tbody tr:hover{background:#faf9ff}
     #appView main>header{position:sticky;top:0;z-index:20;min-height:4.25rem;padding-top:calc(.8rem + env(safe-area-inset-top));background:#fffffff5;backdrop-filter:blur(12px)}
     #appView main>div:last-child{padding-bottom:calc(1rem + env(safe-area-inset-bottom))}
@@ -350,8 +349,7 @@
     .hero-art-book svg{width:1.65rem;height:1.65rem;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
     .hero-art-dot{position:absolute;left:15%;top:25%;width:.75rem;height:.75rem;border-radius:50%;background:#a384ec;box-shadow:0 0 0 .5rem #a384ec22}
     .hero-art-chip{position:absolute;left:16%;bottom:17%;padding:.55rem .85rem;border:1px solid #eee8f7;border-radius:999px;background:#fff;color:#6544bc;font-size:.68rem;font-weight:750;box-shadow:0 6px 15px #3526530b}
-    #appView .dashboard-stat{min-height:8.7rem;padding:1.25rem 1.35rem;border-radius:1.2rem;border-color:#e3e5ee;background:#fff;box-shadow:0 3px 10px #20223b07;animation:academy-card-arrive .65s var(--academy-ease) both}
-    #appView #stats .dashboard-stat:nth-child(2){animation-delay:.07s}#appView #stats .dashboard-stat:nth-child(3){animation-delay:.14s}#appView #stats .dashboard-stat:nth-child(4){animation-delay:.21s}
+    #appView .dashboard-stat{min-height:8.7rem;padding:1.25rem 1.35rem;border-radius:1.2rem;border-color:#e3e5ee;background:#fff;box-shadow:0 3px 10px #20223b07}
     #appView .dashboard-stat-value{margin-top:.45rem;color:#171a2b;font-family:var(--academy-serif);font-size:2.35rem;font-weight:400;letter-spacing:-.035em}
     #appView .dashboard-stat-icon{width:2.6rem;height:2.6rem;border-radius:.78rem;background:#f2edfc;color:#6b49c2}
     #appView .dashboard-stat:hover{transform:translateY(-3px);box-shadow:0 12px 24px #35265312}
@@ -378,45 +376,21 @@
     .dashboard-attention-next>span{margin:.2rem 0 .15rem}
     .dashboard-attention-next button{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.52rem .1rem;color:#3a3d4d;text-align:left;font-size:.74rem}
     .dashboard-attention-next button strong{display:flex;align-items:center;gap:.35rem;color:#6141b6;font-size:.72rem;white-space:nowrap}
-    #appView .page{view-transition-name:academia-page}
-    ::view-transition-old(academia-page){animation:academy-page-out .2s var(--academy-ease) both}
-    ::view-transition-new(academia-page){animation:academy-page-in .42s var(--academy-ease) both}
-    #loginView:not(.hidden),#appView:not(.hidden){view-transition-name:academia-auth}
-    ::view-transition-old(academia-auth){animation:academy-auth-out .24s var(--academy-ease) both}
-    ::view-transition-new(academia-auth){animation:academy-auth-in .56s var(--academy-ease) both}
-    .page.page-entering{animation:academy-page-in .42s var(--academy-ease) both}
-    .app-entering{animation:academy-auth-in .58s var(--academy-ease) both}
+    .page.page-entering{animation:academy-page-in .2s var(--academy-ease) both}
+    .app-entering{animation:academy-auth-in .24s var(--academy-ease) both}
     #loginView .login-brand-lockup{animation:academy-content-in .72s var(--academy-ease) both}
     #loginView .login-intro-main{animation:academy-content-in .86s var(--academy-ease) .08s both}
     #loginView .login-feature-grid,#loginView .login-footnote{animation:academy-content-in .75s var(--academy-ease) .22s both}
-    #page-dashboard.page-entering>.dashboard-section-kicker{animation:academy-content-in .5s var(--academy-ease) both}
-    #page-dashboard.page-entering .dashboard-hero{animation:academy-hero-arrive .72s var(--academy-ease) .05s both}
-    #page-dashboard.page-entering .dashboard-hero-copy>*{animation:academy-content-in .68s var(--academy-ease) both}
-    #page-dashboard.page-entering .dashboard-hero-copy>*:nth-child(2){animation-delay:.06s}
-    #page-dashboard.page-entering .dashboard-hero-copy>*:nth-child(3){animation-delay:.12s}
-    #page-dashboard.page-entering .dashboard-hero-copy>*:nth-child(4){animation-delay:.18s}
-    #page-dashboard.page-entering .dashboard-hero-copy>*:nth-child(5){animation-delay:.24s}
-    #page-dashboard.page-entering .dashboard-hero-art{animation:academy-art-in .8s var(--academy-ease) .1s both}
-    #page-dashboard.page-entering .dashboard-work-card{animation:academy-card-arrive .68s var(--academy-ease) both}
-    #page-dashboard.page-entering .dashboard-work-card:nth-child(2){animation-delay:.1s}
-    #page-dashboard.page-entering #stats .dashboard-stat{animation:academy-card-arrive .62s var(--academy-ease) both}
-    #page-dashboard.page-entering #stats .dashboard-stat:nth-child(2){animation-delay:.07s}
-    #page-dashboard.page-entering #stats .dashboard-stat:nth-child(3){animation-delay:.14s}
-    #page-dashboard.page-entering #stats .dashboard-stat:nth-child(4){animation-delay:.21s}
-    @keyframes academy-card-arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes academy-card-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
     @keyframes academy-content-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes academy-hero-arrive{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-    @keyframes academy-art-in{from{opacity:0;transform:translateX(14px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
     @keyframes academy-panel-arrive{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
     @keyframes academy-float{from{translate:0 -5px}to{translate:0 5px}}
-    @keyframes academy-page-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes academy-page-out{to{opacity:0;transform:translateY(-5px)}}
-    @keyframes academy-auth-in{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-    @keyframes academy-auth-out{to{opacity:0;transform:translateY(-8px) scale(.99)}}
+    @keyframes academy-page-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes academy-auth-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:900px){#loginView.login-shell{grid-template-columns:minmax(0,1fr) minmax(23rem,.95fr)}#loginView .login-intro{padding:2rem}#loginView .login-art{height:14rem}#loginView .login-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-hero{grid-template-columns:minmax(0,1fr) minmax(13rem,.7fr)}}
     @media(max-width:700px){#loginView.login-shell{display:flex;min-height:100dvh;flex-direction:column;background:linear-gradient(180deg,#171326 0%,#2d2148 27%,#715a99 42%,#d1c6e4 55%,#f5f4f9 70%)}#loginView .login-intro{display:flex;min-height:auto;padding:1.2rem 1.2rem .35rem;background:radial-gradient(ellipse at 10% 70%,#7657bd61 0,transparent 48%),linear-gradient(180deg,#171326,#30214e 70%,#503a7550)}#loginView .login-brand-mark{width:2.3rem;height:2.3rem}#loginView .login-brand-name{font-size:.95rem}#loginView .login-intro-main{margin:1.1rem 0 0;padding:0}#loginView .login-kicker{font-size:.6rem}#loginView .login-intro h1{max-width:13ch;font-size:clamp(2.35rem,10vw,3.4rem)}#loginView .login-intro-copy{max-width:32rem;margin-top:.7rem;font-size:.85rem;line-height:1.55}#loginView .login-art{width:min(100%,27rem);height:12rem;margin:.35rem auto 0}#loginView .login-art-core{width:7.2rem}#loginView .login-float-card{padding:.4rem .55rem;font-size:.67rem}#loginView .login-float-icon{width:1.7rem;height:1.7rem}#loginView .login-feature-grid{display:none}#loginView .login-footnote{display:none}#loginView .login-panel{min-height:auto;padding:.7rem 1rem 1.5rem;background:linear-gradient(180deg,#d1c6e400,#f5f4f9 20%)}#loginView .login-form.card{width:min(100%,34rem);margin:auto;padding:1.35rem;border-radius:1.15rem}#loginView .login-form-heading{margin-top:1.1rem;font-size:2rem}#loginView .login-form-subtitle{margin:.4rem 0 1.25rem;font-size:.86rem}#loginView .login-secure-note{margin-top:1.1rem}.dashboard-hero{grid-template-columns:minmax(0,1fr);min-height:auto;padding:1.4rem}.dashboard-hero-art{min-height:10rem;grid-row:1}.dashboard-hero h1{font-size:2.65rem}.dashboard-hero-copy>p:not(.dashboard-hero-eyebrow){font-size:.85rem}.dashboard-hero-date{margin-top:.7rem}.dashboard-section-kicker{margin-top:.2rem}#appView .dashboard-stat{min-height:7.4rem;padding:.9rem}.dashboard-stat-value{font-size:1.8rem!important}.dashboard-work-card{min-height:0!important;padding:1rem!important}.dashboard-action-grid{grid-template-columns:1fr}.dashboard-action-grid .dashboard-action{min-height:4.25rem;display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:.05rem .65rem;padding:.65rem .15rem;border-right:0;border-bottom:1px solid #e5e7ef}.dashboard-action-grid .dashboard-action:last-child{border-bottom:0}.dashboard-action-grid .dashboard-action-icon{grid-column:1;grid-row:1/3;margin:0}.dashboard-action-grid .dashboard-action strong{grid-column:2;grid-row:1}.dashboard-action-grid .dashboard-action small{grid-column:2;grid-row:2}.dashboard-action-grid .dashboard-action-arrow{position:static;grid-column:3;grid-row:1/3}}
     @media(max-width:400px){#loginView .login-options{font-size:.74rem}#loginView .forgot-password{font-size:.74rem}#loginView .login-form.card{padding:1.1rem}.dashboard-hero h1{font-size:2.3rem}.dashboard-section-kicker{font-size:.65rem}}
-    @media(prefers-reduced-motion:reduce){#loginView *,#appView *,#loginView *:before,#appView *:before,#loginView *:after,#appView *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+    @media(prefers-reduced-motion:reduce){#loginView *,#appView *,#loginView *:before,#appView *:before,#loginView *:after,#appView *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
@@ -732,8 +706,7 @@ function withTimeout(task,milliseconds,message){let timer;return Promise.race([P
 function transitionAuthView(showApp){
   const target=showApp?$('appView'):$('loginView'),reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const update=()=>{if(showApp){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');}else{$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');if($('recoveryDialog')?.open)$('recoveryDialog').close();}};
-  if(typeof document.startViewTransition==='function'&&!reduced){try{document.startViewTransition(update);return;}catch{}}
-  update();target.classList.add('app-entering');window.setTimeout(()=>target.classList.remove('app-entering'),650);
+  update();if(!reduced){target.classList.add('app-entering');window.setTimeout(()=>target.classList.remove('app-entering'),320);}
 }
 function loginFailureMessage(error){
   const message=String(error?.message||error||'Kesalahan tidak diketahui.');
@@ -873,7 +846,7 @@ document.addEventListener('keydown',event=>{
 document.querySelectorAll('[data-open-page]').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.openPage)));
 function showPage(page){
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const animateEntrance=()=>{if(reduced)return;const next=$('page-'+page);if(!next)return;next.classList.remove('page-entering');void next.offsetWidth;next.classList.add('page-entering');window.setTimeout(()=>next.classList.remove('page-entering'),760);};
+  const animateEntrance=()=>{if(reduced)return;const next=$('page-'+page);if(!next)return;next.classList.remove('page-entering');void next.offsetWidth;next.classList.add('page-entering');window.setTimeout(()=>next.classList.remove('page-entering'),260);};
   const perform=()=>{
     closeHeaderPopovers();currentPage=page;
     document.querySelectorAll('.page').forEach(section=>section.classList.add('hidden'));
@@ -892,7 +865,6 @@ function showPage(page){
     if(page==='notifications')loadNotifications();
     if(page==='audit')loadAudit();
   };
-  if(page!==currentPage&&typeof document.startViewTransition==='function'&&!reduced){try{document.startViewTransition(()=>{perform();animateEntrance();});return;}catch{}}
   perform();animateEntrance();
 }
 document.addEventListener('click',event=>{
