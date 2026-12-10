@@ -12,6 +12,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <title>ACADEMIA — Sistem Manajemen Akademik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&display=swap" rel="stylesheet">
   <script>window.__academiaLoginBootstrap={ready:false,error:'',fail(message){this.error=message;}};</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="window.__academiaLoginBootstrap.fail('Pustaka login Supabase gagal dimuat. Periksa koneksi internet, lalu muat ulang halaman.')"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -181,6 +184,239 @@
     /* Gunakan utility hidden milik Tailwind agar responsive classes seperti lg:flex dapat bekerja. */
     dialog{border:0;border-radius:1rem;padding:0;max-width:38rem;width:calc(100% - 2rem);max-height:calc(100dvh - 1rem);overflow:auto;box-shadow:0 20px 70px #0f172a40}
     dialog::backdrop{background:#10091c99}
+
+    /* Academia: gradasi login menyatu dengan nuansa ungu dashboard. */
+    .login-shell{background:radial-gradient(ellipse at 52% 48%,#a995dc4d 0,transparent 28%),linear-gradient(112deg,#1c1530 0%,#2b1e4b 38%,#604884 49%,#a99acb 58%,#e8e2f1 70%,#f5f6fb 82%)}
+    .login-intro{background:radial-gradient(ellipse at 18% 80%,#7f5dcf40,transparent 39%),radial-gradient(ellipse at 92% 12%,#ac8ff133,transparent 37%),linear-gradient(112deg,#17142c 0%,#21183d 56%,#493273cc 83%,#49327310 100%)}
+    .login-panel{background:radial-gradient(ellipse at 2% 50%,#8b6fc32e,transparent 37%),linear-gradient(105deg,#b9a9dc38,#f0eafa85 30%,#ffffff00 82%)}
+    .login-form{border-color:#e5ddf2;box-shadow:0 20px 60px #25154018,0 2px 8px #1b173009}
+    .login-access-badge{display:inline-flex;align-items:center;gap:.45rem;padding:.42rem .65rem;border:1px solid #e9e2fb;border-radius:999px;background:#f4f0ff;color:#5d40b3;font-size:.72rem;font-weight:700}
+    .login-access-badge svg{width:1rem;height:1rem;stroke:currentColor;stroke-width:1.8;fill:none}
+    .login-password-wrap{position:relative}
+    .login-password-wrap .field{padding-right:3.1rem}
+    .login-password-toggle{position:absolute;top:50%;right:.45rem;display:grid;width:2.2rem;height:2.2rem;place-items:center;transform:translateY(-50%);border:0;border-radius:.65rem;background:transparent;color:#68748a}
+    .login-password-toggle:hover{background:#f0eaff;color:#593aa8}
+    .login-password-toggle svg{width:1.05rem;height:1.05rem;stroke:currentColor;stroke-width:1.8;fill:none}
+    @media(max-width:700px){
+      .login-shell{display:block;min-height:100dvh;background:radial-gradient(ellipse at 50% 38%,#a995dc47,transparent 25%),linear-gradient(180deg,#1c1530 0%,#2b1e4b 27%,#745b9c 38%,#d7cce9 46%,#f1eef7 55%,#f5f6fb 67%)}
+      .login-intro{display:flex;min-height:auto;padding:1.25rem 1.25rem .75rem;background:radial-gradient(ellipse at 12% 75%,#7f5dcf3d,transparent 40%),linear-gradient(180deg,#17142c,#2b1e4b 68%,#4932734d)}
+      .login-intro-main{width:100%;margin:1.1rem 0 0;padding:0}
+      .login-intro h1{margin-top:.7rem;font-size:clamp(1.8rem,7vw,2.45rem);line-height:1.1}
+      .login-intro-copy{margin-top:.55rem;font-size:.87rem;line-height:1.55}
+      .login-art{width:min(100%,25rem);margin:.65rem auto .3rem}
+      .login-art-badge{right:0;bottom:7%;gap:.45rem;padding:.5rem .62rem;border-radius:.75rem}
+      .login-art-badge-icon{width:1.7rem;height:1.7rem}
+      .login-art-badge strong{font-size:.68rem}.login-art-badge small{font-size:.62rem}
+      .login-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+      .login-feature{padding:.5rem .55rem;font-size:.7rem}
+      .login-footnote{display:none}
+      .login-panel{min-height:auto;padding:.65rem 1rem 2rem;background:linear-gradient(180deg,#c5b6e333,#ffffff00 55%)}
+      .login-form{width:min(100%,29rem);padding:1.45rem 1.2rem;border-radius:1.1rem}
+      .login-form-heading{margin-top:1rem}
+    }
+
+    /* Panel samping yang menghubungkan menu akademik dengan identitas ACADEMIA. */
+    .sidebar-growth-card{position:relative;display:grid;grid-template-columns:2.55rem minmax(0,1fr);align-items:center;gap:.7rem;overflow:hidden;margin:0 .15rem 1rem;padding:.68rem;border:1px solid #ffffff1b;border-radius:.95rem;background:linear-gradient(130deg,#ffffff12,#ffffff06);box-shadow:inset 0 1px #ffffff0a}
+    .sidebar-growth-card:after{position:absolute;right:-1.25rem;top:-1.8rem;width:5rem;height:5rem;border:1px solid #ffffff16;border-radius:50%;box-shadow:0 0 0 12px #ffffff08;content:"";pointer-events:none}
+    .sidebar-growth-mark{position:relative;z-index:1;display:grid;width:2.55rem;height:2.55rem;place-items:center;border:1px solid #ffffff25;border-radius:.8rem;background:linear-gradient(145deg,#9d7cf0,#6245b7);color:#fff;box-shadow:0 7px 18px #10081d45}
+    .sidebar-growth-mark svg{width:1.35rem;height:1.35rem;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .sidebar-growth-copy{position:relative;z-index:1;min-width:0}
+    .sidebar-growth-copy strong{display:block;color:#fff;font-size:.73rem;line-height:1.25}
+    .sidebar-growth-copy small{display:block;margin-top:.2rem;color:#c8c0dc;font-size:.64rem;line-height:1.35}
+    @media(min-width:1024px){#appView.sidebar-collapsed .sidebar-growth-card{display:none}}
+
+    /* Ikon kanan atas dan panel ringkas untuk Notifikasi, Audit Trail, dan akun. */
+    .topbar-popover-wrap,.admin-profile-wrap{position:relative;flex:none}
+    .topbar-icon-btn{position:relative;display:grid;width:2.55rem;height:2.55rem;flex:none;place-items:center;border:1px solid #e2e5ee;border-radius:.82rem;background:#fff;color:#68748b;box-shadow:0 1px 3px #0f172a08}
+    .topbar-icon-btn:hover,.topbar-icon-btn[aria-expanded="true"]{border-color:#d5c8f3;background:#f6f2ff;color:#593aa8;transform:translateY(-1px)}
+    .topbar-icon-btn svg{width:1.12rem;height:1.12rem;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .topbar-icon-btn .topbar-notice-dot{position:absolute;top:.43rem;right:.43rem;width:.45rem;height:.45rem;border:1.5px solid white;border-radius:50%;background:#d85169}
+    .topbar-popover{position:absolute;top:calc(100% + .65rem);right:0;z-index:80;width:min(22rem,calc(100vw - 1.25rem));padding:.9rem;border:1px solid #e6e1f0;border-radius:1rem;background:#fff;color:#191d30;box-shadow:0 18px 48px #20153a24;animation:popover-in .18s cubic-bezier(.22,1,.36,1) both}
+    .topbar-popover[hidden]{display:none}
+    @keyframes popover-in{from{opacity:0;transform:translateY(-5px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .popover-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.1rem .1rem .7rem;border-bottom:1px solid #eef0f5}
+    .popover-heading strong{display:block;font-size:.9rem;font-weight:750;color:#20153a}
+    .popover-heading small{display:block;margin-top:.12rem;color:#758099;font-size:.7rem}
+    .popover-heading-icon{display:grid;width:2rem;height:2rem;place-items:center;border-radius:.68rem;background:#f0eaff;color:#593aa8}
+    .popover-heading-icon svg{width:1rem;height:1rem;stroke:currentColor;stroke-width:1.8;fill:none}
+    .popover-items{max-height:min(15rem,48dvh);overflow:auto}
+    .popover-item{display:block;padding:.72rem .15rem;border-bottom:1px solid #f0f1f5}
+    .popover-item:last-child{border-bottom:0}
+    .popover-item strong{display:block;color:#29243a;font-size:.75rem;line-height:1.35}
+    .popover-item p{margin:.2rem 0 0;color:#68748b;font-size:.7rem;line-height:1.45}
+    .popover-item small{display:block;margin-top:.3rem;color:#9aa3b3;font-size:.65rem}
+    .popover-empty{padding:1rem .15rem;color:#768198;font-size:.74rem;line-height:1.5}
+    .popover-footer{display:flex;width:100%;align-items:center;justify-content:center;gap:.4rem;margin-top:.25rem;padding:.65rem .4rem .15rem;border:0;border-top:1px solid #eef0f5;background:transparent;color:#5d40b3;font-size:.73rem;font-weight:700}
+    .popover-footer:hover{color:#402982;gap:.58rem}
+    .admin-identity{cursor:pointer}
+    .admin-chevron{width:.85rem;height:.85rem;flex:none;color:#8a8499;transition:transform .18s ease}
+    .admin-identity[aria-expanded="true"] .admin-chevron{transform:rotate(180deg)}
+    .profile-popover-person{display:flex;align-items:center;gap:.7rem;padding:.85rem .15rem;border-bottom:1px solid #eef0f5}
+    .profile-popover-avatar{display:grid;width:2.65rem;height:2.65rem;flex:none;place-items:center;border-radius:50%;background:linear-gradient(145deg,#8b68e3,#593aa8);color:#fff;box-shadow:0 5px 13px #6d4cc329}
+    .profile-popover-avatar svg{width:1.28rem;height:1.28rem;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .profile-popover-person strong{display:block;color:#20153a;font-size:.82rem}
+    .profile-popover-person small{display:block;margin-top:.15rem;color:#707a90;font-size:.7rem}
+    .profile-popover-status{display:flex;align-items:center;gap:.45rem;padding:.72rem .1rem .1rem;color:#65728a;font-size:.7rem}
+    .profile-popover-status i{width:.45rem;height:.45rem;border-radius:50%;background:#22b98a;box-shadow:0 0 0 .2rem #22b98a1c}
+    @media(max-width:640px){.topbar-popover{right:0}.topbar-icon-btn{width:2.45rem;height:2.45rem}.header-tools{gap:.38rem}}
+    @media(max-width:400px){.admin-identity{gap:.35rem;padding:.18rem .5rem .18rem .2rem}.admin-chevron{display:none}.topbar-icon-btn{width:2.35rem;height:2.35rem}}
+    /* ACADEMIA editorial system: keep the existing violet identity, add warm depth and paced motion. */
+    #loginView,#appView{--academy-serif:"Gloock",Georgia,serif;--academy-sans:"Figtree",Inter,"Segoe UI",sans-serif;--academy-ease:cubic-bezier(.22,1,.36,1);font-family:var(--academy-sans)}
+    #loginView.login-shell{grid-template-columns:minmax(0,1.12fr) minmax(25rem,.88fr);gap:0;overflow:hidden;background:radial-gradient(ellipse at 69% 45%,#8b74b64d 0,transparent 26%),linear-gradient(112deg,#151126 0%,#211735 28%,#382655 49%,#69558e 66%,#b4a9c9 82%,#e3dfe9 100%)}
+    #loginView .login-intro{padding:clamp(2rem,4.5vw,5rem);background:radial-gradient(ellipse at 18% 80%,#7657bd5c 0,transparent 38%),radial-gradient(ellipse at 90% 8%,#c4a9f130 0,transparent 35%),linear-gradient(112deg,#151126 0%,#241a3b 61%,#42315fbd 86%,#59447700 100%)}
+    #loginView .login-panel{min-width:0;padding:clamp(1rem,3vw,3.2rem);background:linear-gradient(110deg,#6a588c00 0%,#b4a9c929 40%,#e6e2ed66 100%)}
+    #loginView .login-form.card{width:min(100%,39rem);padding:clamp(1.5rem,3.2vw,3.3rem);border:1px solid #ffffff19;border-radius:1.45rem;background:linear-gradient(145deg,#211d2bfa,#191722fa);color:#fff4e6;box-shadow:0 28px 90px #110d1e52,0 1px #ffffff0b inset;backdrop-filter:blur(18px);animation:academy-card-arrive .8s var(--academy-ease) both}
+    #loginView .login-access-badge{padding:.47rem .8rem;border:1px solid #c8affb26;border-radius:999px;background:#a37ce51c;color:#aa8bf5;font-size:.78rem;font-weight:700}
+    #loginView .login-form-heading{margin:1.65rem 0 0;color:#fff4e6;font-family:var(--academy-serif);font-size:clamp(2.15rem,3vw,2.85rem);font-weight:400;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+    #loginView .login-form-subtitle{margin:.55rem 0 2rem;color:#c5bdd3;font-size:.98rem;line-height:1.55}
+    #loginView .login-label{display:block;margin:1.05rem 0 .48rem;color:#fff4e6;font-size:.85rem;font-weight:650}
+    #loginView .login-input-row{display:flex;align-items:center;gap:.8rem;min-height:3.6rem;padding:0 .95rem;border:1px solid #ffffff20;border-radius:1rem;background:#ffffff06;color:#bdb3ce;transition:border-color .2s var(--academy-ease),background .2s var(--academy-ease),box-shadow .2s var(--academy-ease)}
+    #loginView .login-input-row:focus-within{border-color:#a88af4a6;background:#ffffff0b;box-shadow:0 0 0 3px #9e7be51b}
+    #loginView .login-input-row>svg{width:1.2rem;height:1.2rem;flex:none;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    #loginView .login-input-row input{width:100%;min-width:0;height:3.4rem;border:0;outline:0;background:transparent;color:#fff4e6;font:500 .95rem var(--academy-sans)}
+    #loginView .login-input-row input::placeholder{color:#9188a1}
+    #loginView .login-password-wrap{margin-bottom:0;padding-right:.45rem}
+    #loginView .login-password-toggle{position:static;width:2.15rem;height:2.15rem;flex:none;transform:none;color:#bdb3ce}
+    #loginView .login-password-toggle:hover{background:#ffffff12;color:#fff4e6}
+    #loginView .login-password-toggle svg{width:1.2rem;height:1.2rem;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    #loginView .login-options{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:1.05rem 0 1.4rem;color:#c5bdd3;font-size:.82rem}
+    #loginView .remember-option{display:flex;align-items:center;gap:.55rem;cursor:pointer}
+    #loginView .remember-option input{width:1.05rem;height:1.05rem;accent-color:#8e68e7}
+    #loginView .forgot-password{padding:.25rem 0;color:#a887f2;font-size:.82rem;font-weight:650}
+    #loginView .forgot-password:hover{color:#d0bfff;text-decoration:underline;text-underline-offset:3px}
+    #loginView .login-form .btn.primary{display:flex;align-items:center;justify-content:center;gap:.65rem;min-height:3.65rem;border:0;border-radius:1rem;background:linear-gradient(110deg,#9169e5,#7450cd);color:#fff;box-shadow:0 12px 28px #6842b835;font:700 .95rem var(--academy-sans);transition:transform .22s var(--academy-ease),filter .22s ease,box-shadow .22s ease}
+    #loginView .login-form .btn.primary:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 17px 34px #6842b84a}
+    #loginView .login-form .btn.primary svg{width:1.1rem;height:1.1rem;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    #loginView .login-form-divider{height:1px;margin:1.4rem 0;background:#ffffff19}
+    #loginView .login-registration-note{margin:0;color:#c5bdd3;font-size:.78rem;line-height:1.55}
+    #loginView .login-secure-note{display:flex;align-items:center;justify-content:center;gap:.45rem;margin:1.75rem 0 0;color:#cabfe0;font-size:.77rem}
+    #loginView .login-secure-note i{width:.42rem;height:.42rem;border-radius:50%;background:#4dd6a4;box-shadow:0 0 0 .22rem #4dd6a420}
+    #loginView .login-form-error{color:#ffb5be!important}
+    #loginView .login-notice{color:#a7f3d0}
+    #loginView .login-intro h1{max-width:12ch;margin-top:1.05rem;font-family:var(--academy-serif);font-size:clamp(3.1rem,5.4vw,5.2rem);font-weight:400;letter-spacing:-.045em;line-height:.93;text-wrap:balance}
+    #loginView .login-intro h1 em{color:#cdb9ff;font-style:normal}
+    #loginView .login-kicker{gap:.65rem;padding:0;border:0;background:none;color:#d9cefa;font-size:.77rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    #loginView .login-kicker:before{display:none}
+    #loginView .login-kicker svg{width:1.3rem;height:1.3rem;stroke:currentColor;stroke-width:1.4;fill:none}
+    #loginView .login-intro-copy{max-width:35rem;margin-top:1.1rem;color:#e0d9f0;font-size:clamp(.98rem,1.3vw,1.12rem);line-height:1.75}
+    #loginView .login-art{position:relative;width:min(100%,40rem);height:clamp(13rem,23vw,19rem);margin:1rem auto .15rem;filter:none}
+    #loginView .login-art-core{position:absolute;left:50%;top:53%;z-index:2;display:grid;width:clamp(8rem,12vw,11rem);aspect-ratio:1;place-items:center;border:1px solid #ffffff35;border-radius:30%;background:linear-gradient(145deg,#d9cdfa3d,#af9cd737);box-shadow:0 24px 55px #0c071b45,inset 0 1px #ffffff3d;transform:translate(-50%,-50%) rotate(-5deg);animation:academy-float 5s ease-in-out infinite alternate}
+    #loginView .login-art-core svg{width:2rem;height:2rem;stroke:#f2eaff;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    #loginView .login-orbit{position:absolute;left:50%;top:53%;width:90%;height:78%;border:1px solid #eee6ff25;border-radius:50%;transform:translate(-50%,-50%) rotate(-9deg)}
+    #loginView .login-orbit-b{width:72%;height:112%;transform:translate(-50%,-50%) rotate(56deg)}
+    #loginView .login-float-card{position:absolute;z-index:3;display:flex;align-items:center;gap:.55rem;padding:.55rem .72rem;border:1px solid #ffffff40;border-radius:.85rem;background:#fff4e625;color:#fff4e6;box-shadow:0 12px 24px #10091e38;backdrop-filter:blur(8px);font-size:.78rem;animation:academy-float 4.4s ease-in-out infinite alternate}
+    #loginView .login-float-icon{display:grid;width:2.1rem;height:2.1rem;place-items:center;border-radius:.65rem;background:#fff4e624;color:#dfd2ff}
+    #loginView .login-float-icon svg{width:1.2rem;height:1.2rem;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    #loginView .login-float-students{left:3%;top:10%}#loginView .login-float-grades{right:2%;top:18%;animation-delay:-1.2s}#loginView .login-float-attendance{right:8%;bottom:5%;animation-delay:-2.1s}
+    #loginView .login-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+    #loginView .login-feature{justify-content:flex-start;gap:.55rem;padding:.4rem 0;border:0;background:transparent;color:#e5def4;font-size:.78rem}
+    #loginView .login-feature-icon{width:1.25rem;height:1.25rem;border:0;background:transparent;color:#d7c8ff}
+    #loginView .login-feature-icon svg{width:1.15rem;height:1.15rem}
+    #loginView .login-footnote{display:flex;align-items:center;gap:.55rem;color:#d6cbea;font-size:.78rem}
+    #loginView .login-footnote span{color:#e2d6ff;font-size:1rem}
+    #loginView .login-panel{animation:academy-panel-arrive .75s var(--academy-ease) both}
+    .sidebar-growth-card{display:block;min-height:9.7rem;margin:0 .15rem 1.2rem;padding:.9rem;overflow:hidden;border:1px solid #ffffff2c;border-radius:1rem;background:radial-gradient(circle at 78% 12%,#d3c1ff54 0 .25rem,transparent .3rem),radial-gradient(ellipse at 100% 100%,#9870ed 0,#6742aa 58%,#39265f 100%);box-shadow:inset 0 1px #ffffff16,0 12px 25px #10081d24}
+    .sidebar-growth-eyebrow{position:relative;z-index:2;display:block;color:#ded2f6;font-size:.57rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .sidebar-growth-mark{position:absolute;top:1.7rem;right:1rem;z-index:2;width:3.2rem;height:3.2rem;border:1px solid #ffffff50;border-radius:.8rem;background:linear-gradient(145deg,#fff4e6ed,#e9e2ffdc);color:#6943bf;box-shadow:0 10px 22px #24154442;transform:rotate(-8deg)}
+    .sidebar-growth-mark svg{width:1.6rem;height:1.6rem}
+    .sidebar-growth-copy{position:absolute;left:.9rem;bottom:.9rem;z-index:2}
+    .sidebar-growth-copy strong{font-family:var(--academy-serif);font-size:1.45rem;font-weight:400;line-height:.98;letter-spacing:-.025em}
+    .sidebar-growth-orbit{position:absolute;right:2.3rem;top:4.15rem;color:#e5d7ff;font-size:.9rem}
+    .sidebar-growth-card:after{right:35%;top:-1.9rem;width:8rem;height:8rem;border-color:#ffffff23;box-shadow:0 0 0 12px #ffffff0a,0 0 0 26px #ffffff07}
+    .dashboard-section-kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .8rem;color:#806fa1;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .dashboard-section-kicker svg{width:1rem;height:1rem;fill:#8f62df}
+    .dashboard-kicker-third{margin:1.65rem 0 .8rem}
+    .dashboard-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(16rem,.85fr);min-height:17rem;overflow:hidden;margin-bottom:1.35rem;padding:clamp(1.6rem,3vw,2.8rem);border:1px solid #e2d9f3;border-radius:1.35rem;background:radial-gradient(ellipse at 85% 50%,#ded2f94d 0,transparent 35%),linear-gradient(112deg,#fff 0%,#fbf9ff 48%,#f1ebff 100%);box-shadow:0 12px 36px #30245308}
+    .dashboard-hero:before{position:absolute;right:27%;top:-65%;width:25rem;height:25rem;border:1px solid #8c70d71c;border-radius:50%;box-shadow:0 0 0 1.3rem #8c70d70a,0 0 0 2.6rem #8c70d708;content:"";pointer-events:none}
+    .dashboard-hero-copy{position:relative;z-index:2;align-self:center;max-width:42rem}
+    .dashboard-hero-eyebrow{display:flex;align-items:center;gap:.6rem;margin:0 0 .7rem;color:#6844c0;font-size:.72rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .dashboard-hero-eyebrow svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.5}
+    .dashboard-hero h1{margin:0;color:#171a2b;font-family:var(--academy-serif);font-size:clamp(2.8rem,4.4vw,4.2rem);font-weight:400;letter-spacing:-.045em;line-height:.94;text-wrap:balance}
+    .dashboard-hero h1 span{color:#6844c0}
+    .dashboard-hero-copy>p:not(.dashboard-hero-eyebrow){max-width:40rem;margin:.8rem 0 0;color:#64748b;font-size:.94rem;line-height:1.6}
+    .dashboard-hero-link{display:inline-flex;align-items:center;gap:.65rem;margin-top:1rem;padding:.2rem 0 .35rem;border-bottom:1px solid #6947bd6e;color:#5f3fba;font-size:.89rem;font-weight:750}
+    .dashboard-hero-link svg,.dashboard-action-arrow svg,.dashboard-attention-next svg{width:1.1rem;height:1.1rem;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--academy-ease)}
+    .dashboard-hero-link:hover svg,.dashboard-action:hover .dashboard-action-arrow svg,.dashboard-attention-next button:hover svg{transform:translateX(4px)}
+    .dashboard-hero-date{display:flex;align-items:center;gap:.6rem;margin-top:1rem;color:#7a718a;font-size:.73rem}
+    .dashboard-hero-date .dashboard-date-icon{width:1.9rem;height:1.9rem;background:#f0ebfb}
+    .dashboard-hero-date .dashboard-date-icon svg{width:1rem;height:1rem}
+    .dashboard-hero-art{position:relative;min-height:13rem;align-self:stretch}
+    .hero-art-orbit{position:absolute;left:50%;top:52%;width:min(92%,24rem);height:76%;border:1px solid #9679df25;border-radius:50%;transform:translate(-50%,-50%) rotate(-9deg)}
+    .hero-art-orbit-two{width:76%;height:104%;transform:translate(-50%,-50%) rotate(48deg)}
+    .hero-art-paper{position:absolute;left:51%;top:49%;display:flex;width:8.4rem;height:10rem;flex-direction:column;gap:.85rem;padding:2.25rem 1.25rem;border:1px solid #eee8f8;border-radius:1rem;background:#fff;box-shadow:0 20px 35px #5440801d;transform:translate(-50%,-50%) rotate(8deg)}
+    .hero-art-paper:before{position:absolute;inset:.65rem auto .65rem -.85rem;width:100%;border-radius:1rem;background:#d8cdf4;content:"";z-index:-1;transform:rotate(-10deg)}
+    .hero-art-paper span{display:block;width:88%;height:.35rem;border-radius:999px;background:#ddd4f1}.hero-art-paper span:nth-child(2){width:68%}.hero-art-paper span:nth-child(3){width:78%}
+    .hero-art-book{position:absolute;left:67%;top:59%;display:grid;width:5.1rem;height:4rem;place-items:center;border:1px solid #e5dcf6;border-radius:1rem;background:linear-gradient(145deg,#fff,#f0eaff);color:#7250c8;box-shadow:0 15px 24px #48307e25;transform:rotate(7deg);animation:academy-float 4.6s ease-in-out infinite alternate}
+    .hero-art-book svg{width:1.65rem;height:1.65rem;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .hero-art-dot{position:absolute;left:15%;top:25%;width:.75rem;height:.75rem;border-radius:50%;background:#a384ec;box-shadow:0 0 0 .5rem #a384ec22}
+    .hero-art-chip{position:absolute;left:16%;bottom:17%;padding:.55rem .85rem;border:1px solid #eee8f7;border-radius:999px;background:#fff;color:#6544bc;font-size:.68rem;font-weight:750;box-shadow:0 6px 15px #3526530b}
+    #appView .dashboard-stat{min-height:8.7rem;padding:1.25rem 1.35rem;border-radius:1.2rem;border-color:#e3e5ee;background:#fff;box-shadow:0 3px 10px #20223b07;animation:academy-card-arrive .65s var(--academy-ease) both}
+    #appView #stats .dashboard-stat:nth-child(2){animation-delay:.07s}#appView #stats .dashboard-stat:nth-child(3){animation-delay:.14s}#appView #stats .dashboard-stat:nth-child(4){animation-delay:.21s}
+    #appView .dashboard-stat-value{margin-top:.45rem;color:#171a2b;font-family:var(--academy-serif);font-size:2.35rem;font-weight:400;letter-spacing:-.035em}
+    #appView .dashboard-stat-icon{width:2.6rem;height:2.6rem;border-radius:.78rem;background:#f2edfc;color:#6b49c2}
+    #appView .dashboard-stat:hover{transform:translateY(-3px);box-shadow:0 12px 24px #35265312}
+    #appView .dashboard-work-grid{align-items:stretch}
+    #appView .dashboard-work-card{min-height:18rem;padding:1.2rem 1.35rem;border-radius:1.2rem;border-color:#e2e5ee;background:#fff;box-shadow:0 3px 10px #20223b07}
+    .dashboard-panel-heading{padding-bottom:.95rem;border-bottom:1px solid #e6e8ef}
+    .dashboard-panel-heading h2{color:#191d30;font-size:1.05rem;font-weight:750}
+    .dashboard-panel-heading p{font-size:.76rem}
+    .dashboard-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.9rem}
+    #appView .dashboard-action{position:relative;display:flex;min-height:8.8rem;flex-direction:column;align-items:flex-start;gap:.35rem;padding:1rem;border:0;border-right:1px solid #e5e7ef;border-radius:0;background:#fff;box-shadow:none}
+    #appView .dashboard-action:last-child{border-right:0}
+    #appView .dashboard-action:hover{border-color:#e5e7ef;background:#fbfaff;color:#432b78}
+    #appView .dashboard-action-icon{width:2.3rem;height:2.3rem;margin-bottom:.15rem;border-radius:.72rem;background:#f1edfb;color:#6b49c2}
+    #appView .dashboard-action strong{font-size:.84rem;color:#202238}
+    #appView .dashboard-action small{color:#748097;font-size:.74rem;font-weight:400}
+    .dashboard-action-arrow{position:absolute;right:1rem;bottom:.5rem;color:#7551cd}
+    #appView .dashboard-attention-card{padding-bottom:.7rem}
+    .dashboard-attention-list{display:grid;gap:.55rem;padding:.85rem 0}
+    #appView .dashboard-attention-item{display:flex;min-height:4.4rem;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem .85rem;border:1px solid #ffd5d9;border-radius:.9rem;background:#fff4f5;color:#202238}
+    #appView .dashboard-attention-item:hover{border-color:#f5aeb7;background:#fff0f2}
+    .dashboard-attention-copy{min-width:0}.dashboard-attention-copy strong{display:block;overflow:hidden;font-size:.82rem;text-overflow:ellipsis;white-space:nowrap}.dashboard-attention-copy small{display:block;margin-top:.25rem;color:#a84e5a;font-size:.71rem}
+    .dashboard-attention-score{flex:none;color:#d3455b;font-family:var(--academy-serif);font-size:1.8rem;line-height:1}
+    .dashboard-attention-next{display:grid;gap:.15rem;padding-top:.55rem;border-top:1px solid #e6e8ef}
+    .dashboard-attention-next>span{margin:.2rem 0 .15rem}
+    .dashboard-attention-next button{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.52rem .1rem;color:#3a3d4d;text-align:left;font-size:.74rem}
+    .dashboard-attention-next button strong{display:flex;align-items:center;gap:.35rem;color:#6141b6;font-size:.72rem;white-space:nowrap}
+    #appView .page{view-transition-name:academia-page}
+    ::view-transition-old(academia-page){animation:academy-page-out .2s var(--academy-ease) both}
+    ::view-transition-new(academia-page){animation:academy-page-in .42s var(--academy-ease) both}
+    #loginView:not(.hidden),#appView:not(.hidden){view-transition-name:academia-auth}
+    ::view-transition-old(academia-auth){animation:academy-auth-out .24s var(--academy-ease) both}
+    ::view-transition-new(academia-auth){animation:academy-auth-in .56s var(--academy-ease) both}
+    .page.page-entering{animation:academy-page-in .42s var(--academy-ease) both}
+    .app-entering{animation:academy-auth-in .58s var(--academy-ease) both}
+    #loginView .login-brand-lockup{animation:academy-content-in .72s var(--academy-ease) both}
+    #loginView .login-intro-main{animation:academy-content-in .86s var(--academy-ease) .08s both}
+    #loginView .login-feature-grid,#loginView .login-footnote{animation:academy-content-in .75s var(--academy-ease) .22s both}
+    #page-dashboard.page-entering>.dashboard-section-kicker{animation:academy-content-in .5s var(--academy-ease) both}
+    #page-dashboard.page-entering .dashboard-hero{animation:academy-hero-arrive .72s var(--academy-ease) .05s both}
+    #page-dashboard.page-entering .dashboard-hero-copy>*{animation:academy-content-in .68s var(--academy-ease) both}
+    #page-dashboard.page-entering .dashboard-hero-copy>*:nth-child(2){animation-delay:.06s}
+    #page-dashboard.page-entering .dashboard-hero-copy>*:nth-child(3){animation-delay:.12s}
+    #page-dashboard.page-entering .dashboard-hero-copy>*:nth-child(4){animation-delay:.18s}
+    #page-dashboard.page-entering .dashboard-hero-copy>*:nth-child(5){animation-delay:.24s}
+    #page-dashboard.page-entering .dashboard-hero-art{animation:academy-art-in .8s var(--academy-ease) .1s both}
+    #page-dashboard.page-entering .dashboard-work-card{animation:academy-card-arrive .68s var(--academy-ease) both}
+    #page-dashboard.page-entering .dashboard-work-card:nth-child(2){animation-delay:.1s}
+    #page-dashboard.page-entering #stats .dashboard-stat{animation:academy-card-arrive .62s var(--academy-ease) both}
+    #page-dashboard.page-entering #stats .dashboard-stat:nth-child(2){animation-delay:.07s}
+    #page-dashboard.page-entering #stats .dashboard-stat:nth-child(3){animation-delay:.14s}
+    #page-dashboard.page-entering #stats .dashboard-stat:nth-child(4){animation-delay:.21s}
+    @keyframes academy-card-arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes academy-content-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes academy-hero-arrive{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes academy-art-in{from{opacity:0;transform:translateX(14px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
+    @keyframes academy-panel-arrive{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes academy-float{from{translate:0 -5px}to{translate:0 5px}}
+    @keyframes academy-page-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes academy-page-out{to{opacity:0;transform:translateY(-5px)}}
+    @keyframes academy-auth-in{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes academy-auth-out{to{opacity:0;transform:translateY(-8px) scale(.99)}}
+    @media(max-width:900px){#loginView.login-shell{grid-template-columns:minmax(0,1fr) minmax(23rem,.95fr)}#loginView .login-intro{padding:2rem}#loginView .login-art{height:14rem}#loginView .login-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-hero{grid-template-columns:minmax(0,1fr) minmax(13rem,.7fr)}}
+    @media(max-width:700px){#loginView.login-shell{display:flex;min-height:100dvh;flex-direction:column;background:linear-gradient(180deg,#171326 0%,#2d2148 27%,#715a99 42%,#d1c6e4 55%,#f5f4f9 70%)}#loginView .login-intro{display:flex;min-height:auto;padding:1.2rem 1.2rem .35rem;background:radial-gradient(ellipse at 10% 70%,#7657bd61 0,transparent 48%),linear-gradient(180deg,#171326,#30214e 70%,#503a7550)}#loginView .login-brand-mark{width:2.3rem;height:2.3rem}#loginView .login-brand-name{font-size:.95rem}#loginView .login-intro-main{margin:1.1rem 0 0;padding:0}#loginView .login-kicker{font-size:.6rem}#loginView .login-intro h1{max-width:13ch;font-size:clamp(2.35rem,10vw,3.4rem)}#loginView .login-intro-copy{max-width:32rem;margin-top:.7rem;font-size:.85rem;line-height:1.55}#loginView .login-art{width:min(100%,27rem);height:12rem;margin:.35rem auto 0}#loginView .login-art-core{width:7.2rem}#loginView .login-float-card{padding:.4rem .55rem;font-size:.67rem}#loginView .login-float-icon{width:1.7rem;height:1.7rem}#loginView .login-feature-grid{display:none}#loginView .login-footnote{display:none}#loginView .login-panel{min-height:auto;padding:.7rem 1rem 1.5rem;background:linear-gradient(180deg,#d1c6e400,#f5f4f9 20%)}#loginView .login-form.card{width:min(100%,34rem);margin:auto;padding:1.35rem;border-radius:1.15rem}#loginView .login-form-heading{margin-top:1.1rem;font-size:2rem}#loginView .login-form-subtitle{margin:.4rem 0 1.25rem;font-size:.86rem}#loginView .login-secure-note{margin-top:1.1rem}.dashboard-hero{grid-template-columns:minmax(0,1fr);min-height:auto;padding:1.4rem}.dashboard-hero-art{min-height:10rem;grid-row:1}.dashboard-hero h1{font-size:2.65rem}.dashboard-hero-copy>p:not(.dashboard-hero-eyebrow){font-size:.85rem}.dashboard-hero-date{margin-top:.7rem}.dashboard-section-kicker{margin-top:.2rem}#appView .dashboard-stat{min-height:7.4rem;padding:.9rem}.dashboard-stat-value{font-size:1.8rem!important}.dashboard-work-card{min-height:0!important;padding:1rem!important}.dashboard-action-grid{grid-template-columns:1fr}.dashboard-action-grid .dashboard-action{min-height:4.25rem;display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:.05rem .65rem;padding:.65rem .15rem;border-right:0;border-bottom:1px solid #e5e7ef}.dashboard-action-grid .dashboard-action:last-child{border-bottom:0}.dashboard-action-grid .dashboard-action-icon{grid-column:1;grid-row:1/3;margin:0}.dashboard-action-grid .dashboard-action strong{grid-column:2;grid-row:1}.dashboard-action-grid .dashboard-action small{grid-column:2;grid-row:2}.dashboard-action-grid .dashboard-action-arrow{position:static;grid-column:3;grid-row:1/3}}
+    @media(max-width:400px){#loginView .login-options{font-size:.74rem}#loginView .forgot-password{font-size:.74rem}#loginView .login-form.card{padding:1.1rem}.dashboard-hero h1{font-size:2.3rem}.dashboard-section-kicker{font-size:.65rem}}
+    @media(prefers-reduced-motion:reduce){#loginView *,#appView *,#loginView *:before,#appView *:before,#loginView *:after,#appView *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}::view-transition-old(*),::view-transition-new(*){animation:none!important}}
   </style>
 </head>
 <body>
@@ -188,31 +424,10 @@
   <section class="login-intro" aria-label="Tentang ACADEMIA">
     <div class="login-brand-lockup"><span class="login-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 12 3l9 3.5v11L12 21l-9-3.5z"/><path d="M3 6.5 12 10l9-3.5M12 10v11M7.5 8.2v8M16.5 8.2v8"/></svg></span><span><span class="login-brand-name block">ACADEMIA</span><span class="login-brand-caption block">Ruang kerja akademik</span></span></div>
     <div class="login-intro-main">
-      <span class="login-kicker">Satu ruang untuk kegiatan akademik</span>
-      <h1>Urusan akademik sekolah, lebih tertata.</h1>
-      <p class="login-intro-copy">Kelola data siswa, nilai, kehadiran, dan bahan pembelajaran dari satu ruang kerja yang praktis.</p>
-      <div class="login-art" aria-hidden="true">
-        <svg viewBox="0 0 640 326" role="presentation">
-          <defs><linearGradient id="loginArtBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#c5b4ff" stop-opacity=".08"/></linearGradient><linearGradient id="loginArtLine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#9b78f0"/><stop offset="1" stop-color="#5b3da5"/></linearGradient></defs>
-          <rect x="12" y="12" width="616" height="302" rx="28" fill="url(#loginArtBg)" stroke="#fff" stroke-opacity=".22"/>
-          <rect x="32" y="32" width="132" height="262" rx="20" fill="#19152e" fill-opacity=".82" stroke="#fff" stroke-opacity=".1"/>
-          <circle cx="56" cy="59" r="11" fill="#8a67df"/><path d="M50 58l6-3 6 3v7l-6 2-6-2z" fill="none" stroke="#fff" stroke-width="1.2"/>
-          <rect x="76" y="53" width="58" height="5" rx="2.5" fill="#fff" fill-opacity=".9"/><rect x="76" y="63" width="40" height="4" rx="2" fill="#d8ccf6" fill-opacity=".65"/>
-          <rect x="48" y="94" width="100" height="28" rx="9" fill="#8d69e4" fill-opacity=".35"/><rect x="58" y="104" width="15" height="8" rx="2" fill="#d9c9ff"/><rect x="80" y="105" width="52" height="6" rx="3" fill="#fff" fill-opacity=".9"/>
-          <g fill="#fff" fill-opacity=".62"><rect x="59" y="143" width="14" height="14" rx="4"/><rect x="80" y="147" width="53" height="5" rx="2.5"/><rect x="59" y="177" width="14" height="14" rx="4"/><rect x="80" y="181" width="48" height="5" rx="2.5"/><rect x="59" y="211" width="14" height="14" rx="4"/><rect x="80" y="215" width="58" height="5" rx="2.5"/></g>
-          <rect x="178" y="32" width="430" height="262" rx="20" fill="#fbfaff"/>
-          <text x="202" y="63" fill="#29213c" font-size="15" font-weight="700" font-family="Inter,Arial,sans-serif">Ringkasan Akademik</text><text x="202" y="81" fill="#8a8499" font-size="9" font-family="Inter,Arial,sans-serif">Semua informasi penting dalam satu tampilan</text>
-          <rect x="202" y="97" width="116" height="58" rx="11" fill="#fff" stroke="#ece8f4"/><rect x="330" y="97" width="116" height="58" rx="11" fill="#fff" stroke="#ece8f4"/><rect x="458" y="97" width="126" height="58" rx="11" fill="#fff" stroke="#ece8f4"/>
-          <g fill="#89839b" font-size="8" font-family="Inter,Arial,sans-serif"><text x="214" y="115">Data siswa</text><text x="342" y="115">Nilai akademik</text><text x="470" y="115">Kehadiran</text></g>
-          <g fill="#30234d"><rect x="214" y="124" width="47" height="5" rx="2.5"/><rect x="342" y="124" width="56" height="5" rx="2.5"/><rect x="470" y="124" width="51" height="5" rx="2.5"/></g>
-          <g fill="#8a69db"><circle cx="294" cy="126" r="8"/><circle cx="422" cy="126" r="8"/><circle cx="561" cy="126" r="8"/></g>
-          <rect x="202" y="169" width="382" height="105" rx="12" fill="#fff" stroke="#ece8f4"/><text x="216" y="190" fill="#463b5d" font-size="9" font-weight="700" font-family="Inter,Arial,sans-serif">Aktivitas pembelajaran</text>
-          <g stroke="#f0edf5" stroke-width="1"><path d="M216 210h354M216 230h354M216 250h354"/></g>
-          <path d="M218 251c32-4 37-25 67-18s43 9 65-8 35 3 58-6 33 8 55-8 42-7 64-22 31-1 47-9" fill="none" stroke="url(#loginArtLine)" stroke-width="4" stroke-linecap="round"/><path d="M218 251c32-4 37-25 67-18s43 9 65-8 35 3 58-6 33 8 55-8 42-7 64-22 31-1 47-9v56H218z" fill="#8c69df" fill-opacity=".1"/>
-          <circle cx="574" cy="180" r="18" fill="#eee8ff"/><path d="m566 180 5 5 10-11" fill="none" stroke="#704fc2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div class="login-art-badge"><span class="login-art-badge-icon">✓</span><span><strong>Semua lebih terarah</strong><small>Data akademik dalam satu ruang</small></span></div>
-      </div>
+      <span class="login-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2ZM19 16l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/></svg>Ruang akademik digital</span>
+      <h1>Semua urusan akademik,<br><em>lebih terarah.</em></h1>
+      <p class="login-intro-copy">Kelola data siswa, nilai, dan kehadiran dalam satu ruang kerja yang rapi—agar lebih banyak waktu untuk mendampingi proses belajar.</p>
+      <div class="login-art" aria-hidden="true"><span class="login-orbit login-orbit-a"></span><span class="login-orbit login-orbit-b"></span><div class="login-art-core"><svg viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M3 5.5v14A2.5 2.5 0 0 1 5.5 17H20M8 7h8M8 11h8M8 14h5"/></svg></div><div class="login-float-card login-float-students"><span class="login-float-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.5A4.5 4.5 0 0 1 8 14h2a4.5 4.5 0 0 1 4.5 4.5V20M16 5.5a3 3 0 0 1 0 5.8M17 14h1a3 3 0 0 1 3 3v3"/></svg></span><strong>Data siswa</strong></div><div class="login-float-card login-float-grades"><span class="login-float-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-6"/><path d="M17 7h3v3"/></svg></span><strong>Manajemen nilai</strong></div><div class="login-float-card login-float-attendance"><span class="login-float-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 15l2.5 2.5L16 12"/></svg></span><strong>Absensi kelas</strong></div></div>
       <div class="login-feature-grid">
         <div class="login-feature"><span class="login-feature-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.5A4.5 4.5 0 0 1 8 14h2a4.5 4.5 0 0 1 4.5 4.5V20M16 5.5a3 3 0 0 1 0 5.8M17 14h1a3 3 0 0 1 3 3v3"/></svg></span><span>Data siswa</span></div>
         <div class="login-feature"><span class="login-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-6"/><path d="M17 7h3v3"/></svg></span><span>Nilai</span></div>
@@ -220,27 +435,32 @@
         <div class="login-feature"><span class="login-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22zM4 4.5v15A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 11h8"/></svg></span><span>Bahan ajar</span></div>
       </div>
     </div>
-    <div class="login-footnote">ACADEMIA · Ruang kerja akademik sekolah</div>
+      <div class="login-footnote"><span>✓</span>Data tersusun rapi <span>✓</span>Akses praktis <span>✓</span>Terhubung ke cloud</div>
   </section>
   <section class="login-panel">
     <form id="loginForm" class="login-form card" onsubmit="event.preventDefault()">
-      <div class="flex items-center justify-between gap-3"><div class="text-2xl font-extrabold" style="color:#432477">ACADEMIA</div><button type="button" class="btn soft hidden" data-install-app>Pasang Aplikasi</button></div><h2 class="login-form-heading">Selamat datang kembali</h2><p class="login-form-subtitle">Masuk dengan akun yang telah terdaftar.</p>
-      <label class="block text-sm font-semibold mb-1">Email</label><input id="loginEmail" class="field mb-4" type="email" autocomplete="username" required placeholder="nama@sekolah.sch.id">
-      <label class="block text-sm font-semibold mb-1">Kata sandi</label><input id="loginPassword" class="field mb-5" type="password" autocomplete="current-password" required placeholder="Kata sandi akun">
-      <button class="btn primary w-full" type="submit">MASUK</button>
+      <div class="flex items-center justify-between gap-3"><span class="login-access-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.8-2.8 8-7 10-4.2-2-7-5.2-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Akses administrator</span><button type="button" class="btn soft hidden" data-install-app>Pasang Aplikasi</button></div><h2 class="login-form-heading">Selamat datang kembali</h2><p class="login-form-subtitle">Masuk untuk melanjutkan pengelolaan akademik sekolah.</p>
+      <label class="login-label" for="loginEmail">Email</label><div class="login-input-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><input id="loginEmail" type="email" autocomplete="username" required placeholder="nama@sekolah.sch.id"></div>
+      <label class="login-label" for="loginPassword">Kata sandi</label><div class="login-input-row login-password-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi"><button class="login-password-toggle" data-login-password-toggle type="button" aria-label="Tampilkan kata sandi" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="login-options"><label class="remember-option"><input id="rememberEmail" type="checkbox"><span>Ingat email saya</span></label><button id="forgotPasswordBtn" type="button" class="forgot-password">Lupa kata sandi?</button></div>
+      <button class="btn primary w-full" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/></svg>Masuk ke Academia</button>
       <p id="loginError" class="login-form-error text-sm text-red-600 mt-3"></p>
+      <p id="loginNotice" class="login-notice hidden text-sm mt-3" aria-live="polite"></p>
       <p id="installStatus" class="hidden text-xs mt-3" aria-live="polite"></p>
-      <p class="text-xs muted mt-5">Akun dibuat oleh Administrator. Pendaftaran publik tidak tersedia.</p>
+      <div class="login-form-divider"></div><p class="login-registration-note">Akun dibuat oleh administrator sekolah. Pendaftaran publik tidak tersedia.</p><p class="login-secure-note"><i></i>Privasi akun terjaga · Akses aman</p>
     </form>
   </section>
 </div>
+
+<dialog id="recoveryDialog" class="recovery-dialog"><form id="recoveryForm" class="p-6" onsubmit="event.preventDefault()"><div class="flex justify-between items-center gap-3 mb-4"><div><p class="login-access-badge inline-flex">Pemulihan akun</p><h2 class="font-bold text-xl mt-3">Buat kata sandi baru</h2></div><button type="button" class="text-xl" data-close="recoveryDialog" aria-label="Tutup">×</button></div><p class="muted text-sm mb-4">Tautan pemulihan berhasil dibuka. Buat kata sandi baru untuk akun ACADEMIA Anda.</p><label class="block text-sm font-semibold mb-1" for="recoveryPassword">Kata sandi baru</label><input id="recoveryPassword" class="field mb-3" type="password" minlength="8" autocomplete="new-password" required placeholder="Minimal 8 karakter"><label class="block text-sm font-semibold mb-1" for="recoveryPasswordConfirm">Ulangi kata sandi</label><input id="recoveryPasswordConfirm" class="field" type="password" minlength="8" autocomplete="new-password" required placeholder="Ketik ulang kata sandi"><p id="recoveryError" class="text-sm text-red-600 mt-3" aria-live="polite"></p><div class="flex justify-end gap-2 mt-5"><button type="button" class="btn soft" data-close="recoveryDialog">Batal</button><button id="recoverySubmitBtn" type="submit" class="btn primary">Simpan kata sandi</button></div></form></dialog>
 
 <div id="appView" class="hidden min-h-screen">
   <div class="flex min-h-screen">
     <div id="sidebarBackdrop" class="fixed inset-0 z-30 hidden bg-slate-900/50 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
     <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-40 flex w-60 -translate-x-full flex-col p-4 text-white transition-transform duration-200 xl:w-64 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
-      <div id="sidebarBrand" class="flex items-center gap-3 px-2 pt-3 pb-2"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11.2v5.3c3.4 2.5 7.6 2.5 11 0v-5.3M21.5 9v6"/></svg></div><div id="sidebarBrandCopy" class="min-w-0 flex-1"><div class="text-lg font-extrabold tracking-wide leading-tight">ACADEMIA</div><div class="text-[.65rem] text-slate-300 mt-1">Ruang akademik</div></div></div>
+      <div id="sidebarBrand" class="flex items-center gap-3 px-2 pt-3 pb-2"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11.2v5.3c3.4 2.5 7.6 2.5 11 0v-5.3M21.5 9v6"/></svg></div><div id="sidebarBrandCopy" class="min-w-0 flex-1"><div class="text-lg font-extrabold tracking-wide leading-tight">ACADEMIA</div><div class="text-[.65rem] text-slate-300 mt-1">Belajar. Bertumbuh.</div></div></div>
       <div class="h-px bg-white/10 mx-2 my-4"></div>
+      <div class="sidebar-growth-card"><span class="sidebar-growth-eyebrow">Ruang untuk bertumbuh</span><span class="sidebar-growth-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M3 5.5v14A2.5 2.5 0 0 1 5.5 17H20M8 7h8M8 11h8M8 14h5"/></svg></span><span class="sidebar-growth-copy"><strong>Ilmu hari ini,<br>bekal esok.</strong></span><span class="sidebar-growth-orbit" aria-hidden="true">✦</span></div>
       <nav id="sideNav" class="flex-1 overflow-y-auto pb-3">
         <div class="nav-section-label">Akademik</div>
         <div class="space-y-1">
@@ -258,30 +478,58 @@
           <button type="button" class="navbtn" data-page="learning-docs" data-icon="book" data-label="Perangkat Pembelajaran"></button>
           <button type="button" class="navbtn" data-page="interactive" data-icon="game" data-label="Ruang Interaktif"></button>
         </div>
-        <div class="nav-section-label mt-2">Sistem</div>
-        <div class="space-y-1">
-          <button type="button" class="navbtn" data-page="notifications" data-icon="bell" data-label="Notifikasi"></button>
-          <button type="button" class="navbtn" data-page="audit" data-icon="history" data-label="Audit Trail"></button>
-        </div>
       </nav>
       <div id="cloudStatusCard" class="mt-3 mx-1 rounded-lg border border-white/10 bg-white/[.04] px-3 py-2.5"><div class="flex items-center gap-2"><span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="cloudStatusLabel" class="text-xs font-semibold text-white/90">Terhubung ke Cloud</span></div><div id="cloudStatusDetail" class="text-[.67rem] text-slate-300 mt-1.5 pl-4">Data tersinkron ke Supabase</div></div>
     </aside>
     <main class="flex-1 min-w-0">
       <header class="bg-white border-b border-slate-200 px-4 md:px-7 py-3 flex justify-between items-center gap-3">
         <div class="header-identity flex min-w-0 flex-1 items-center gap-3"><button id="openSidebarBtn" type="button" class="btn soft !p-2" aria-label="Kecilkan sidebar" aria-controls="sidebar" aria-expanded="true" title="Kecilkan sidebar"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="header-copy min-w-0"><div class="header-breadcrumb"><span>ACADEMIA</span><span aria-hidden="true">/</span><strong id="breadcrumbPage">Ringkasan</strong></div><div id="pageTitle" class="font-bold text-lg leading-tight mt-1">Ringkasan Akademik</div></div></div>
-        <div class="header-tools shrink-0 flex-none"><button id="globalSearchToggleBtn" type="button" class="global-search-toggle hidden btn soft !p-2" aria-label="Buka pencarian"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><div id="globalSearchWrap" class="global-search-wrap"><label class="global-search" for="globalSearchInput"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="globalSearchInput" type="search" autocomplete="off" placeholder="Cari siswa / menu…" aria-label="Cari siswa atau menu" aria-controls="globalSearchResults" aria-expanded="false"><kbd>Ctrl K</kbd></label><div id="globalSearchResults" class="global-search-results hidden" role="listbox"></div></div><div class="academic-term"><span>TA</span><span id="headerAcademicYear">2026/2027</span><span aria-hidden="true">·</span><span id="headerAcademicSemester">Ganjil</span></div><button type="button" class="btn primary hidden" data-install-app>Pasang</button><div class="admin-identity" aria-label="Administrator"><span class="role-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.8-2.8 8-7 10-4.2-2-7-5.2-7-10V6l7-3Z"/><circle cx="12" cy="9" r="2.2"/><path d="M8.5 16a3.5 3.5 0 0 1 7 0"/></svg></span><span class="admin-identity-copy"><span id="userLine">Administrator</span></span></div><button id="logoutBtn" class="btn soft">Keluar</button></div>
+        <div class="header-tools shrink-0 flex-none"><button id="globalSearchToggleBtn" type="button" class="global-search-toggle hidden btn soft !p-2" aria-label="Buka pencarian"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><div id="globalSearchWrap" class="global-search-wrap"><label class="global-search" for="globalSearchInput"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="globalSearchInput" type="search" autocomplete="off" placeholder="Cari siswa / menu…" aria-label="Cari siswa atau menu" aria-controls="globalSearchResults" aria-expanded="false"><kbd>Ctrl K</kbd></label><div id="globalSearchResults" class="global-search-results hidden" role="listbox"></div></div><div class="topbar-popover-wrap">
+  <button id="notificationToggleBtn" type="button" class="topbar-icon-btn" aria-label="Notifikasi" aria-controls="notificationPopover" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+  </button>
+  <section id="notificationPopover" class="topbar-popover hidden" aria-label="Notifikasi terbaru">
+    <div class="popover-heading"><div><strong>Notifikasi</strong><small>Pembaruan kegiatan akademik</small></div><span class="popover-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span></div>
+    <div id="headerNotificationsList" class="popover-items"><div class="popover-empty">Notifikasi akan muncul di sini.</div></div>
+    <button class="popover-footer" type="button" data-open-page="notifications">Lihat semua notifikasi →</button>
+  </section>
+</div>
+<div class="topbar-popover-wrap">
+  <button id="auditToggleBtn" type="button" class="topbar-icon-btn" aria-label="Audit Trail" aria-controls="auditPopover" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+  </button>
+  <section id="auditPopover" class="topbar-popover hidden" aria-label="Aktivitas terbaru">
+    <div class="popover-heading"><div><strong>Audit Trail</strong><small>Jejak perubahan aktivitas</small></div><span class="popover-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span></div>
+    <div id="headerAuditList" class="popover-items"><div class="popover-empty">Aktivitas terbaru akan muncul di sini.</div></div>
+    <button class="popover-footer" type="button" data-open-page="audit">Buka Audit Trail →</button>
+  </section>
+</div><div class="academic-term"><span>TA</span><span id="headerAcademicYear">2026/2027</span><span aria-hidden="true">·</span><span id="headerAcademicSemester">Ganjil</span></div><button type="button" class="btn primary hidden" data-install-app>Pasang</button><div class="admin-profile-wrap">
+  <button id="adminProfileBtn" type="button" class="admin-identity" aria-label="Profil Administrator" aria-controls="adminProfilePopover" aria-expanded="false">
+    <span class="role-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.8-2.8 8-7 10-4.2-2-7-5.2-7-10V6l7-3Z"/><circle cx="12" cy="9" r="2.2"/><path d="M8.5 16a3.5 3.5 0 0 1 7 0"/></svg></span>
+    <span class="admin-identity-copy"><span id="userLine">Administrator</span></span>
+    <svg class="admin-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <section id="adminProfilePopover" class="topbar-popover hidden" aria-label="Identitas akun">
+    <div class="popover-heading"><div><strong>Akun yang masuk</strong><small>Profil pengguna ACADEMIA</small></div><span class="popover-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0M19 4l1 1 2-2"/></svg></span></div>
+    <div class="profile-popover-person"><span class="profile-popover-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span><span><strong id="profilePopoverName">Administrator</strong><small id="profilePopoverRole">Pengelola akademik</small></span></div>
+    <div class="profile-popover-status"><i aria-hidden="true"></i>Akun aktif dan terhubung</div>
+  </section>
+</div>
+<button id="logoutBtn" class="btn soft">Keluar</button></div>
       </header>
       <div class="p-4 md:p-7 xl:p-8 max-w-none mx-auto">
         <section id="page-dashboard" class="page">
-          <div class="dashboard-welcome flex flex-wrap justify-between items-end gap-4 mb-5"><div><p class="text-xs font-bold uppercase tracking-[.12em] text-violet-700 mb-1">Ringkasan akademik</p><h1 class="text-2xl font-bold">Selamat datang di ACADEMIA</h1><p class="muted text-sm mt-1">Kelola kegiatan akademik sekolah dengan lebih mudah dan terarah.</p></div><div class="hidden sm:flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm muted"><span class="dashboard-date-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span id="dashboardTodayDate">Memuat tanggal…</span></div></div>
+          <div class="dashboard-section-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2Z"/></svg>01&nbsp; Ikhtisar Sekolah</div>
+          <section class="dashboard-hero"><div class="dashboard-hero-copy"><p class="dashboard-hero-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Z"/></svg>Ruang kerja akademik</p><h1>Selamat datang<br>di <span>ACADEMIA</span></h1><p>Kelola kegiatan sekolah dengan lebih mudah. Mulai dari absensi hari ini, lalu lanjutkan ke nilai dan perkembangan siswa.</p><button type="button" class="dashboard-hero-link" data-dashboard-action="attendance">Mulai dari Absensi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button><div class="dashboard-hero-date"><span class="dashboard-date-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span id="dashboardTodayDate">Memuat tanggal…</span></div></div><div class="dashboard-hero-art" aria-hidden="true"><span class="hero-art-orbit hero-art-orbit-one"></span><span class="hero-art-orbit hero-art-orbit-two"></span><div class="hero-art-paper"><span></span><span></span><span></span></div><div class="hero-art-book"><svg viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M3 5.5v14A2.5 2.5 0 0 1 5.5 17H20"/></svg></div><span class="hero-art-dot"></span><span class="hero-art-chip">Ruang belajar</span></div></section>
           <div id="stats" class="grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4"></div>
-          <div class="grid xl:grid-cols-[1.6fr_1fr] gap-4 mt-4">
-            <section class="card p-4 md:p-5"><div class="mb-3"><h2 class="font-bold">Aksi Cepat Guru</h2><p class="muted text-sm mt-1">Alur kerja harian yang paling sering digunakan.</p></div><div class="grid sm:grid-cols-3 gap-2.5"><button type="button" class="dashboard-action" data-dashboard-action="attendance"><span class="dashboard-action-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 16l2 2 4-4"/></svg></span><span><strong class="block">Input Absensi</strong><small class="muted font-normal">Catat kehadiran kelas</small></span></button><button type="button" class="dashboard-action" data-dashboard-action="grades"><span class="dashboard-action-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/><path d="m16 16 4-4 2 2-4 4-3 1Z"/></svg></span><span><strong class="block">Entri Nilai</strong><small class="muted font-normal">Lanjutkan penilaian</small></span></button><button type="button" class="dashboard-action" data-dashboard-action="students"><span class="dashboard-action-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M3 21v-2a6 6 0 0 1 12 0v2M19 8v6M16 11h6"/></svg></span><span><strong class="block">Direktori Siswa</strong><small class="muted font-normal">Cari data per kelas</small></span></button></div></section>
-            <section class="card p-4 md:p-5"><div class="mb-3"><h2 class="font-bold">Perhatian Khusus</h2><p class="muted text-sm mt-1">Siswa dengan Nilai Akhir di bawah KKM 75 pada periode terpilih.</p></div><div id="dashboardAttentionList" class="space-y-2"><p class="muted text-sm py-3">Memuat ringkasan nilai…</p></div></section>
+          <div class="dashboard-section-kicker dashboard-kicker-third"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2Z"/></svg>02&nbsp; Alur Kerja Harian</div>
+          <div class="grid xl:grid-cols-[1.6fr_1fr] gap-4 dashboard-work-grid">
+            <section class="card dashboard-work-card"><div class="dashboard-panel-heading"><div><h2>Aksi cepat guru</h2><p class="muted text-sm mt-1">Buka pekerjaan yang paling sering digunakan</p></div></div><div class="dashboard-action-grid"><button type="button" class="dashboard-action" data-dashboard-action="attendance"><span class="dashboard-action-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 16l2 2 4-4"/></svg></span><strong>Input Absensi</strong><small>Catat kehadiran pertemuan</small><span class="dashboard-action-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button><button type="button" class="dashboard-action" data-dashboard-action="grades"><span class="dashboard-action-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/><path d="m16 16 4-4 2 2-4 4-3 1Z"/></svg></span><strong>Entri Nilai</strong><small>Kelola nilai dan legger</small><span class="dashboard-action-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button><button type="button" class="dashboard-action" data-dashboard-action="students"><span class="dashboard-action-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M3 21v-2a6 6 0 0 1 12 0v2M19 8v6M16 11h6"/></svg></span><strong>Direktori Siswa</strong><small>Cari dan saring per rombel</small><span class="dashboard-action-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button></div></section>
+            <section class="card dashboard-work-card dashboard-attention-card"><div class="dashboard-panel-heading"><div><h2>Perlu perhatian</h2><p class="muted text-sm mt-1">Tindak lanjut akademik yang disarankan</p></div></div><div id="dashboardAttentionList" class="dashboard-attention-list"><p class="muted text-sm py-3">Memuat ringkasan nilai…</p></div><div class="dashboard-attention-next"><span class="muted text-xs">Langkah berikutnya</span><button type="button" data-dashboard-action="grades"><span>Periksa komponen nilai</span><strong>Buka Nilai <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></strong></button><button type="button" data-dashboard-action="attendance"><span>Rekap kehadiran kelas</span><strong>Lihat Absensi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></strong></button></div></section>
           </div>
           <div class="grid xl:grid-cols-2 gap-4 mt-4">
             <section class="card p-4 md:p-5"><div class="flex flex-wrap justify-between items-start gap-2 mb-2"><div><h2 class="font-bold">Tren Kehadiran</h2><p class="muted text-sm mt-1">Persentase hadir per hari selama 7 hari terakhir.</p></div><span class="pill">7 hari</span></div><div id="dashboardAttendanceTrend" aria-live="polite"><p class="muted text-sm py-6 text-center">Memuat tren kehadiran…</p></div></section>
-            <section class="card p-4 md:p-5"><div class="flex flex-wrap justify-between items-center gap-3 mb-2"><div><h2 class="font-bold">Aktivitas Terbaru</h2><p class="muted text-sm mt-1">Perubahan terkini di ACADEMIA.</p></div><button type="button" class="btn soft" data-dashboard-action="audit">Lihat Riwayat →</button></div><div id="dashboardActivityList" class="divide-y divide-slate-100"><p class="muted text-sm py-3">Memuat aktivitas…</p></div></section>
+            <section class="card p-4 md:p-5"><div class="flex flex-wrap justify-between items-center gap-3 mb-2"><div><h2 class="font-bold">Aktivitas Terbaru</h2><p class="muted text-sm mt-1">Perubahan terkini di ACADEMIA.</p></div><button type="button" class="btn soft" data-dashboard-action="audit">Lihat Riwayat <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button></div><div id="dashboardActivityList" class="divide-y divide-slate-100"><p class="muted text-sm py-3">Memuat aktivitas…</p></div></section>
           </div>
         </section>
 
@@ -481,6 +729,12 @@ const db = window.supabase?.createClient?window.supabase.createClient(SUPABASE_U
 const $ = id => document.getElementById(id);
 let currentUser=null, profile=null, students=[], classes=[], subjects=[], components=[], interactiveTopics=[], activeInteractiveTopicId=null, gradeLedgerRows=[], attendanceSessions=[], editingAttendanceSessionId=null, currentPage='dashboard', realtimeChannel=null, lastReport=[], rosterPhotoUrl=null, editingComponentId=null, selectedSubjectId=null, deferredInstallPrompt=null;
 function withTimeout(task,milliseconds,message){let timer;return Promise.race([Promise.resolve(task),new Promise((_,reject)=>{timer=window.setTimeout(()=>reject(new Error(message)),milliseconds);})]).finally(()=>window.clearTimeout(timer));}
+function transitionAuthView(showApp){
+  const target=showApp?$('appView'):$('loginView'),reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const update=()=>{if(showApp){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');}else{$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');if($('recoveryDialog')?.open)$('recoveryDialog').close();}};
+  if(typeof document.startViewTransition==='function'&&!reduced){try{document.startViewTransition(update);return;}catch{}}
+  update();target.classList.add('app-entering');window.setTimeout(()=>target.classList.remove('app-entering'),650);
+}
 function loginFailureMessage(error){
   const message=String(error?.message||error||'Kesalahan tidak diketahui.');
   if(/invalid login credentials/i.test(message))return 'Email atau kata sandi tidak cocok. Periksa kembali lalu coba lagi.';
@@ -488,6 +742,8 @@ function loginFailureMessage(error){
   return 'Login gagal: '+message;
 }
 const loginForm=$('loginForm');
+const rememberEmailInput=$('rememberEmail');
+try{const rememberedEmail=localStorage.getItem('academiaRememberedEmail');if(rememberedEmail){$('loginEmail').value=rememberedEmail;rememberEmailInput.checked=true;}}catch{}
 if(loginForm){
   loginForm.addEventListener('submit',async event=>{
     event.preventDefault();
@@ -499,15 +755,49 @@ if(loginForm){
       const result=await withTimeout(db.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value}),20000,'Waktu tunggu login habis. Periksa koneksi internet dan coba lagi.');
       if(result.error)throw result.error;
       if(!result.data?.user)throw new Error('Akun tidak menerima tanggapan dari server. Coba muat ulang halaman.');
+      try{if(rememberEmailInput?.checked)localStorage.setItem('academiaRememberedEmail',$('loginEmail').value.trim());else localStorage.removeItem('academiaRememberedEmail');}catch{}
       await startApp(result.data.user);
     }catch(error){
       if(errorBox)errorBox.textContent=loginFailureMessage(error);
       console.error('Login ACADEMIA gagal:',error);
     }finally{
-      if(submitButton){submitButton.disabled=false;submitButton.textContent='MASUK';}
+      if(submitButton){submitButton.disabled=false;submitButton.textContent='Masuk ke Academia';}
     }
   });
   window.__academiaLoginBootstrap.ready=true;
+}
+const forgotPasswordBtn=$('forgotPasswordBtn');
+forgotPasswordBtn?.addEventListener('click',async()=>{
+  const email=$('loginEmail').value.trim(),errorBox=$('loginError'),notice=$('loginNotice');
+  if(errorBox)errorBox.textContent='';if(notice){notice.textContent='';notice.classList.add('hidden');}
+  if(!email){if(errorBox)errorBox.textContent='Masukkan email terlebih dahulu, lalu pilih “Lupa kata sandi?”';$('loginEmail').focus();return;}
+  if(!db){if(errorBox)errorBox.textContent='Layanan pemulihan belum tersambung. Periksa koneksi lalu muat ulang halaman.';return;}
+  forgotPasswordBtn.disabled=true;forgotPasswordBtn.textContent='Mengirim tautan…';
+  try{const {error}=await withTimeout(db.auth.resetPasswordForEmail(email,{redirectTo:new URL('./',window.location.href).href}),20000,'Waktu pengiriman tautan habis. Periksa koneksi lalu coba lagi.');if(error)throw error;if(notice){notice.textContent='Jika email terdaftar, tautan pemulihan akan segera dikirim. Periksa kotak masuk Anda.';notice.classList.remove('hidden');}}
+  catch(error){if(errorBox)errorBox.textContent=loginFailureMessage(error);}
+  finally{forgotPasswordBtn.disabled=false;forgotPasswordBtn.textContent='Lupa kata sandi?';}
+});
+const recoveryForm=$('recoveryForm');
+recoveryForm?.addEventListener('submit',async event=>{
+  event.preventDefault();const errorBox=$('recoveryError'),button=$('recoverySubmitBtn'),password=$('recoveryPassword').value,confirmation=$('recoveryPasswordConfirm').value;
+  if(password!==confirmation){errorBox.textContent='Konfirmasi kata sandi belum sama.';$('recoveryPasswordConfirm').focus();return;}
+  if(!db){errorBox.textContent='Layanan akun belum tersambung. Coba muat ulang halaman.';return;}
+  button.disabled=true;button.textContent='Menyimpan…';errorBox.textContent='';
+  try{const {error}=await withTimeout(db.auth.updateUser({password}),20000,'Waktu tunggu menyimpan kata sandi habis.');if(error)throw error;await db.auth.signOut();$('recoveryDialog').close();$('loginNotice').textContent='Kata sandi berhasil diubah. Silakan masuk dengan kata sandi baru.';$('loginNotice').classList.remove('hidden');$('loginPassword').value='';}
+  catch(error){errorBox.textContent=loginFailureMessage(error);}
+  finally{button.disabled=false;button.textContent='Simpan kata sandi';}
+});
+const loginPasswordToggle=document.querySelector('[data-login-password-toggle]');
+if(loginPasswordToggle){
+  loginPasswordToggle.addEventListener('click',()=>{
+    const password=$('loginPassword'),show=password.type==='password';
+    password.type=show?'text':'password';
+    loginPasswordToggle.setAttribute('aria-pressed',String(show));
+    loginPasswordToggle.setAttribute('aria-label',show?'Sembunyikan kata sandi':'Tampilkan kata sandi');
+    loginPasswordToggle.innerHTML=show
+      ?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/></svg>'
+      :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  });
 }
 const installButtons=[...document.querySelectorAll('[data-install-app]')];
 const setInstallStatus=(message,type='info')=>{const status=$('installStatus');if(!status)return;status.textContent=message||'';status.classList.toggle('hidden',!message);status.classList.remove('status-message','status-message--info','status-message--success','status-message--warning','status-message--error');if(message){status.classList.add('status-message',`status-message--${['info','success','warning','error'].includes(type)?type:'info'}`);status.setAttribute('role',type==='error'?'alert':'status');}};
@@ -562,26 +852,48 @@ function alertBox(message,type='info'){
   while(container.children.length>4)container.firstElementChild.remove();
   window.setTimeout(()=>{toast.classList.add('toast-leave');window.setTimeout(()=>toast.remove(),220);},3800);
 }
+const headerPopoverEntries=[
+  {button:$('notificationToggleBtn'),panel:$('notificationPopover'),onOpen:()=>loadNotifications()},
+  {button:$('auditToggleBtn'),panel:$('auditPopover'),onOpen:()=>loadAudit()},
+  {button:$('adminProfileBtn'),panel:$('adminProfilePopover')}
+].filter(entry=>entry.button&&entry.panel);
+function closeHeaderPopovers(){
+  headerPopoverEntries.forEach(entry=>{entry.panel.classList.add('hidden');entry.button.setAttribute('aria-expanded','false');});
+}
+headerPopoverEntries.forEach(entry=>entry.button.addEventListener('click',()=>{
+  const open=entry.panel.classList.contains('hidden');closeHeaderPopovers();
+  if(open){entry.panel.classList.remove('hidden');entry.button.setAttribute('aria-expanded','true');entry.onOpen?.();}
+}));
+document.addEventListener('click',event=>{if(!event.target.closest('.topbar-popover-wrap,.admin-profile-wrap'))closeHeaderPopovers();});
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape')return;
+  const active=headerPopoverEntries.find(entry=>entry.button.getAttribute('aria-expanded')==='true');
+  if(active){closeHeaderPopovers();active.button.focus();}
+});
+document.querySelectorAll('[data-open-page]').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.openPage)));
 function showPage(page){
-  currentPage=page;
-  document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
-  $('page-'+page)?.classList.remove('hidden');
-  const pageLabels={dashboard:'Ringkasan',students:'Data Siswa',classes:'Manajemen Kelas',grades:'Manajemen Nilai','soal-uh':'Bank Soal','soal-osn':'Kumpulan Soal OSN','learning-docs':'Perangkat Pembelajaran',interactive:'Ruang Interaktif',attendance:'Absensi Pertemuan',reports:'Laporan Akademik',notifications:'Notifikasi',audit:'Audit Trail'};
-  $('breadcrumbPage').textContent=pageLabels[page]||page;
-  $('pageTitle').textContent=page==='dashboard'?'Ringkasan Akademik':pageLabels[page]||page;
-  document.querySelectorAll('.navbtn[data-page]').forEach(button=>{
-    const active=button.dataset.page===page;button.classList.toggle('active',active);
-    if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
-  });
-  closeSidebar();
-  if(page==='dashboard')loadDashboard();
-  if(page==='students')renderStudents();
-  if(page==='classes'){renderClasses();renderSubjects();}
-  if(page==='grades'){prepareGrades();loadGradeLedger();}
-  if(page==='interactive')loadInteractiveTopics();
-  if(page==='attendance'){prepareAttendance();loadAttendanceSessions();}
-  if(page==='notifications')loadNotifications();
-  if(page==='audit')loadAudit();
+  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const animateEntrance=()=>{if(reduced)return;const next=$('page-'+page);if(!next)return;next.classList.remove('page-entering');void next.offsetWidth;next.classList.add('page-entering');window.setTimeout(()=>next.classList.remove('page-entering'),760);};
+  const perform=()=>{
+    closeHeaderPopovers();currentPage=page;
+    document.querySelectorAll('.page').forEach(section=>section.classList.add('hidden'));
+    $('page-'+page)?.classList.remove('hidden');
+    const pageLabels={dashboard:'Ringkasan',students:'Data Siswa',classes:'Manajemen Kelas',grades:'Manajemen Nilai','soal-uh':'Bank Soal','soal-osn':'Kumpulan Soal OSN','learning-docs':'Perangkat Pembelajaran',interactive:'Ruang Interaktif',attendance:'Absensi Pertemuan',reports:'Laporan Akademik',notifications:'Notifikasi',audit:'Audit Trail'};
+    $('breadcrumbPage').textContent=pageLabels[page]||page;
+    $('pageTitle').textContent=page==='dashboard'?'Ringkasan Akademik':pageLabels[page]||page;
+    document.querySelectorAll('.navbtn[data-page]').forEach(button=>{const active=button.dataset.page===page;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
+    closeSidebar();
+    if(page==='dashboard')loadDashboard();
+    if(page==='students')renderStudents();
+    if(page==='classes'){renderClasses();renderSubjects();}
+    if(page==='grades'){prepareGrades();loadGradeLedger();}
+    if(page==='interactive')loadInteractiveTopics();
+    if(page==='attendance'){prepareAttendance();loadAttendanceSessions();}
+    if(page==='notifications')loadNotifications();
+    if(page==='audit')loadAudit();
+  };
+  if(page!==currentPage&&typeof document.startViewTransition==='function'&&!reduced){try{document.startViewTransition(()=>{perform();animateEntrance();});return;}catch{}}
+  perform();animateEntrance();
 }
 document.addEventListener('click',event=>{
   const button=event.target.closest('.navbtn[data-page]');
@@ -716,7 +1028,8 @@ $('interactiveTopicForm').addEventListener('submit',async event=>{
 if(db){
   $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();});
   db.auth.onAuthStateChange(async(event,session)=>{
-    if(event==='SIGNED_OUT'){currentUser=null;profile=null;$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');}
+    if(event==='SIGNED_OUT'){currentUser=null;profile=null;transitionAuthView(false);}
+    if(event==='PASSWORD_RECOVERY'){const dialog=$('recoveryDialog');if(dialog&&!dialog.open)dialog.showModal?.();}
   });
 }
 async function startApp(user){
@@ -732,8 +1045,11 @@ async function startApp(user){
   }
   if(!p.is_active){void db.auth.signOut().catch(()=>{});$('loginError').textContent='Akun ini dinonaktifkan. Hubungi administrator.';return;}
   profile=p;
-  $('userLine').textContent=String(p.role||'pengguna').replace(/_/g,' ').replace(/\b[a-z]/g,letter=>letter.toUpperCase());
-  $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');
+  const roleLabel=String(p.role||'pengguna').replace(/_/g,' ').replace(/\b[a-z]/g,letter=>letter.toUpperCase());
+  $('userLine').textContent=roleLabel;
+  $('profilePopoverName').textContent=String(p.full_name||p.display_name||roleLabel);
+  $('profilePopoverRole').textContent=roleLabel==='Administrator'?'Pengelola akademik':'Pengguna ACADEMIA';
+  transitionAuthView(true);
   await loadMasterData(); await loadStudents(); showPage('dashboard'); subscribeRealtime();
 }
 async function loadMasterData(){
@@ -1401,7 +1717,7 @@ async function loadDashboard(){
   const metrics=[
     {label:'Total Siswa Aktif',value:activeStudents.length,note:`${classes.filter(item=>item.is_active).length} rombongan belajar aktif`,icon:'<path d="M2.5 9 12 4l9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11.2v5.3c3.4 2.5 7.6 2.5 11 0v-5.3M21.5 9v6"/>',tone:'',lead:true},
     {label:'Tingkat Kehadiran',value:attendanceRate===null?'—':`${attendanceRate.toFixed(1)}%`,note:attendanceError?'Data absensi belum dapat dimuat.':attendanceCount?`${attendanceCount} catatan · 30 hari terakhir`:'Belum ada absensi 30 hari terakhir',icon:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18m-13 5 2.5 2.5L16 13"/>',tone:'green'},
-    {label:'Rata-rata Nilai Akhir',value:gradeResult.error||averageScore===null?'—':averageScore.toFixed(1),note:gradeResult.error?'Data nilai belum dapat dimuat.':finalScores.length?`${finalScores.length} nilai akhir · ${academicYear} · ${academicSemester===1?'Ganjil':'Genap'}`:'Belum ada nilai akhir lengkap',icon:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-8"/><path d="M16 6h4v4"/>',tone:'blue'},
+    {label:'Rata-rata Nilai',value:gradeResult.error||averageScore===null?'—':averageScore.toFixed(1),note:gradeResult.error?'Data nilai belum dapat dimuat.':finalScores.length?`${finalScores.length} nilai akhir · ${academicYear} · ${academicSemester===1?'Ganjil':'Genap'}`:'Belum ada nilai akhir lengkap',icon:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-8"/><path d="M16 6h4v4"/>',tone:'blue'},
     {label:'Ketuntasan KKM (≥75)',value:gradeResult.error||!finalScores.length?'—':`${(masteredCount/finalScores.length*100).toFixed(1)}%`,note:gradeResult.error?'Data nilai belum dapat dimuat.':finalScores.length?`${attentionByStudent.size} siswa perlu ditinjau`:'Belum ada nilai akhir lengkap',icon:'<path d="m12 3 2.5 5.1 5.7.8-4.1 4 .95 5.7L12 16l-5.05 2.6.95-5.7-4.1-4 5.7-.8L12 3Z"/>',tone:'amber'}
   ];
   $('stats').innerHTML=metrics.map(item=>`<div class="dashboard-stat card${item.lead?' dashboard-stat--lead':''}"><div class="text-sm muted pr-12">${item.label}</div><span class="dashboard-stat-icon${item.tone?' dashboard-stat-icon--'+item.tone:''}"><svg viewBox="0 0 24 24" aria-hidden="true">${item.icon}</svg></span><div class="dashboard-stat-value mt-3">${item.value}</div><div class="text-xs ${item.tone==='green'?'text-emerald-600':item.tone==='amber'?'text-rose-600':'muted'} mt-1">${escapeHtml(item.note)}</div></div>`).join('');
@@ -1411,7 +1727,7 @@ async function loadDashboard(){
   if(gradeResult.error)attentionList.innerHTML='<p class="muted text-sm py-3">Ringkasan nilai belum dapat dimuat untuk akun ini.</p>';
   else if(!finalScores.length)attentionList.innerHTML='<p class="muted text-sm py-3">Belum ada nilai akhir lengkap pada tahun ajaran dan semester terpilih.</p>';
   else if(!attentionByStudent.size)attentionList.innerHTML='<p class="muted text-sm py-3">Belum ada nilai akhir di bawah 75 pada periode ini.</p>';
-  else attentionList.innerHTML=[...attentionByStudent.values()].slice(0,5).map(group=>{const first=group.entries[0],subjectName=subjects.find(subject=>subject.id===first.subjectId)?.name||'Mata pelajaran';const details=group.entries.map(entry=>`${escapeHtml(subjects.find(subject=>subject.id===entry.subjectId)?.name||'Mapel')} ${entry.score.toFixed(1)}`).join(' · ');return `<button type="button" class="dashboard-attention-item w-full text-left" data-attention-student="${escapeHtml(group.student.id)}" data-class-id="${escapeHtml(group.student.current_class_id||'')}" data-subject-id="${escapeHtml(first.subjectId)}"><span class="min-w-0"><strong class="block text-sm truncate">${escapeHtml(group.student.full_name)} <span class="muted font-normal">(${escapeHtml(group.student.classes?.name||'—')})</span></strong><small class="block text-rose-600 mt-1">${escapeHtml(subjectName)}: ${first.score.toFixed(1)} · Di bawah KKM</small>${group.entries.length>1?`<small class="block muted text-xs mt-1 truncate">${details}</small>`:''}</span><span class="text-violet-700 font-semibold text-sm shrink-0">Nilai →</span></button>`;}).join('');
+  else attentionList.innerHTML=[...attentionByStudent.values()].slice(0,5).map(group=>{const first=group.entries[0],subjectName=subjects.find(subject=>subject.id===first.subjectId)?.name||'Mata pelajaran';return `<button type="button" class="dashboard-attention-item w-full text-left" data-attention-student="${escapeHtml(group.student.id)}" data-class-id="${escapeHtml(group.student.current_class_id||'')}" data-subject-id="${escapeHtml(first.subjectId)}"><span class="dashboard-attention-copy"><strong>${escapeHtml(group.student.full_name)} <span class="muted font-normal">(${escapeHtml(group.student.classes?.name||'—')})</span></strong><small>${escapeHtml(subjectName)} · Nilai akhir masih di bawah KKM 75</small></span><span class="dashboard-attention-score">${first.score.toFixed(1)}</span></button>`;}).join('');
   const activityList=$('dashboardActivityList');
   if(recentActivity.error){activityList.innerHTML='<p class="muted text-sm py-3">Aktivitas terbaru belum dapat dimuat untuk akun ini.</p>';return;}
   const tableNames={students:'Data Siswa',classes:'Kelas',grades:'Nilai',assessment_components:'Komponen Nilai',attendance_sessions:'Absensi',attendance_records:'Absensi',subjects:'Mata Pelajaran',interactive_topics:'Ruang Interaktif',grade_ledger:'Legger',profiles:'Akun'};
@@ -1427,12 +1743,18 @@ async function loadDashboard(){
 $('dashboardAttentionList').addEventListener('click',event=>{const button=event.target.closest('[data-attention-student]');if(!button)return;if(button.dataset.classId)$('gradeClass').value=button.dataset.classId;if(button.dataset.subjectId)$('gradeSubject').value=button.dataset.subjectId;showPage('grades');});
 async function loadNotifications(){
   const {data,error}=await db.from('notifications').select('*').order('created_at',{ascending:false}).limit(50);
-  $('notificationsList').innerHTML=error?escapeHtml(error.message):(data||[]).map(n=>`<div class="py-3 border-b"><div class="font-semibold">${escapeHtml(n.title)}</div><p class="muted">${escapeHtml(n.message)}</p><small class="muted">${new Date(n.created_at).toLocaleString('id-ID')}</small></div>`).join('')||'Belum ada notifikasi.';
+  const rows=data||[];
+  $('notificationsList').innerHTML=error?escapeHtml(error.message):rows.map(n=>`<div class="py-3 border-b"><div class="font-semibold">${escapeHtml(n.title)}</div><p class="muted">${escapeHtml(n.message)}</p><small class="muted">${new Date(n.created_at).toLocaleString('id-ID')}</small></div>`).join('')||'Belum ada notifikasi.';
+  const headerList=$('headerNotificationsList');
+  if(headerList)headerList.innerHTML=error?`<div class="popover-empty">${escapeHtml(error.message)}</div>`:rows.slice(0,4).map(n=>`<div class="popover-item"><strong>${escapeHtml(n.title)}</strong><p>${escapeHtml(n.message)}</p><small>${new Date(n.created_at).toLocaleString('id-ID')}</small></div>`).join('')||'<div class="popover-empty">Belum ada notifikasi.</div>';
 }
 async function loadAudit(){
   $('clearAuditBtn').classList.toggle('hidden',profile?.role!=='administrator');
   const {data,error}=await db.from('audit_logs').select('id,actor_id,action,table_name,record_id,created_at').order('created_at',{ascending:false}).limit(100);
-  $('auditBody').innerHTML=error?`<tr><td colspan="5">${escapeHtml(error.message)}</td></tr>`:(data||[]).map(x=>`<tr><td>${new Date(x.created_at).toLocaleString('id-ID')}</td><td>${escapeHtml(x.actor_id||'System')}</td><td>${escapeHtml(x.action)}</td><td>${escapeHtml(x.table_name)}</td><td>${escapeHtml(x.record_id||'')}</td></tr>`).join('');
+  const rows=data||[];
+  $('auditBody').innerHTML=error?`<tr><td colspan="5">${escapeHtml(error.message)}</td></tr>`:rows.map(x=>`<tr><td>${new Date(x.created_at).toLocaleString('id-ID')}</td><td>${escapeHtml(x.actor_id||'System')}</td><td>${escapeHtml(x.action)}</td><td>${escapeHtml(x.table_name)}</td><td>${escapeHtml(x.record_id||'')}</td></tr>`).join('');
+  const headerList=$('headerAuditList');
+  if(headerList)headerList.innerHTML=error?`<div class="popover-empty">${escapeHtml(error.message)}</div>`:rows.slice(0,4).map(x=>`<div class="popover-item"><strong>${escapeHtml(x.action)} · ${escapeHtml(x.table_name)}</strong><small>${new Date(x.created_at).toLocaleString('id-ID')}</small></div>`).join('')||'<div class="popover-empty">Belum ada aktivitas tercatat.</div>';
 }
 $('clearAuditBtn').addEventListener('click',async()=>{
   if(profile?.role!=='administrator')return alertBox('Hanya Administrator yang dapat membersihkan Audit Trail.','error');
@@ -1478,3 +1800,4 @@ if('serviceWorker' in navigator){
 </script>
 </body>
 </html>
+
