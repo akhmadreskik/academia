@@ -403,6 +403,7 @@
     #loginView .login-input-row input:-webkit-autofill:active{-webkit-text-fill-color:#fff4e6!important;-webkit-box-shadow:0 0 0 1000px #211d2b inset!important;box-shadow:0 0 0 1000px #211d2b inset!important;caret-color:#fff4e6;border-radius:.58rem;transition:background-color 9999s ease-out 0s}
     .student-submit-cta{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(100%,39rem);margin:1rem auto 0;padding:1rem 1.15rem;border:1px solid #ffffff33;border-radius:1rem;background:#211d2bcc;color:#fff4e6;box-shadow:0 16px 38px #110d1e30;backdrop-filter:blur(14px)}
     .student-submit-cta p{margin:.2rem 0 0;color:#c5bdd3;font-size:.78rem;line-height:1.45}
+    .student-submit-actions{display:flex;flex-wrap:wrap;gap:.5rem}
     .student-submit-cta a{flex:none;padding:.7rem .9rem;border:1px solid #a887f2;border-radius:.75rem;color:#d0bfff;font-size:.82rem;font-weight:700;text-decoration:none;transition:background .2s ease,transform .2s ease}
     .student-submit-cta a:hover{transform:translateY(-1px);background:#a887f21c}
     .assignment-card{border:1px solid var(--line);border-radius:1rem;background:#fff;padding:1rem}
@@ -415,7 +416,7 @@
     .assignment-public-brand{display:flex;align-items:center;gap:.7rem;color:#4f35a7;font-weight:850;letter-spacing:.08em}
     .assignment-public-brand-mark{display:grid;width:2.5rem;height:2.5rem;place-items:center;border-radius:.8rem;background:#eee8ff;color:#6844c4}
     .assignment-public-brand-mark svg{width:1.3rem;height:1.3rem;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    @media(max-width:700px){.student-submit-cta{align-items:flex-start;flex-direction:column}.student-submit-cta a{width:100%;text-align:center}.assignment-public-shell{padding:1rem}.assignment-public-card{margin:1rem auto;padding:1.1rem}}
+    @media(max-width:700px){.student-submit-cta{align-items:flex-start;flex-direction:column}.student-submit-actions{width:100%;flex-direction:column}.student-submit-actions a{width:100%;text-align:center}.assignment-public-shell{padding:1rem}.assignment-public-card{margin:1rem auto;padding:1.1rem}}
   </style>
 </head>
 <body>
@@ -448,7 +449,7 @@
       <p id="installStatus" class="hidden text-xs mt-3" aria-live="polite"></p>
       <div class="login-form-divider"></div><p class="login-registration-note">Akun dibuat oleh administrator sekolah. Pendaftaran publik tidak tersedia.</p><p class="login-secure-note"><i></i>Privasi akun terjaga · Akses aman</p>
     </form>
-    <div class="student-submit-cta"><div><strong>Mau mengumpulkan tugas?</strong><p>Kirim tugas dengan nama dan kelas yang terdaftar. Guru akan memberi nilai melalui ACADEMIA.</p></div><a href="?kumpulkan-tugas=1">Kumpulkan Tugas <span aria-hidden="true">→</span></a></div>
+    <div class="student-submit-cta"><div><strong>Mau mengumpulkan tugas?</strong><p>Kirim tugas dengan nama dan kelas yang terdaftar. Guru akan memberi nilai melalui ACADEMIA.</p></div><div class="student-submit-actions"><a href="?kumpulkan-tugas=1">Kumpulkan Tugas <span aria-hidden="true">→</span></a><a href="./lkpd-asam-basa.html">Kerjakan LKPD Asam-Basa <span aria-hidden="true">→</span></a></div></div>
   </section>
 </div>
 
@@ -499,6 +500,7 @@
           <button type="button" class="navbtn" data-page="soal-osn" data-icon="medal" data-label="Soal OSN"></button>
           <button type="button" class="navbtn" data-page="learning-docs" data-icon="book" data-label="Perangkat Pembelajaran"></button>
           <button type="button" class="navbtn" data-page="interactive" data-icon="game" data-label="Ruang Interaktif"></button>
+          <button type="button" class="navbtn" data-page="lkpd" data-icon="book" data-label="LKPD Online"></button>
         </div>
       </nav>
       <div id="cloudStatusCard" class="mt-3 mx-1 rounded-lg border border-white/10 bg-white/[.04] px-3 py-2.5"><div class="flex items-center gap-2"><span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="cloudStatusLabel" class="text-xs font-semibold text-white/90">Terhubung ke Cloud</span></div><div id="cloudStatusDetail" class="text-[.67rem] text-slate-300 mt-1.5 pl-4">Data tersinkron ke Supabase</div></div>
@@ -590,6 +592,13 @@
           <p id="assignmentTeacherStatus" class="muted text-xs mt-3" aria-live="polite">Berkas disimpan di bucket privat Supabase Storage. Berkas dapat dihapus setelah nilai disimpan; nilai dan riwayat pengumpulan tetap ada.</p>
         </section>
 
+        <section id="page-lkpd" class="page hidden">
+          <div class="flex flex-wrap justify-between items-start gap-3 mb-4"><div><h1 class="text-2xl font-bold">LKPD Online</h1><p class="muted text-sm">Terbitkan token LKPD Asam-Basa, tinjau jawaban kelompok, lalu masukkan nilai untuk enam anggota.</p></div><a class="btn soft" href="./lkpd-asam-basa.html" target="_blank" rel="noopener noreferrer">Pratinjau LKPD ↗</a></div>
+          <div class="card p-4 md:p-5 mb-4"><div class="mb-4"><h2 class="font-bold">Terbitkan LKPD Asam-Basa</h2><p class="muted text-xs mt-1">Token mengikat satu kelas, mapel, semester, dan komponen nilai kategori Tugas. Token hanya ditampilkan saat dibuat atau diperbarui.</p></div><div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-3"><label class="text-xs font-bold muted">KELAS<select id="lkpdTaskClass" class="field mt-1"></select></label><label class="text-xs font-bold muted">MATA PELAJARAN<select id="lkpdTaskSubject" class="field mt-1"></select></label><label class="text-xs font-bold muted">KOMPONEN NILAI TUGAS<select id="lkpdTaskComponent" class="field mt-1"></select></label><label class="text-xs font-bold muted">TAHUN AJARAN<input id="lkpdTaskYear" class="field mt-1" placeholder="2026/2027"></label><label class="text-xs font-bold muted">SEMESTER<select id="lkpdTaskSemester" class="field mt-1"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></label><label class="text-xs font-bold muted">BATAS PENGUMPULAN<input id="lkpdTaskDue" class="field mt-1" type="datetime-local"></label></div><div class="flex flex-wrap items-center gap-3 mt-4"><button id="createLkpdTaskBtn" class="btn primary" type="button">＋ Buat Token LKPD</button><p id="lkpdManagerStatus" class="muted text-xs" aria-live="polite"></p></div><div id="lkpdCreatedTokenPanel" class="hidden rounded-xl border border-violet-200 bg-violet-50 p-4 mt-4"><div class="flex flex-wrap justify-between items-start gap-3"><div><p class="text-xs font-bold uppercase tracking-wide text-violet-700">Token akses baru</p><p id="lkpdCreatedCode" class="font-mono text-2xl font-bold tracking-widest text-violet-900 mt-1 select-all"></p><p id="lkpdCreatedLink" class="muted text-xs mt-2 break-all"></p><p class="text-xs text-violet-800 mt-2">Bagikan tautan dan token ini hanya kepada kelas yang dipilih. Token lama berhenti berlaku setelah dibuat ulang.</p></div><button id="copyLkpdAccessBtn" class="btn soft" type="button">Salin tautan & token</button></div></div></div>
+          <div class="card p-4 md:p-5 mb-4"><div class="flex flex-wrap justify-between items-center gap-3 mb-3"><div><h2 class="font-bold">Daftar token LKPD</h2><p class="muted text-xs mt-1">Lihat status akses dan kiriman kelompok. Tutup token untuk menghentikan pengumpulan.</p></div><button id="reloadLkpdTasksBtn" class="btn soft" type="button">Muat Ulang</button></div><div class="table-wrap"><table class="w-full"><thead><tr><th>Kelas</th><th>Mapel</th><th>Tahun / Semester</th><th>Batas</th><th>Kiriman</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="lkpdTasksBody"><tr><td colspan="7" class="muted">Memuat daftar token…</td></tr></tbody></table></div></div>
+          <div id="lkpdGroupsPanel" class="card p-4 md:p-5 hidden"><div class="flex flex-wrap justify-between items-start gap-3 mb-3"><div><p class="muted text-xs uppercase tracking-wide">Kiriman kelompok</p><h2 id="lkpdGroupsTitle" class="font-bold text-lg mt-1"></h2><p id="lkpdGroupsMeta" class="muted text-sm mt-1"></p></div></div><div class="table-wrap"><table class="w-full"><thead><tr><th>Anggota Kelompok</th><th>Sampel</th><th>Skor Kuis</th><th>Nilai LKPD</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="lkpdGroupsBody"><tr><td colspan="6" class="muted">Pilih token untuk melihat kiriman kelompok.</td></tr></tbody></table></div></div>
+        </section>
+
         <section id="page-soal-uh" class="page hidden">
           <div class="mb-4"><h1 class="text-2xl font-bold">Bank Soal</h1><p class="muted text-sm">Kumpulan soal Ulangan Harian dari Google Drive.</p></div>
           <div class="card p-5"><h2 class="font-bold mb-2">Folder Google Drive</h2><p id="uhDriveStatus" class="muted text-sm">Folder bank soal Ulangan Harian sudah dihubungkan. Jika diminta, login ke akun Google yang diberi akses ke folder.</p><a id="uhDriveLink" class="btn primary inline-block mt-4" href="https://drive.google.com/drive/folders/1NlqbzQRojxS9ZF3aISSIB4l41b_vtCM4?usp=sharing" target="_blank" rel="noopener noreferrer">Buka Bank Soal</a></div>
@@ -663,6 +672,9 @@
 <dialog id="createAssignmentDialog"><form id="createAssignmentForm" class="p-5 md:p-6" onsubmit="event.preventDefault()"><div class="flex justify-between items-center gap-3 mb-4"><div><p class="login-access-badge inline-flex">Untuk satu kelas</p><h2 class="font-bold text-xl mt-3">Buat tugas baru</h2></div><button type="button" class="text-xl" data-close="createAssignmentDialog" aria-label="Tutup">×</button></div><div class="grid md:grid-cols-2 gap-3"><label class="text-sm font-semibold md:col-span-2">Judul tugas *<input id="assignmentTitleInput" class="field mt-1" maxlength="160" required placeholder="Contoh: Laporan Praktikum Stoikiometri"></label><label class="text-sm font-semibold">Kelas *<select id="assignmentClassInput" class="field mt-1" required></select></label><label class="text-sm font-semibold">Mata pelajaran *<select id="assignmentSubjectInput" class="field mt-1" required></select></label><label class="text-sm font-semibold">Komponen nilai Tugas *<select id="assignmentComponentInput" class="field mt-1" required></select></label><label class="text-sm font-semibold">Tahun ajaran *<input id="assignmentYearInput" class="field mt-1" required placeholder="2026/2027"></label><label class="text-sm font-semibold">Semester *<select id="assignmentSemesterInput" class="field mt-1"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></label><label class="text-sm font-semibold">Batas pengumpulan<input id="assignmentDueInput" class="field mt-1" type="datetime-local"></label><label class="text-sm font-semibold md:col-span-2">Petunjuk tugas<textarea id="assignmentInstructionsInput" class="field mt-1" rows="3" maxlength="1500" placeholder="Tulis instruksi singkat atau kriteria pengumpulan (opsional)"></textarea></label></div><p class="muted text-xs mt-3">Pilih komponen kategori Tugas yang belum terhubung ke tugas lain. Buat dahulu di Manajemen Nilai jika belum tersedia.</p><p id="createAssignmentStatus" class="text-sm mt-3" aria-live="polite"></p><div class="flex justify-end gap-2 mt-5"><button type="button" class="btn soft" data-close="createAssignmentDialog">Batal</button><button id="saveAssignmentBtn" type="submit" class="btn primary">Buat Tugas</button></div></form></dialog>
 <dialog id="assignmentCodeDialog"><div class="p-5 md:p-6"><div class="flex justify-between items-center gap-3"><div><p class="login-access-badge inline-flex">Kode untuk siswa</p><h2 class="font-bold text-xl mt-3">Bagikan kode tugas ini</h2></div><button type="button" class="text-xl" data-close="assignmentCodeDialog" aria-label="Tutup">×</button></div><p class="muted text-sm mt-3">Berikan kode ini hanya kepada siswa di kelas yang dipilih. Kode hanya ditampilkan sekarang; jika hilang, buat kode baru dari halaman tugas.</p><div id="assignmentCodeValue" class="mt-4 rounded-xl bg-violet-50 p-4 text-center font-mono text-2xl font-bold tracking-[.2em] text-violet-800 select-all"></div><div class="flex flex-wrap justify-end gap-2 mt-4"><button id="copyAssignmentCodeBtn" type="button" class="btn soft">Salin Kode</button><button type="button" class="btn primary" data-close="assignmentCodeDialog">Selesai</button></div></div></dialog>
 <dialog id="reviewAssignmentDialog"><form id="reviewAssignmentForm" class="p-5 md:p-6" onsubmit="event.preventDefault()"><div class="flex justify-between items-start gap-3 mb-4"><div><p class="login-access-badge inline-flex">Pemeriksaan tugas</p><h2 id="reviewSubmissionStudent" class="font-bold text-xl mt-3"></h2><p id="reviewSubmissionMeta" class="muted text-sm mt-1"></p></div><button type="button" class="text-xl" data-close="reviewAssignmentDialog" aria-label="Tutup">×</button></div><div class="rounded-lg bg-slate-50 p-3 mb-4"><span class="muted text-xs">Berkas</span><p id="reviewSubmissionFile" class="font-semibold text-sm break-all mt-1"></p><a id="reviewSubmissionOpenLink" class="btn soft inline-flex mt-2 hidden" target="_blank" rel="noopener noreferrer">Buka berkas</a></div><input id="reviewSubmissionId" type="hidden"><label class="block text-sm font-semibold">Nilai *<input id="reviewSubmissionScore" class="field mt-1" type="number" min="0" step="0.01" required></label><p id="reviewSubmissionMaxScore" class="muted text-xs mt-1"></p><label class="block text-sm font-semibold mt-3">Umpan balik<textarea id="reviewSubmissionFeedback" class="field mt-1" rows="3" maxlength="1500" placeholder="Catatan untuk siswa (opsional)"></textarea></label><p id="reviewSubmissionStatus" class="text-sm mt-3" aria-live="polite"></p><div class="flex justify-end gap-2 mt-5"><button type="button" class="btn soft" data-close="reviewAssignmentDialog">Batal</button><button id="saveSubmissionGradeBtn" type="submit" class="btn primary">Simpan Nilai ke Manajemen Nilai</button></div></form></dialog>
+
+<dialog id="lkpdSubmissionDetailDialog"><div class="p-5 md:p-6"><div class="flex justify-between items-start gap-3 mb-4"><div><p class="login-access-badge inline-flex">Tinjauan LKPD</p><h2 id="lkpdSubmissionDetailTitle" class="font-bold text-xl mt-3"></h2><p id="lkpdSubmissionDetailMeta" class="muted text-sm mt-1"></p></div><button type="button" class="text-xl" data-close="lkpdSubmissionDetailDialog" aria-label="Tutup">×</button></div><div id="lkpdSubmissionDetailBody" class="max-h-[65vh] overflow-y-auto space-y-4"></div><div class="flex justify-end mt-5"><button type="button" class="btn soft" data-close="lkpdSubmissionDetailDialog">Tutup</button></div></div></dialog>
+<dialog id="lkpdGradeDialog"><form id="lkpdGradeForm" class="p-5 md:p-6" onsubmit="event.preventDefault()"><div class="flex justify-between items-start gap-3 mb-4"><div><p class="login-access-badge inline-flex">Nilai kelompok</p><h2 id="lkpdGradeTitle" class="font-bold text-xl mt-3"></h2><p class="muted text-sm mt-1">Nilai yang disimpan diterapkan sama kepada enam anggota dan masuk ke komponen Tugas.</p></div><button type="button" class="text-xl" data-close="lkpdGradeDialog" aria-label="Tutup">×</button></div><input id="lkpdGradeSubmissionId" type="hidden"><label class="block text-sm font-semibold">Nilai kelompok *<input id="lkpdGradeScore" class="field mt-1" type="number" min="0" max="100" step="0.01" required></label><p id="lkpdGradeMax" class="muted text-xs mt-1"></p><label class="block text-sm font-semibold mt-3">Umpan balik<textarea id="lkpdGradeFeedback" class="field mt-1" rows="3" maxlength="2000" placeholder="Catatan untuk kelompok (opsional)"></textarea></label><p id="lkpdGradeStatus" class="text-sm mt-3" aria-live="polite"></p><div class="flex justify-end gap-2 mt-5"><button type="button" class="btn soft" data-close="lkpdGradeDialog">Batal</button><button id="saveLkpdGradeBtn" type="submit" class="btn primary">Simpan Nilai ke Manajemen Nilai</button></div></form></dialog>
 
 <dialog id="rosterScanDialog">
   <div class="p-6">
@@ -762,7 +774,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nmHZzscFNlAIpf7PDgLWGg_AWBK9cco
 const db = window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY):null;
 const IS_STUDENT_SUBMISSION_PORTAL=new URLSearchParams(window.location.search).get('kumpulkan-tugas')==='1';
 const $ = id => document.getElementById(id);
-let currentUser=null, profile=null, students=[], classes=[], subjects=[], components=[], interactiveTopics=[], activeInteractiveTopicId=null, gradeLedgerRows=[], attendanceSessions=[], editingAttendanceSessionId=null, currentPage='dashboard', realtimeChannel=null, lastReport=[], rosterPhotoUrl=null, editingComponentId=null, selectedSubjectId=null, deferredInstallPrompt=null, assignmentRows=[], assignmentSubmissionRows=[], selectedAssignmentId=null, publicAssignmentPreview=null, lastGeneratedAssignmentCode='';
+let currentUser=null, profile=null, students=[], classes=[], subjects=[], components=[], interactiveTopics=[], activeInteractiveTopicId=null, gradeLedgerRows=[], attendanceSessions=[], editingAttendanceSessionId=null, currentPage='dashboard', realtimeChannel=null, lastReport=[], rosterPhotoUrl=null, editingComponentId=null, selectedSubjectId=null, deferredInstallPrompt=null, assignmentRows=[], assignmentSubmissionRows=[], selectedAssignmentId=null, publicAssignmentPreview=null, lastGeneratedAssignmentCode='', lkpdTaskRows=[], lkpdSubmissionRows=[], selectedLkpdTaskId=null, selectedLkpdGradeSubmissionId=null, lkpdComponentRows=[], lkpdShareUrl='', lkpdLastCreatedCode='';
 function withTimeout(task,milliseconds,message){let timer;return Promise.race([Promise.resolve(task),new Promise((_,reject)=>{timer=window.setTimeout(()=>reject(new Error(message)),milliseconds);})]).finally(()=>window.clearTimeout(timer));}
 function transitionAuthView(showApp){
   const target=showApp?$('appView'):$('loginView'),reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -913,7 +925,7 @@ function showPage(page){
     closeHeaderPopovers();currentPage=page;
     document.querySelectorAll('.page').forEach(section=>section.classList.add('hidden'));
     $('page-'+page)?.classList.remove('hidden');
-    const pageLabels={dashboard:'Ringkasan',students:'Data Siswa',classes:'Manajemen Kelas',grades:'Manajemen Nilai',assignments:'Pengumpulan Tugas','soal-uh':'Bank Soal','soal-osn':'Kumpulan Soal OSN','learning-docs':'Perangkat Pembelajaran',interactive:'Ruang Interaktif',attendance:'Absensi Pertemuan',reports:'Laporan Akademik',notifications:'Notifikasi',audit:'Audit Trail'};
+    const pageLabels={dashboard:'Ringkasan',students:'Data Siswa',classes:'Manajemen Kelas',grades:'Manajemen Nilai',assignments:'Pengumpulan Tugas',lkpd:'LKPD Online','soal-uh':'Bank Soal','soal-osn':'Kumpulan Soal OSN','learning-docs':'Perangkat Pembelajaran',interactive:'Ruang Interaktif',attendance:'Absensi Pertemuan',reports:'Laporan Akademik',notifications:'Notifikasi',audit:'Audit Trail'};
     $('breadcrumbPage').textContent=pageLabels[page]||page;
     $('pageTitle').textContent=page==='dashboard'?'Ringkasan Akademik':pageLabels[page]||page;
     document.querySelectorAll('.navbtn[data-page]').forEach(button=>{const active=button.dataset.page===page;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
@@ -923,6 +935,7 @@ function showPage(page){
     if(page==='classes'){renderClasses();renderSubjects();}
     if(page==='grades'){prepareGrades();loadGradeLedger();}
     if(page==='assignments')loadTeacherAssignments();
+    if(page==='lkpd')loadLkpdManager();
     if(page==='interactive')loadInteractiveTopics();
     if(page==='attendance'){prepareAttendance();loadAttendanceSessions();}
     if(page==='notifications')loadNotifications();
@@ -1096,6 +1109,119 @@ function renderTeacherAssignments(){
   $('submissionGradedCount').textContent=String(assignmentSubmissionRows.filter(row=>row.status==='graded').length);
   renderAssignmentSubmissions();
 }
+function prepareLkpdManagerForm(){
+  fillSelect('lkpdTaskClass',classes.filter(row=>row.is_active));
+  fillSelect('lkpdTaskSubject',subjects.filter(row=>row.is_active));
+  if(!$('lkpdTaskYear').value)$('lkpdTaskYear').value=$('gradeYear')?.value||'';
+  if($('gradeSemester')?.value)$('lkpdTaskSemester').value=$('gradeSemester').value;
+  return loadLkpdComponents();
+}
+async function loadLkpdComponents(){
+  const select=$('lkpdTaskComponent');
+  if(!select)return;
+  const classId=$('lkpdTaskClass').value,subjectId=$('lkpdTaskSubject').value,year=$('lkpdTaskYear').value.trim(),semester=Number($('lkpdTaskSemester').value);
+  if(!classId||!subjectId||!year){select.innerHTML='<option value="">Pilih kelas, mapel, dan tahun ajaran</option>';lkpdComponentRows=[];return;}
+  select.innerHTML='<option value="">Memuat komponen Tugas…</option>';
+  const {data,error}=await db.from('assessment_components').select('id,name,class_id,subject_id,category,weight,max_score,academic_year,semester,is_active').eq('subject_id',subjectId).or(`class_id.is.null,class_id.eq.${classId}`).eq('academic_year',year).eq('semester',semester).eq('category','tugas').eq('is_active',true).order('created_at');
+  if(error){select.innerHTML='<option value="">Gagal memuat komponen</option>';lkpdComponentRows=[];$('lkpdManagerStatus').textContent='Komponen nilai tidak dapat dimuat: '+error.message;return;}
+  lkpdComponentRows=data||[];
+  select.innerHTML='<option value="">Pilih komponen nilai Tugas</option>'+lkpdComponentRows.map(row=>`<option value="${row.id}">${escapeHtml(row.name)} · maks. ${row.max_score??100}</option>`).join('');
+  if(!lkpdComponentRows.length)$('lkpdManagerStatus').textContent='Belum ada komponen nilai kategori Tugas yang cocok. Tambahkan dahulu di Manajemen Nilai.';
+}
+function showCreatedLkpdToken(code){
+  lkpdLastCreatedCode=code||'';
+  lkpdShareUrl=new URL('./lkpd-asam-basa.html',window.location.href).href.split('?')[0].split('#')[0];
+  $('lkpdCreatedCode').textContent=lkpdLastCreatedCode;
+  $('lkpdCreatedLink').textContent='Tautan untuk siswa: '+lkpdShareUrl;
+  $('lkpdCreatedTokenPanel').classList.remove('hidden');
+  $('lkpdCreatedTokenPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+async function createLkpdAccessTask(){
+  const button=$('createLkpdTaskBtn');
+  const args={p_class_id:$('lkpdTaskClass').value,p_subject_id:$('lkpdTaskSubject').value,p_component_id:$('lkpdTaskComponent').value,p_academic_year:$('lkpdTaskYear').value.trim(),p_semester:Number($('lkpdTaskSemester').value),p_due_at:$('lkpdTaskDue').value?new Date($('lkpdTaskDue').value).toISOString():null};
+  if(!args.p_class_id||!args.p_subject_id||!args.p_component_id||!args.p_academic_year){$('lkpdManagerStatus').textContent='Lengkapi kelas, mapel, komponen Tugas, dan tahun ajaran.';return;}
+  button.disabled=true;button.textContent='Membuat token…';$('lkpdManagerStatus').textContent='';
+  try{const {data,error}=await db.rpc('create_lkpd_asam_basa_task',args);if(error)throw error;showCreatedLkpdToken(data.code);$('lkpdManagerStatus').textContent='Token berhasil dibuat. Salin tautan dan token untuk dibagikan kepada siswa.';await loadLkpdManager();}
+  catch(error){$('lkpdManagerStatus').textContent='Token gagal dibuat: '+(error?.message||error);}
+  finally{button.disabled=false;button.textContent='＋ Buat Token LKPD';}
+}
+function renderLkpdTaskTable(){
+  const body=$('lkpdTasksBody');
+  if(!lkpdTaskRows.length){body.innerHTML='<tr><td colspan="7" class="muted">Belum ada token LKPD. Pilih kelas, mapel, dan komponen Tugas untuk membuat token pertama.</td></tr>';return;}
+  body.innerHTML=lkpdTaskRows.map(task=>{
+    const count=lkpdSubmissionRows.filter(row=>row.task_id===task.id&&row.status!=='in_progress').length;
+    const className=classes.find(row=>row.id===task.class_id)?.name||'Kelas';
+    const subjectName=subjects.find(row=>row.id===task.subject_id)?.name||'Mapel';
+    const due=task.due_at?new Date(task.due_at).toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'}):'—';
+    return `<tr><td><strong>${escapeHtml(className)}</strong></td><td>${escapeHtml(subjectName)}</td><td>${escapeHtml(task.academic_year)} · S${task.semester}</td><td>${escapeHtml(due)}</td><td>${count}</td><td><span class="attendance-recap-chip ${task.is_open?'attendance-recap-present':'attendance-recap-absent'}">${task.is_open?'Terbuka':'Ditutup'}</span></td><td><div class="flex flex-wrap gap-2"><button class="btn soft !px-2 !py-1 text-xs" type="button" data-view-lkpd="${task.id}">Kiriman (${count})</button><button class="btn soft !px-2 !py-1 text-xs" type="button" data-toggle-lkpd="${task.id}">${task.is_open?'Tutup':'Buka'}</button><button class="btn soft !px-2 !py-1 text-xs" type="button" data-regenerate-lkpd="${task.id}">Token baru</button></div></td></tr>`;
+  }).join('');
+}
+async function loadLkpdManager(){
+  if(!db||profile?.role!=='administrator')return;
+  await prepareLkpdManagerForm();
+  $('lkpdTasksBody').innerHTML='<tr><td colspan="7" class="muted">Memuat daftar token LKPD…</td></tr>';
+  const [tasksResult,submissionsResult]=await Promise.all([
+    db.from('lkpd_asam_basa_tasks').select('*').order('created_at',{ascending:false}).limit(200),
+    db.from('lkpd_asam_basa_submissions').select('id,task_id,status,score,quiz_score,submitted_at,members,observations,answers,feedback,practical_date,student_ids,created_at').order('created_at',{ascending:false}).limit(1000)
+  ]);
+  if(tasksResult.error||submissionsResult.error){const error=tasksResult.error||submissionsResult.error;$('lkpdTasksBody').innerHTML=`<tr><td colspan="7" class="text-red-700">Tabel LKPD belum siap: ${escapeHtml(error.message)}. Jalankan supabase/lkpd_asam_basa.sql terlebih dahulu.</td></tr>`;return;}
+  lkpdTaskRows=tasksResult.data||[];lkpdSubmissionRows=submissionsResult.data||[];
+  renderLkpdTaskTable();
+  if(selectedLkpdTaskId&&lkpdTaskRows.some(row=>row.id===selectedLkpdTaskId))renderLkpdGroups();
+}
+function renderLkpdGroups(){
+  const task=lkpdTaskRows.find(row=>row.id===selectedLkpdTaskId);if(!task)return;
+  const className=classes.find(row=>row.id===task.class_id)?.name||'Kelas',subjectName=subjects.find(row=>row.id===task.subject_id)?.name||'Mapel';
+  $('lkpdGroupsTitle').textContent='LKPD Asam-Basa · '+className;
+  $('lkpdGroupsMeta').textContent=`${subjectName} · ${task.academic_year} · Semester ${task.semester}`;
+  $('lkpdGroupsPanel').classList.remove('hidden');
+  const rows=lkpdSubmissionRows.filter(row=>row.task_id===task.id&&row.status!=='in_progress');
+  if(!rows.length){$('lkpdGroupsBody').innerHTML='<tr><td colspan="6" class="muted">Belum ada kelompok yang mengirim LKPD.</td></tr>';return;}
+  $('lkpdGroupsBody').innerHTML=rows.map(row=>{
+    const members=(row.members||[]).map(member=>member.full_name).join(', ');
+    const samples=Object.keys(row.observations||{}).length;
+    const status=row.status==='graded'?'Sudah dinilai':'Perlu ditinjau';
+    return `<tr><td><strong>${escapeHtml(members)}</strong><div class="muted text-xs mt-1">6 siswa tervalidasi</div></td><td>${samples}/9</td><td>${row.quiz_score??0}/100</td><td>${row.score??'—'}</td><td>${status}</td><td><div class="flex flex-wrap gap-2"><button class="btn soft !px-2 !py-1 text-xs" type="button" data-detail-lkpd="${row.id}">Lihat jawaban</button><button class="btn primary !px-2 !py-1 text-xs" type="button" data-grade-lkpd="${row.id}">${row.status==='graded'?'Ubah nilai':'Beri nilai'}</button></div></td></tr>`;
+  }).join('');
+}
+function openLkpdSubmissionDetail(submissionId){
+  const row=lkpdSubmissionRows.find(item=>item.id===submissionId);if(!row)return;
+  const members=(row.members||[]).map((member,index)=>`<li>${index+1}. ${escapeHtml(member.full_name)} <span class="muted">(${escapeHtml(member.nis)})</span></li>`).join('');
+  const observationRows=Object.values(row.observations||{}).map((item,index)=>`<tr><td>${index+1}</td><td>${escapeHtml(item.nama_sampel||'Sampel')}</td><td>${escapeHtml(item.ph||'—')}</td><td>${escapeHtml(item.sifat||'—')}</td><td>${escapeHtml(item.status||'—')}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Belum ada data pengamatan.</td></tr>';
+  const answerLabels=['Klasifikasi larutan','Perhitungan asam lemah','Perhitungan basa lemah','Derajat ionisasi','Analisis baku mutu air','Kesimpulan praktikum'];
+  const answerHtml=answerLabels.map((label,index)=>`<article class="rounded-lg border border-slate-200 p-3"><h3 class="font-semibold text-sm">${index+1}. ${label}</h3><p class="muted text-sm mt-1 whitespace-pre-wrap">${escapeHtml(row.answers?.[`soal_${index+1}`]||'Belum dijawab')}</p></article>`).join('');
+  $('lkpdSubmissionDetailTitle').textContent='Jawaban Kelompok · '+(row.score==null?'Belum dinilai':`Nilai ${row.score}`);
+  $('lkpdSubmissionDetailMeta').textContent=`Dikirim ${row.submitted_at?new Date(row.submitted_at).toLocaleString('id-ID'):'—'} · Skor kuis ${row.quiz_score??0}/100 · ${row.practical_date||'Tanggal tidak diisi'}`;
+  $('lkpdSubmissionDetailBody').innerHTML=`<section class="rounded-lg bg-slate-50 p-3"><h3 class="font-bold">Anggota kelompok</h3><ol class="grid sm:grid-cols-2 gap-x-5 gap-y-1 mt-2 text-sm">${members}</ol></section><section><h3 class="font-bold mb-2">Data pengamatan (${Object.keys(row.observations||{}).length}/9 sampel)</h3><div class="table-wrap"><table class="w-full"><thead><tr><th>No</th><th>Sampel</th><th>pH</th><th>Sifat</th><th>Kelayakan</th></tr></thead><tbody>${observationRows}</tbody></table></div></section><section><h3 class="font-bold mb-2">Jawaban diskusi</h3><div class="space-y-2">${answerHtml}</div></section><section class="rounded-lg bg-violet-50 p-3"><strong>Skor kuis kelompok: ${row.quiz_score??0}/100</strong>${row.feedback?`<p class="muted text-sm mt-1">Umpan balik: ${escapeHtml(row.feedback)}</p>`:''}</section>`;
+  $('lkpdSubmissionDetailDialog').showModal();
+}
+async function openLkpdGradeDialog(submissionId){
+  const row=lkpdSubmissionRows.find(item=>item.id===submissionId),task=lkpdTaskRows.find(item=>item.id===row?.task_id);if(!row||!task)return;
+  const {data:component,error}=await db.from('assessment_components').select('id,name,max_score').eq('id',task.assessment_component_id).maybeSingle();
+  if(error||!component)return alertBox('Komponen nilai LKPD tidak ditemukan: '+(error?.message||''),'error');
+  selectedLkpdGradeSubmissionId=row.id;$('lkpdGradeTitle').textContent=(row.members||[]).map(member=>member.full_name).join(', ');$('lkpdGradeSubmissionId').value=row.id;$('lkpdGradeScore').max=String(component.max_score??100);$('lkpdGradeScore').value=row.score??'';$('lkpdGradeMax').textContent=`Komponen: ${component.name} · Nilai maksimal ${component.max_score??100}. Nilai ini diterapkan kepada keenam siswa.`;$('lkpdGradeFeedback').value=row.feedback||'';$('lkpdGradeStatus').textContent='';$('lkpdGradeDialog').showModal();
+}
+async function saveLkpdGrade(event){
+  event.preventDefault();const button=$('saveLkpdGradeBtn'),score=Number($('lkpdGradeScore').value),max=Number($('lkpdGradeScore').max||100);
+  if(!Number.isFinite(score)||score<0||score>max){$('lkpdGradeStatus').textContent=`Nilai harus antara 0 dan ${max}.`;return;}
+  button.disabled=true;button.textContent='Menyimpan nilai…';$('lkpdGradeStatus').textContent='';
+  try{const {error}=await db.rpc('grade_lkpd_asam_basa_submission',{p_submission_id:selectedLkpdGradeSubmissionId,p_score:score,p_feedback:$('lkpdGradeFeedback').value.trim()});if(error)throw error;$('lkpdGradeDialog').close();await loadLkpdManager();alertBox('Nilai LKPD tersimpan untuk keenam anggota dan masuk ke Manajemen Nilai.','success');}
+  catch(error){$('lkpdGradeStatus').textContent='Nilai gagal disimpan: '+(error?.message||error);}
+  finally{button.disabled=false;button.textContent='Simpan Nilai ke Manajemen Nilai';}
+}
+async function toggleLkpdTask(taskId){
+  const task=lkpdTaskRows.find(row=>row.id===taskId);if(!task)return;
+  const {error}=await db.rpc('set_lkpd_asam_basa_task_open',{p_task_id:task.id,p_is_open:!task.is_open});
+  if(error)return alertBox('Status LKPD gagal diubah: '+error.message,'error');
+  await loadLkpdManager();alertBox(task.is_open?'Token LKPD ditutup.':'Token LKPD dibuka kembali.','success');
+}
+async function regenerateLkpdTaskToken(taskId){
+  const task=lkpdTaskRows.find(row=>row.id===taskId);if(!task)return;
+  if(!confirm('Buat token baru? Token lama langsung tidak berlaku bagi siswa.'))return;
+  const {data,error}=await db.rpc('regenerate_lkpd_asam_basa_code',{p_task_id:task.id});
+  if(error)return alertBox('Token baru gagal dibuat: '+error.message,'error');
+  showCreatedLkpdToken(data.code);alertBox('Token baru dibuat. Bagikan kode terbaru kepada siswa.','success');
+}
 async function loadTeacherAssignments(){
   if(profile?.role!=='administrator'){$('assignmentTeacherList').innerHTML='<p class="text-sm text-red-700">Halaman ini hanya tersedia untuk Administrator.</p>';return;}
   $('assignmentTeacherList').innerHTML='<p class="muted text-sm">Memuat tugas…</p>';
@@ -1210,6 +1336,13 @@ $('assignmentTeacherList').addEventListener('click',event=>{const button=event.t
 $('assignmentSubmissionsBody').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;if(button.dataset.reviewSubmission)prepareReviewSubmission(button.dataset.reviewSubmission);if(button.dataset.deleteSubmissionFile)deleteReviewedSubmissionFile(button.dataset.deleteSubmissionFile);if(button.dataset.submissionLink)prepareSubmissionFileLink(button.dataset.submissionLink);if(button.dataset.confirmSubmission)confirmAssignmentUpload(button.dataset.confirmSubmission);});
 $('regenerateAssignmentCodeBtn').addEventListener('click',regenerateSelectedAssignmentCode);$('toggleAssignmentOpenBtn').addEventListener('click',toggleSelectedAssignmentOpen);$('reviewAssignmentForm').addEventListener('submit',saveReviewedSubmission);
 $('copyAssignmentCodeBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastGeneratedAssignmentCode);alertBox('Kode tugas disalin.','success');}catch{alertBox('Salin kode secara manual dari kotak kode.','error');}});
+$('createLkpdTaskBtn').addEventListener('click',createLkpdAccessTask);
+$('reloadLkpdTasksBtn').addEventListener('click',loadLkpdManager);
+$('lkpdTaskClass').addEventListener('change',loadLkpdComponents);$('lkpdTaskSubject').addEventListener('change',loadLkpdComponents);$('lkpdTaskYear').addEventListener('change',loadLkpdComponents);$('lkpdTaskSemester').addEventListener('change',loadLkpdComponents);
+$('lkpdTasksBody').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;if(button.dataset.viewLkpd){selectedLkpdTaskId=button.dataset.viewLkpd;renderLkpdGroups();}if(button.dataset.toggleLkpd)toggleLkpdTask(button.dataset.toggleLkpd);if(button.dataset.regenerateLkpd)regenerateLkpdTaskToken(button.dataset.regenerateLkpd);});
+$('lkpdGroupsBody').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;if(button.dataset.detailLkpd)openLkpdSubmissionDetail(button.dataset.detailLkpd);if(button.dataset.gradeLkpd)openLkpdGradeDialog(button.dataset.gradeLkpd);});
+$('lkpdGradeForm').addEventListener('submit',saveLkpdGrade);
+$('copyLkpdAccessBtn').addEventListener('click',async()=>{const text=`Tautan LKPD Asam-Basa: ${lkpdShareUrl}\nToken akses: ${lkpdLastCreatedCode}`;try{await navigator.clipboard.writeText(text);alertBox('Tautan dan token disalin.','success');}catch{alertBox('Salin tautan dan token secara manual dari kotak ungu.','error');}});
 $('studentAssignmentLookupForm').addEventListener('submit',lookupPublicAssignment);$('publicAssignmentUploadForm').addEventListener('submit',submitPublicAssignment);
 $('publicAssignmentCode').addEventListener('input',event=>{event.target.value=event.target.value.toUpperCase().replace(/[^A-F0-9]/g,'').slice(0,18);});
 ['publicAssignmentCode','publicStudentNis','publicStudentName'].forEach(id=>$(id).addEventListener('input',()=>{publicAssignmentPreview=null;$('publicAssignmentDetails').classList.add('hidden');$('publicAssignmentUploadForm').classList.add('hidden');$('publicAssignmentLookupStatus').textContent='';$('publicAssignmentUploadStatus').textContent='';}));
