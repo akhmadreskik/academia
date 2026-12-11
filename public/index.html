@@ -401,6 +401,21 @@
     #loginView .login-input-row input:-webkit-autofill:hover,
     #loginView .login-input-row input:-webkit-autofill:focus,
     #loginView .login-input-row input:-webkit-autofill:active{-webkit-text-fill-color:#fff4e6!important;-webkit-box-shadow:0 0 0 1000px #211d2b inset!important;box-shadow:0 0 0 1000px #211d2b inset!important;caret-color:#fff4e6;border-radius:.58rem;transition:background-color 9999s ease-out 0s}
+    .student-submit-cta{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(100%,39rem);margin:1rem auto 0;padding:1rem 1.15rem;border:1px solid #ffffff33;border-radius:1rem;background:#211d2bcc;color:#fff4e6;box-shadow:0 16px 38px #110d1e30;backdrop-filter:blur(14px)}
+    .student-submit-cta p{margin:.2rem 0 0;color:#c5bdd3;font-size:.78rem;line-height:1.45}
+    .student-submit-cta a{flex:none;padding:.7rem .9rem;border:1px solid #a887f2;border-radius:.75rem;color:#d0bfff;font-size:.82rem;font-weight:700;text-decoration:none;transition:background .2s ease,transform .2s ease}
+    .student-submit-cta a:hover{transform:translateY(-1px);background:#a887f21c}
+    .assignment-card{border:1px solid var(--line);border-radius:1rem;background:#fff;padding:1rem}
+    .assignment-state{display:inline-flex;align-items:center;border-radius:999px;padding:.25rem .65rem;font-size:.72rem;font-weight:750;background:#eef2f7;color:#475569}
+    .assignment-state--open{background:#ecfdf5;color:#047857}.assignment-state--closed{background:#fff1f2;color:#be123c}
+    .submission-status{display:inline-flex;border-radius:999px;padding:.2rem .55rem;font-size:.7rem;font-weight:700;background:#eff6ff;color:#1d4ed8}
+    .submission-status--graded{background:#ecfdf5;color:#047857}
+    .assignment-public-shell{min-height:100vh;min-height:100dvh;padding:clamp(1rem,4vw,3rem);background:radial-gradient(ellipse at 12% 0%,#ece4ff 0,transparent 38%),#f5f6fa}
+    .assignment-public-card{width:min(100%,46rem);margin:clamp(1rem,7vh,5rem) auto 0;padding:clamp(1.2rem,4vw,2.2rem)}
+    .assignment-public-brand{display:flex;align-items:center;gap:.7rem;color:#4f35a7;font-weight:850;letter-spacing:.08em}
+    .assignment-public-brand-mark{display:grid;width:2.5rem;height:2.5rem;place-items:center;border-radius:.8rem;background:#eee8ff;color:#6844c4}
+    .assignment-public-brand-mark svg{width:1.3rem;height:1.3rem;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    @media(max-width:700px){.student-submit-cta{align-items:flex-start;flex-direction:column}.student-submit-cta a{width:100%;text-align:center}.assignment-public-shell{padding:1rem}.assignment-public-card{margin:1rem auto;padding:1.1rem}}
   </style>
 </head>
 <body>
@@ -433,8 +448,30 @@
       <p id="installStatus" class="hidden text-xs mt-3" aria-live="polite"></p>
       <div class="login-form-divider"></div><p class="login-registration-note">Akun dibuat oleh administrator sekolah. Pendaftaran publik tidak tersedia.</p><p class="login-secure-note"><i></i>Privasi akun terjaga · Akses aman</p>
     </form>
+    <div class="student-submit-cta"><div><strong>Mau mengumpulkan tugas?</strong><p>Kirim tugas dengan nama dan kelas yang terdaftar. Guru akan memberi nilai melalui ACADEMIA.</p></div><a href="?kumpulkan-tugas=1">Kumpulkan Tugas <span aria-hidden="true">→</span></a></div>
   </section>
 </div>
+
+<section id="studentSubmissionView" class="hidden assignment-public-shell">
+  <div class="assignment-public-card card">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6"><div class="assignment-public-brand"><span class="assignment-public-brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M3 5.5v14A2.5 2.5 0 0 1 5.5 17H20"/></svg></span><span>ACADEMIA</span></div><a class="btn soft" href="./">Kembali ke login</a></div>
+    <p class="login-access-badge inline-flex">Portal pengumpulan tugas</p><h1 class="text-2xl md:text-3xl font-bold mt-4">Kirim tugas dengan mudah</h1><p class="muted mt-2 mb-6">Masukkan kode tugas dari guru, NIS, dan nama lengkap sesuai data sekolah. Pastikan berkas yang dipilih sudah benar.</p>
+    <form id="studentAssignmentLookupForm" class="grid gap-3">
+      <label class="text-sm font-semibold">Kode tugas *<input id="publicAssignmentCode" class="field mt-1" required autocomplete="off" placeholder="Minta kode tugas kepada guru"></label>
+      <div class="grid sm:grid-cols-2 gap-3"><label class="text-sm font-semibold">NIS *<input id="publicStudentNis" class="field mt-1" required autocomplete="username" inputmode="numeric" placeholder="NIS sesuai data sekolah"></label><label class="text-sm font-semibold">Nama lengkap *<input id="publicStudentName" class="field mt-1" required autocomplete="name" placeholder="Nama sesuai data sekolah"></label></div>
+      <button id="lookupAssignmentBtn" class="btn primary w-full" type="submit">Periksa Tugas</button>
+    </form>
+    <p id="publicAssignmentLookupStatus" class="text-sm mt-3" aria-live="polite"></p>
+    <div id="publicAssignmentDetails" class="hidden mt-5 rounded-xl border border-violet-100 bg-violet-50/70 p-4" aria-live="polite"></div>
+    <form id="publicAssignmentUploadForm" class="hidden mt-4" onsubmit="event.preventDefault()">
+      <label class="block text-sm font-semibold" for="publicAssignmentFile">Berkas tugas *<input id="publicAssignmentFile" class="field mt-1" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png" required></label>
+      <p class="muted text-xs mt-2">PDF, DOCX, JPG, atau PNG · maksimal 20 MB. Satu kali pengumpulan untuk setiap tugas.</p>
+      <button id="submitAssignmentBtn" class="btn primary w-full mt-3" type="submit">Kirim Tugas</button>
+    </form>
+    <p id="publicAssignmentUploadStatus" class="text-sm mt-3" aria-live="polite"></p>
+    <p class="muted text-xs mt-6">Gunakan kode yang dibagikan guru untuk kelas Anda. Jangan kirim kode tersebut ke orang lain.</p>
+  </div>
+</section>
 
 <dialog id="recoveryDialog" class="recovery-dialog"><form id="recoveryForm" class="p-6" onsubmit="event.preventDefault()"><div class="flex justify-between items-center gap-3 mb-4"><div><p class="login-access-badge inline-flex">Pemulihan akun</p><h2 class="font-bold text-xl mt-3">Buat kata sandi baru</h2></div><button type="button" class="text-xl" data-close="recoveryDialog" aria-label="Tutup">×</button></div><p class="muted text-sm mb-4">Tautan pemulihan berhasil dibuka. Buat kata sandi baru untuk akun ACADEMIA Anda.</p><label class="block text-sm font-semibold mb-1" for="recoveryPassword">Kata sandi baru</label><input id="recoveryPassword" class="field mb-3" type="password" minlength="8" autocomplete="new-password" required placeholder="Minimal 8 karakter"><label class="block text-sm font-semibold mb-1" for="recoveryPasswordConfirm">Ulangi kata sandi</label><input id="recoveryPasswordConfirm" class="field" type="password" minlength="8" autocomplete="new-password" required placeholder="Ketik ulang kata sandi"><p id="recoveryError" class="text-sm text-red-600 mt-3" aria-live="polite"></p><div class="flex justify-end gap-2 mt-5"><button type="button" class="btn soft" data-close="recoveryDialog">Batal</button><button id="recoverySubmitBtn" type="submit" class="btn primary">Simpan kata sandi</button></div></form></dialog>
 
@@ -452,6 +489,7 @@
         <button type="button" class="navbtn" data-page="students" data-icon="students" data-label="Data Siswa"></button>
         <button type="button" class="navbtn" data-page="classes" data-icon="classes" data-label="Manajemen Kelas"></button>
         <button type="button" class="navbtn" data-page="grades" data-icon="grades" data-label="Manajemen Nilai"></button>
+        <button type="button" class="navbtn" data-page="assignments" data-icon="assignments" data-label="Pengumpulan Tugas"></button>
         <button type="button" class="navbtn" data-page="attendance" data-icon="attendance" data-label="Absensi"></button>
         <button type="button" class="navbtn" data-page="reports" data-icon="reports" data-label="Laporan"></button>
         </div>
@@ -544,6 +582,14 @@
           <div class="card p-4 mt-4 overflow-x-auto"><div class="flex flex-wrap justify-between items-center gap-3 mb-4"><div><h2 class="font-bold">Legger Tahun Lalu</h2><p class="muted text-sm">Data historis sebagai acuan; tidak masuk ke perhitungan nilai tahun berjalan.</p><p class="muted text-xs mt-1">Isi satu baris per siswa, mapel, semester, dan tahun ajaran. Nilai 0–100; semester isi 1 atau 2. Baris contoh bertanda NIS CONTOH otomatis dilewati.</p></div><div class="flex flex-wrap gap-2"><button id="downloadLedgerTemplateBtn" class="btn soft" type="button">Unduh Template Excel</button><button id="importLedgerBtn" class="btn soft" type="button">Impor Excel</button><button id="addLedgerBtn" class="btn primary" type="button">＋ Tambah Legger</button><input id="ledgerCsvInput" class="hidden" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"></div></div><div class="grid sm:grid-cols-2 gap-3 mb-3"><input id="ledgerSearch" class="field" placeholder="Cari NIS, nama, kelas, atau mapel"><select id="ledgerYearFilter" class="field"><option value="">Semua tahun ajaran</option></select></div><table class="w-full"><thead><tr><th>Tahun Ajaran</th><th>Semester</th><th>NIS</th><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Nilai Asli</th><th>Nilai Akhir</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody id="ledgerBody"></tbody></table></div>
         </section>
 
+        <section id="page-assignments" class="page hidden">
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-4"><div><h1 class="text-2xl font-bold">Pengumpulan Tugas</h1><p class="muted text-sm">Buat tugas, bagikan kode kepada kelas, periksa hasil, lalu simpan nilai ke komponen Tugas.</p></div><button id="createAssignmentBtn" type="button" class="btn primary">＋ Buat Tugas</button></div>
+          <div class="grid sm:grid-cols-3 gap-3 mb-4"><div class="card p-4"><span class="muted text-xs">Tugas dibuat</span><strong id="assignmentCount" class="block text-2xl mt-1">0</strong></div><div class="card p-4"><span class="muted text-xs">Menunggu diperiksa</span><strong id="submissionPendingCount" class="block text-2xl mt-1">0</strong></div><div class="card p-4"><span class="muted text-xs">Sudah dinilai</span><strong id="submissionGradedCount" class="block text-2xl mt-1">0</strong></div></div>
+          <div class="card p-4 md:p-5 mb-4"><div class="flex flex-wrap items-center justify-between gap-3 mb-3"><div><h2 class="font-bold">Daftar Tugas</h2><p class="muted text-xs mt-1">Pilih tugas untuk melihat pengumpulan siswa.</p></div><button id="reloadAssignmentsBtn" class="btn soft" type="button">Muat Ulang</button></div><div id="assignmentTeacherList" class="grid md:grid-cols-2 xl:grid-cols-3 gap-3"><p class="muted text-sm">Memuat tugas…</p></div></div>
+          <div id="assignmentSubmissionsPanel" class="card p-4 md:p-5 hidden"><div class="flex flex-wrap items-start justify-between gap-3 mb-4"><div><p class="muted text-xs uppercase tracking-wide">Pengumpulan untuk</p><h2 id="selectedAssignmentTitle" class="font-bold text-lg mt-1"></h2><p id="selectedAssignmentMeta" class="muted text-sm mt-1"></p></div><div class="flex flex-wrap gap-2"><button id="regenerateAssignmentCodeBtn" class="btn soft" type="button">Buat Kode Baru</button><button id="toggleAssignmentOpenBtn" class="btn soft" type="button"></button></div></div><div class="table-wrap"><table class="w-full"><thead><tr><th>NIS</th><th>Nama Siswa</th><th>Dikirim</th><th>Status</th><th>Nilai</th><th>Berkas / Aksi</th></tr></thead><tbody id="assignmentSubmissionsBody"><tr><td colspan="6" class="muted">Pilih tugas untuk memuat pengumpulan.</td></tr></tbody></table></div></div>
+          <p id="assignmentTeacherStatus" class="muted text-xs mt-3" aria-live="polite">Berkas disimpan di bucket privat Supabase Storage. Berkas dapat dihapus setelah nilai disimpan; nilai dan riwayat pengumpulan tetap ada.</p>
+        </section>
+
         <section id="page-soal-uh" class="page hidden">
           <div class="mb-4"><h1 class="text-2xl font-bold">Bank Soal</h1><p class="muted text-sm">Kumpulan soal Ulangan Harian dari Google Drive.</p></div>
           <div class="card p-5"><h2 class="font-bold mb-2">Folder Google Drive</h2><p id="uhDriveStatus" class="muted text-sm">Folder bank soal Ulangan Harian sudah dihubungkan. Jika diminta, login ke akun Google yang diberi akses ke folder.</p><a id="uhDriveLink" class="btn primary inline-block mt-4" href="https://drive.google.com/drive/folders/1NlqbzQRojxS9ZF3aISSIB4l41b_vtCM4?usp=sharing" target="_blank" rel="noopener noreferrer">Buka Bank Soal</a></div>
@@ -613,6 +659,10 @@
 <dialog id="interactiveTopicDialog"><form id="interactiveTopicForm" class="p-6"><div class="flex justify-between items-center mb-4"><h2 id="interactiveTopicDialogTitle" class="font-bold text-lg">Tambah Topik</h2><button type="button" class="text-xl" data-close="interactiveTopicDialog">×</button></div><input id="interactiveTopicId" type="hidden"><label class="block text-sm font-semibold mb-3">Nama topik *<input id="interactiveTopicName" class="field mt-1" maxlength="120" placeholder="Contoh Stoikiometri" required></label><label class="block text-sm font-semibold mb-3">Deskripsi<input id="interactiveTopicDescriptionInput" class="field mt-1" maxlength="250" placeholder="Kumpulan materi pembelajaran"></label><label class="block text-sm font-semibold">Link folder materi (opsional)<input id="interactiveTopicDriveUrlInput" class="field mt-1" type="url" placeholder="https://drive.google.com/..."><span class="muted text-xs">Link bisa ditambahkan sekarang atau nanti.</span></label><div class="flex justify-end gap-2 mt-5"><button type="button" class="btn soft" data-close="interactiveTopicDialog">Batal</button><button id="saveInteractiveTopicBtn" type="submit" class="btn primary">Simpan Topik</button></div></form></dialog>
 
 <dialog id="gradeLedgerDialog"><form id="gradeLedgerForm" class="p-6"><div class="flex justify-between items-center mb-4"><h2 id="gradeLedgerDialogTitle" class="font-bold text-lg">Tambah Legger Tahun Lalu</h2><button type="button" class="text-xl" data-close="gradeLedgerDialog">×</button></div><input id="gradeLedgerId" type="hidden"><div class="grid md:grid-cols-2 gap-3"><label class="text-sm">Tahun ajaran *<input id="ledgerAcademicYear" class="field mt-1" placeholder="2025/2026" required></label><label class="text-sm">Semester *<select id="ledgerSemester" class="field mt-1"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></label><label class="text-sm">NIS *<input id="ledgerNis" class="field mt-1" required></label><label class="text-sm">Nama siswa *<input id="ledgerStudentName" class="field mt-1" required></label><label class="text-sm">Kelas *<input id="ledgerClassName" class="field mt-1" placeholder="XI-3" required></label><label class="text-sm">Mata pelajaran *<input id="ledgerSubjectName" class="field mt-1" required></label><label class="text-sm">Nilai Asli *<input id="ledgerOriginalScore" class="field mt-1" type="number" min="0" max="100" step="0.01" required></label><label class="text-sm">Nilai Akhir *<input id="ledgerFinalScore" class="field mt-1" type="number" min="0" max="100" step="0.01" required></label><label class="text-sm md:col-span-2">Catatan<input id="ledgerNotes" class="field mt-1" maxlength="500" placeholder="Opsional"></label></div><div class="flex justify-end gap-2 mt-5"><button type="button" class="btn soft" data-close="gradeLedgerDialog">Batal</button><button id="saveLedgerBtn" type="submit" class="btn primary">Simpan Legger</button></div></form></dialog>
+
+<dialog id="createAssignmentDialog"><form id="createAssignmentForm" class="p-5 md:p-6" onsubmit="event.preventDefault()"><div class="flex justify-between items-center gap-3 mb-4"><div><p class="login-access-badge inline-flex">Untuk satu kelas</p><h2 class="font-bold text-xl mt-3">Buat tugas baru</h2></div><button type="button" class="text-xl" data-close="createAssignmentDialog" aria-label="Tutup">×</button></div><div class="grid md:grid-cols-2 gap-3"><label class="text-sm font-semibold md:col-span-2">Judul tugas *<input id="assignmentTitleInput" class="field mt-1" maxlength="160" required placeholder="Contoh: Laporan Praktikum Stoikiometri"></label><label class="text-sm font-semibold">Kelas *<select id="assignmentClassInput" class="field mt-1" required></select></label><label class="text-sm font-semibold">Mata pelajaran *<select id="assignmentSubjectInput" class="field mt-1" required></select></label><label class="text-sm font-semibold">Komponen nilai Tugas *<select id="assignmentComponentInput" class="field mt-1" required></select></label><label class="text-sm font-semibold">Tahun ajaran *<input id="assignmentYearInput" class="field mt-1" required placeholder="2026/2027"></label><label class="text-sm font-semibold">Semester *<select id="assignmentSemesterInput" class="field mt-1"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></label><label class="text-sm font-semibold">Batas pengumpulan<input id="assignmentDueInput" class="field mt-1" type="datetime-local"></label><label class="text-sm font-semibold md:col-span-2">Petunjuk tugas<textarea id="assignmentInstructionsInput" class="field mt-1" rows="3" maxlength="1500" placeholder="Tulis instruksi singkat atau kriteria pengumpulan (opsional)"></textarea></label></div><p class="muted text-xs mt-3">Pilih komponen kategori Tugas yang belum terhubung ke tugas lain. Buat dahulu di Manajemen Nilai jika belum tersedia.</p><p id="createAssignmentStatus" class="text-sm mt-3" aria-live="polite"></p><div class="flex justify-end gap-2 mt-5"><button type="button" class="btn soft" data-close="createAssignmentDialog">Batal</button><button id="saveAssignmentBtn" type="submit" class="btn primary">Buat Tugas</button></div></form></dialog>
+<dialog id="assignmentCodeDialog"><div class="p-5 md:p-6"><div class="flex justify-between items-center gap-3"><div><p class="login-access-badge inline-flex">Kode untuk siswa</p><h2 class="font-bold text-xl mt-3">Bagikan kode tugas ini</h2></div><button type="button" class="text-xl" data-close="assignmentCodeDialog" aria-label="Tutup">×</button></div><p class="muted text-sm mt-3">Berikan kode ini hanya kepada siswa di kelas yang dipilih. Kode hanya ditampilkan sekarang; jika hilang, buat kode baru dari halaman tugas.</p><div id="assignmentCodeValue" class="mt-4 rounded-xl bg-violet-50 p-4 text-center font-mono text-2xl font-bold tracking-[.2em] text-violet-800 select-all"></div><div class="flex flex-wrap justify-end gap-2 mt-4"><button id="copyAssignmentCodeBtn" type="button" class="btn soft">Salin Kode</button><button type="button" class="btn primary" data-close="assignmentCodeDialog">Selesai</button></div></div></dialog>
+<dialog id="reviewAssignmentDialog"><form id="reviewAssignmentForm" class="p-5 md:p-6" onsubmit="event.preventDefault()"><div class="flex justify-between items-start gap-3 mb-4"><div><p class="login-access-badge inline-flex">Pemeriksaan tugas</p><h2 id="reviewSubmissionStudent" class="font-bold text-xl mt-3"></h2><p id="reviewSubmissionMeta" class="muted text-sm mt-1"></p></div><button type="button" class="text-xl" data-close="reviewAssignmentDialog" aria-label="Tutup">×</button></div><div class="rounded-lg bg-slate-50 p-3 mb-4"><span class="muted text-xs">Berkas</span><p id="reviewSubmissionFile" class="font-semibold text-sm break-all mt-1"></p><a id="reviewSubmissionOpenLink" class="btn soft inline-flex mt-2 hidden" target="_blank" rel="noopener noreferrer">Buka berkas</a></div><input id="reviewSubmissionId" type="hidden"><label class="block text-sm font-semibold">Nilai *<input id="reviewSubmissionScore" class="field mt-1" type="number" min="0" step="0.01" required></label><p id="reviewSubmissionMaxScore" class="muted text-xs mt-1"></p><label class="block text-sm font-semibold mt-3">Umpan balik<textarea id="reviewSubmissionFeedback" class="field mt-1" rows="3" maxlength="1500" placeholder="Catatan untuk siswa (opsional)"></textarea></label><p id="reviewSubmissionStatus" class="text-sm mt-3" aria-live="polite"></p><div class="flex justify-end gap-2 mt-5"><button type="button" class="btn soft" data-close="reviewAssignmentDialog">Batal</button><button id="saveSubmissionGradeBtn" type="submit" class="btn primary">Simpan Nilai ke Manajemen Nilai</button></div></form></dialog>
 
 <dialog id="rosterScanDialog">
   <div class="p-6">
@@ -710,8 +760,9 @@ document.getElementById('loginForm')?.addEventListener('submit',event=>{
 const SUPABASE_URL = "https://fdxzsszqwoturvkxmxas.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nmHZzscFNlAIpf7PDgLWGg_AWBK9cco";
 const db = window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY):null;
+const IS_STUDENT_SUBMISSION_PORTAL=new URLSearchParams(window.location.search).get('kumpulkan-tugas')==='1';
 const $ = id => document.getElementById(id);
-let currentUser=null, profile=null, students=[], classes=[], subjects=[], components=[], interactiveTopics=[], activeInteractiveTopicId=null, gradeLedgerRows=[], attendanceSessions=[], editingAttendanceSessionId=null, currentPage='dashboard', realtimeChannel=null, lastReport=[], rosterPhotoUrl=null, editingComponentId=null, selectedSubjectId=null, deferredInstallPrompt=null;
+let currentUser=null, profile=null, students=[], classes=[], subjects=[], components=[], interactiveTopics=[], activeInteractiveTopicId=null, gradeLedgerRows=[], attendanceSessions=[], editingAttendanceSessionId=null, currentPage='dashboard', realtimeChannel=null, lastReport=[], rosterPhotoUrl=null, editingComponentId=null, selectedSubjectId=null, deferredInstallPrompt=null, assignmentRows=[], assignmentSubmissionRows=[], selectedAssignmentId=null, publicAssignmentPreview=null, lastGeneratedAssignmentCode='';
 function withTimeout(task,milliseconds,message){let timer;return Promise.race([Promise.resolve(task),new Promise((_,reject)=>{timer=window.setTimeout(()=>reject(new Error(message)),milliseconds);})]).finally(()=>window.clearTimeout(timer));}
 function transitionAuthView(showApp){
   const target=showApp?$('appView'):$('loginView'),reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -811,6 +862,7 @@ const navIconMarkup={
   medal:'<circle cx="12" cy="8" r="5"/><path d="m8.5 12-1 9 4.5-2.5 4.5 2.5-1-9"/><path d="m10.4 8 1.1 1.1L13.8 7"/>',
   book:'<path d="M12 7v14M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-3a4 4 0 0 0-4 2 4 4 0 0 0-4-2H5a2 2 0 0 1-2-2Z"/>',
   game:'<path d="M6 11h4M8 9v4M15 10h.01M18 12h.01"/><path d="M6.5 6h11a3 3 0 0 1 2.9 2.2l1 4a3 3 0 0 1-4.6 3.2l-2.1-1.4H9.3l-2.1 1.4a3 3 0 0 1-4.6-3.2l1-4A3 3 0 0 1 6.5 6Z"/>',
+  assignments:'<path d="M8 3h8l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2Z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>',
   attendance:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16.5 9"/>',
   reports:'<path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="7" rx=".7"/><rect x="13" y="7" width="3" height="11" rx=".7"/><rect x="19" y="4" width="2" height="14" rx=".7"/>',
   bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
@@ -861,7 +913,7 @@ function showPage(page){
     closeHeaderPopovers();currentPage=page;
     document.querySelectorAll('.page').forEach(section=>section.classList.add('hidden'));
     $('page-'+page)?.classList.remove('hidden');
-    const pageLabels={dashboard:'Ringkasan',students:'Data Siswa',classes:'Manajemen Kelas',grades:'Manajemen Nilai','soal-uh':'Bank Soal','soal-osn':'Kumpulan Soal OSN','learning-docs':'Perangkat Pembelajaran',interactive:'Ruang Interaktif',attendance:'Absensi Pertemuan',reports:'Laporan Akademik',notifications:'Notifikasi',audit:'Audit Trail'};
+    const pageLabels={dashboard:'Ringkasan',students:'Data Siswa',classes:'Manajemen Kelas',grades:'Manajemen Nilai',assignments:'Pengumpulan Tugas','soal-uh':'Bank Soal','soal-osn':'Kumpulan Soal OSN','learning-docs':'Perangkat Pembelajaran',interactive:'Ruang Interaktif',attendance:'Absensi Pertemuan',reports:'Laporan Akademik',notifications:'Notifikasi',audit:'Audit Trail'};
     $('breadcrumbPage').textContent=pageLabels[page]||page;
     $('pageTitle').textContent=page==='dashboard'?'Ringkasan Akademik':pageLabels[page]||page;
     document.querySelectorAll('.navbtn[data-page]').forEach(button=>{const active=button.dataset.page===page;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
@@ -870,6 +922,7 @@ function showPage(page){
     if(page==='students')renderStudents();
     if(page==='classes'){renderClasses();renderSubjects();}
     if(page==='grades'){prepareGrades();loadGradeLedger();}
+    if(page==='assignments')loadTeacherAssignments();
     if(page==='interactive')loadInteractiveTopics();
     if(page==='attendance'){prepareAttendance();loadAttendanceSessions();}
     if(page==='notifications')loadNotifications();
@@ -1007,6 +1060,161 @@ $('interactiveTopicForm').addEventListener('submit',async event=>{
   }
   $('interactiveTopicDialog').close();await loadInteractiveTopics();if(keepDetailOpen)openInteractiveTopic(interactiveTopics.find(topic=>topic.id===id));alertBox(id?`Topik ${name} berhasil diperbarui.`:`Topik ${name} berhasil ditambahkan.`,'success');
 });
+
+const ASSIGNMENT_BUCKET='assignment-submissions';
+const ASSIGNMENT_MAX_BYTES=20*1024*1024;
+const ASSIGNMENT_MIME_TYPES=['application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document','image/jpeg','image/png'];
+const assignmentComponentById=new Map();
+function assignmentClassName(id){return classes.find(row=>row.id===id)?.name||'Kelas';}
+function assignmentSubjectName(id){return subjects.find(row=>row.id===id)?.name||'Mata pelajaran';}
+function assignmentStudent(id){return students.find(row=>row.id===id);}
+function assignmentMessage(id,message,isError=false){const el=$(id);if(!el)return;el.textContent=message||'';el.className=`text-sm mt-3 ${isError?'text-red-700':'text-emerald-700'}`;}
+function setAssignmentCode(code){lastGeneratedAssignmentCode=String(code||'');$('assignmentCodeValue').textContent=lastGeneratedAssignmentCode;$('assignmentCodeDialog').showModal();}
+async function loadAssignmentComponents(){
+  const classId=$('assignmentClassInput').value,subjectId=$('assignmentSubjectInput').value,year=$('assignmentYearInput').value.trim(),semester=Number($('assignmentSemesterInput').value);
+  const select=$('assignmentComponentInput');select.innerHTML='<option value="">Memuat komponen Tugas…</option>';
+  if(!classId||!subjectId||!year){select.innerHTML='<option value="">Pilih kelas, mapel, dan tahun ajaran</option>';return;}
+  const {data,error}=await db.from('assessment_components').select('id,name,category,class_id,subject_id,weight,max_score,academic_year,semester,is_active').eq('subject_id',subjectId).or(`class_id.is.null,class_id.eq.${classId}`).eq('academic_year',year).eq('semester',semester).eq('category','tugas').eq('is_active',true).order('created_at');
+  if(error){select.innerHTML='<option value="">Gagal memuat komponen</option>';assignmentMessage('createAssignmentStatus','Komponen Tugas belum dapat dimuat: '+error.message,true);return;}
+  assignmentComponentById.clear();(data||[]).forEach(row=>assignmentComponentById.set(row.id,row));
+  const used=new Set(assignmentRows.map(row=>row.assessment_component_id));
+  const available=(data||[]).filter(row=>!used.has(row.id));
+  select.innerHTML='<option value="">Pilih komponen nilai</option>'+available.map(row=>`<option value="${row.id}">${escapeHtml(row.name)} · bobot ${escapeHtml(row.weight)}%</option>`).join('');
+  if(!available.length)assignmentMessage('createAssignmentStatus',(data||[]).length?'Semua komponen Tugas untuk kelas/mapel/tahun/semester ini sudah terhubung ke tugas lain. Tambahkan komponen Tugas baru.':'Belum ada komponen nilai kategori Tugas yang cocok. Tambahkan dahulu di Manajemen Nilai.',true);
+  else assignmentMessage('createAssignmentStatus','Pilih satu komponen Tugas yang akan menerima nilai dari pemeriksaan ini.');
+}
+function renderTeacherAssignments(){
+  const list=$('assignmentTeacherList');
+  if(!assignmentRows.length){list.innerHTML='<div class="rounded-xl border border-dashed border-slate-300 p-5 muted text-sm md:col-span-2 xl:col-span-3">Belum ada tugas. Pilih <strong>Buat Tugas</strong> untuk menambahkan tugas pertama.</div>';}
+  else list.innerHTML=assignmentRows.map(task=>{
+    const submissions=assignmentSubmissionRows.filter(row=>row.assignment_id===task.id),pending=submissions.filter(row=>row.status==='submitted').length,graded=submissions.filter(row=>row.status==='graded').length;
+    const active=task.id===selectedAssignmentId;
+    return `<article class="assignment-card ${active?'ring-2 ring-violet-400':''}"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><span class="assignment-state ${task.is_open?'assignment-state--open':'assignment-state--closed'}">${task.is_open?'Menerima tugas':'Ditutup'}</span><h3 class="font-bold mt-3">${escapeHtml(task.title)}</h3><p class="muted text-sm mt-1">${escapeHtml(assignmentClassName(task.class_id))} · ${escapeHtml(assignmentSubjectName(task.subject_id))}</p><p class="muted text-xs mt-2">${pending} menunggu · ${graded} sudah dinilai</p></div><button class="btn soft !px-3" type="button" data-select-assignment="${task.id}">Lihat</button></div></article>`;
+  }).join('');
+  $('assignmentCount').textContent=String(assignmentRows.length);
+  $('submissionPendingCount').textContent=String(assignmentSubmissionRows.filter(row=>row.status==='submitted').length);
+  $('submissionGradedCount').textContent=String(assignmentSubmissionRows.filter(row=>row.status==='graded').length);
+  renderAssignmentSubmissions();
+}
+async function loadTeacherAssignments(){
+  if(profile?.role!=='administrator'){$('assignmentTeacherList').innerHTML='<p class="text-sm text-red-700">Halaman ini hanya tersedia untuk Administrator.</p>';return;}
+  $('assignmentTeacherList').innerHTML='<p class="muted text-sm">Memuat tugas…</p>';
+  const [tasksResult,submissionsResult]=await Promise.all([db.from('assignment_tasks').select('id,class_id,subject_id,assessment_component_id,title,instructions,academic_year,semester,due_at,is_open,created_at,updated_at').order('created_at',{ascending:false}),db.from('task_submissions').select('id,assignment_id,student_id,storage_path,original_file_name,content_type,file_size_bytes,status,score,feedback,graded_by,graded_at,submitted_at,file_deleted_at,created_at').order('created_at',{ascending:false})]);
+  if(tasksResult.error||submissionsResult.error){const error=tasksResult.error||submissionsResult.error;$('assignmentTeacherList').innerHTML=`<p class="text-sm text-red-700">Gagal memuat daftar tugas: ${escapeHtml(error.message)}. Jalankan SQL patch pengumpulan tugas terlebih dahulu.</p>`;return;}
+  assignmentRows=tasksResult.data||[];assignmentSubmissionRows=submissionsResult.data||[];
+  const componentIds=[...new Set(assignmentRows.map(row=>row.assessment_component_id).filter(Boolean))];assignmentComponentById.clear();
+  if(componentIds.length){const result=await db.from('assessment_components').select('id,name,max_score,category').in('id',componentIds);if(!result.error)(result.data||[]).forEach(row=>assignmentComponentById.set(row.id,row));}
+  if(selectedAssignmentId&&!assignmentRows.some(row=>row.id===selectedAssignmentId))selectedAssignmentId=null;
+  renderTeacherAssignments();
+}
+function renderAssignmentSubmissions(){
+  const panel=$('assignmentSubmissionsPanel'),task=assignmentRows.find(row=>row.id===selectedAssignmentId);
+  if(!task){panel.classList.add('hidden');return;}
+  panel.classList.remove('hidden');$('selectedAssignmentTitle').textContent=task.title;$('selectedAssignmentMeta').textContent=`${assignmentClassName(task.class_id)} · ${assignmentSubjectName(task.subject_id)} · ${task.academic_year} / Semester ${task.semester}`;
+  $('toggleAssignmentOpenBtn').textContent=task.is_open?'Tutup Pengumpulan':'Buka Pengumpulan';
+  const body=$('assignmentSubmissionsBody'),rows=assignmentSubmissionRows.filter(row=>row.assignment_id===task.id);
+  if(!rows.length){body.innerHTML='<tr><td colspan="6" class="muted">Belum ada siswa yang mengumpulkan tugas ini.</td></tr>';return;}
+  body.innerHTML=rows.map(row=>{
+    const student=assignmentStudent(row.student_id),name=student?.full_name||'Siswa',nis=student?.nis||'—';
+    const status=row.status==='graded'?'Sudah dinilai':row.status==='submitted'?'Menunggu pemeriksaan':'Unggahan belum selesai';
+    const file=row.file_deleted_at?'<span class="muted text-xs">Berkas dihapus</span>':`<button type="button" class="btn soft !px-2 !py-1 text-xs" data-submission-link="${row.id}">Siapkan berkas</button>`;
+    const action=row.status==='submitted'||row.status==='graded'?`<button type="button" class="text-violet-700 font-semibold ml-2" data-review-submission="${row.id}">${row.status==='graded'?'Lihat / Ubah Nilai':'Periksa & Nilai'}</button>`:row.status==='uploading'?`<button type="button" class="text-amber-700 font-semibold ml-2" data-confirm-submission="${row.id}">Konfirmasi Unggah</button>`:'';
+    const remove=row.status==='graded'&&!row.file_deleted_at?`<button type="button" class="text-rose-700 font-semibold ml-2" data-delete-submission-file="${row.id}">Hapus Berkas</button>`:'';
+    return `<tr><td>${escapeHtml(nis)}</td><td>${escapeHtml(name)}</td><td>${row.submitted_at?new Date(row.submitted_at).toLocaleString('id-ID'):'—'}</td><td><span class="submission-status ${row.status==='graded'?'submission-status--graded':''}">${status}</span></td><td>${row.score===null||row.score===undefined?'—':escapeHtml(row.score)}</td><td><div class="flex flex-wrap items-center gap-1"><span data-file-link-wrap="${row.id}">${file}</span>${action}${remove}</div><span class="block" data-file-link-result="${row.id}"></span></td></tr>`;
+  }).join('');
+}
+function openCreateAssignmentDialog(){
+  if(profile?.role!=='administrator')return alertBox('Hanya Administrator yang dapat membuat tugas.','error');
+  $('createAssignmentForm').reset();$('assignmentYearInput').value=$('gradeYear').value.trim()||'2026/2027';$('assignmentSemesterInput').value=$('gradeSemester').value;
+  fillSelect('assignmentClassInput',classes.filter(row=>row.is_active));fillSelect('assignmentSubjectInput',subjects.filter(row=>row.is_active));$('assignmentComponentInput').innerHTML='<option value="">Pilih kelas dan mapel dahulu</option>';assignmentMessage('createAssignmentStatus','');
+  $('createAssignmentDialog').showModal();loadAssignmentComponents();
+}
+async function createAssignmentFromForm(event){
+  event.preventDefault();const button=$('saveAssignmentBtn');button.disabled=true;button.textContent='Menyimpan…';assignmentMessage('createAssignmentStatus','');
+  try{
+    const dueValue=$('assignmentDueInput').value;
+    const args={p_class_id:$('assignmentClassInput').value,p_subject_id:$('assignmentSubjectInput').value,p_assessment_component_id:$('assignmentComponentInput').value,p_title:$('assignmentTitleInput').value.trim(),p_instructions:$('assignmentInstructionsInput').value.trim(),p_academic_year:$('assignmentYearInput').value.trim(),p_semester:Number($('assignmentSemesterInput').value),p_due_at:dueValue?new Date(dueValue).toISOString():null};
+    const {data,error}=await withTimeout(db.rpc('create_assignment_task',args),20000,'Waktu tunggu membuat tugas habis.');if(error)throw error;
+    $('createAssignmentDialog').close();await loadTeacherAssignments();selectedAssignmentId=data.assignment_id;renderTeacherAssignments();setAssignmentCode(data.code);alertBox('Tugas berhasil dibuat. Bagikan kode kepada siswa di kelas tersebut.','success');
+  }catch(error){assignmentMessage('createAssignmentStatus','Tugas gagal dibuat: '+(error?.message||error),true);}
+  finally{button.disabled=false;button.textContent='Buat Tugas';}
+}
+async function regenerateSelectedAssignmentCode(){
+  if(!selectedAssignmentId)return;const {data,error}=await db.rpc('regenerate_assignment_code',{p_assignment_id:selectedAssignmentId});if(error)return alertBox('Kode baru gagal dibuat: '+error.message,'error');setAssignmentCode(data.code);alertBox('Kode lama tidak berlaku lagi. Bagikan kode baru ini kepada siswa.','success');
+}
+async function toggleSelectedAssignmentOpen(){
+  const task=assignmentRows.find(row=>row.id===selectedAssignmentId);if(!task)return;
+  const {error}=await db.rpc('set_assignment_open',{p_assignment_id:task.id,p_is_open:!task.is_open});if(error)return alertBox('Status tugas gagal diubah: '+error.message,'error');
+  await loadTeacherAssignments();alertBox(task.is_open?'Pengumpulan tugas ditutup.':'Pengumpulan tugas dibuka kembali.','success');
+}
+async function prepareReviewSubmission(id){
+  const row=assignmentSubmissionRows.find(item=>item.id===id),task=assignmentRows.find(item=>item.id===row?.assignment_id);if(!row||!task)return;
+  const student=assignmentStudent(row.student_id),component=assignmentComponentById.get(task.assessment_component_id);
+  $('reviewSubmissionId').value=row.id;$('reviewSubmissionStudent').textContent=student?.full_name||'Siswa';$('reviewSubmissionMeta').textContent=`${student?.nis||'—'} · ${assignmentClassName(task.class_id)} · ${task.title}`;$('reviewSubmissionFile').textContent=row.original_file_name||'Berkas tugas';$('reviewSubmissionScore').value=row.score??'';$('reviewSubmissionScore').max=String(component?.max_score??100);$('reviewSubmissionMaxScore').textContent=`Nilai maksimal: ${component?.max_score??100}`;$('reviewSubmissionFeedback').value=row.feedback||'';$('reviewSubmissionStatus').textContent='';
+  const link=$('reviewSubmissionOpenLink');link.classList.add('hidden');link.removeAttribute('href');
+  if(!row.file_deleted_at){const {data,error}=await db.storage.from(ASSIGNMENT_BUCKET).createSignedUrl(row.storage_path,300);if(!error&&data?.signedUrl){link.href=data.signedUrl;link.classList.remove('hidden');}}
+  $('reviewAssignmentDialog').showModal();
+}
+async function saveReviewedSubmission(event){
+  event.preventDefault();const button=$('saveSubmissionGradeBtn'),score=Number($('reviewSubmissionScore').value),max=Number($('reviewSubmissionScore').max||100);
+  if(!Number.isFinite(score)||score<0||score>max)return assignmentMessage('reviewSubmissionStatus',`Nilai harus antara 0 dan ${max}.`,true);
+  button.disabled=true;button.textContent='Menyimpan nilai…';assignmentMessage('reviewSubmissionStatus','');
+  try{const {error}=await withTimeout(db.rpc('grade_assignment_submission',{p_submission_id:$('reviewSubmissionId').value,p_score:score,p_feedback:$('reviewSubmissionFeedback').value.trim()}),20000,'Waktu tunggu menyimpan nilai habis.');if(error)throw error;$('reviewAssignmentDialog').close();await loadTeacherAssignments();alertBox('Nilai tersimpan pada komponen Tugas yang dipilih dan tercatat di pengumpulan.','success');}
+  catch(error){assignmentMessage('reviewSubmissionStatus','Nilai gagal disimpan: '+(error?.message||error),true);}
+  finally{button.disabled=false;button.textContent='Simpan Nilai ke Manajemen Nilai';}
+}
+async function deleteReviewedSubmissionFile(id){
+  const row=assignmentSubmissionRows.find(item=>item.id===id);if(!row||row.status!=='graded'||row.file_deleted_at)return;
+  const student=assignmentStudent(row.student_id);if(!confirm(`Hapus permanen berkas tugas milik ${student?.full_name||'siswa ini'}? Nilai dan catatan penilaian akan tetap tersimpan.`))return;
+  const {error:removeError}=await db.storage.from(ASSIGNMENT_BUCKET).remove([row.storage_path]);if(removeError)return alertBox('Berkas gagal dihapus: '+removeError.message,'error');
+  const {error}=await db.rpc('mark_assignment_file_deleted',{p_submission_id:id});if(error)return alertBox('Berkas sudah dihapus, tetapi statusnya belum diperbarui. Tekan Hapus Berkas sekali lagi agar metadata tersinkron: '+error.message,'error');
+  await loadTeacherAssignments();alertBox('Berkas tugas dihapus. Nilai dan metadata tetap tersimpan.','success');
+}
+async function confirmAssignmentUpload(id){
+  if(!confirm('Konfirmasi pengumpulan ini setelah memastikan berkasnya berhasil terunggah?'))return;
+  const {error}=await db.rpc('admin_finalize_assignment_submission',{p_submission_id:id});if(error)return alertBox('Pengumpulan belum dapat dikonfirmasi: '+error.message,'error');
+  await loadTeacherAssignments();alertBox('Pengumpulan berhasil dikonfirmasi dan siap dinilai.','success');
+}
+async function prepareSubmissionFileLink(id){
+  const row=assignmentSubmissionRows.find(item=>item.id===id);if(!row||row.file_deleted_at)return alertBox('Berkas tidak tersedia.','error');
+  const result=await db.storage.from(ASSIGNMENT_BUCKET).createSignedUrl(row.storage_path,300);if(result.error)return alertBox('Tautan berkas gagal dibuat: '+result.error.message,'error');
+  const wrap=document.querySelector(`[data-file-link-result="${id}"]`);if(!wrap)return;const link=document.createElement('a');link.href=result.data.signedUrl;link.target='_blank';link.rel='noopener noreferrer';link.className='text-violet-700 underline text-xs';link.textContent='Buka / Unduh (5 menit)';wrap.replaceChildren(link);
+}
+async function lookupPublicAssignment(event){
+  event.preventDefault();const button=$('lookupAssignmentBtn'),code=$('publicAssignmentCode').value.trim().toUpperCase(),nis=$('publicStudentNis').value.trim(),fullName=$('publicStudentName').value.trim();button.disabled=true;button.textContent='Memeriksa…';assignmentMessage('publicAssignmentLookupStatus','');$('publicAssignmentDetails').classList.add('hidden');$('publicAssignmentUploadForm').classList.add('hidden');publicAssignmentPreview=null;
+  try{if(!db)throw new Error('Layanan ACADEMIA belum tersambung. Periksa koneksi lalu muat ulang.');const {data,error}=await withTimeout(db.rpc('get_assignment_preview',{p_code:code,p_nis:nis,p_full_name:fullName}),20000,'Waktu tunggu memeriksa kode habis.');if(error)throw error;publicAssignmentPreview=data;$('publicAssignmentDetails').innerHTML=`<strong class="block text-violet-900">${escapeHtml(data.title)}</strong><span class="block text-sm mt-1">${escapeHtml(data.class_name)} · ${escapeHtml(data.subject_name)}</span><span class="block text-sm mt-1">Untuk: ${escapeHtml(data.student_name)}</span>${data.due_at?`<span class="block text-xs muted mt-2">Batas: ${new Date(data.due_at).toLocaleString('id-ID')}</span>`:''}${data.instructions?`<p class="text-sm mt-3 whitespace-pre-wrap">${escapeHtml(data.instructions)}</p>`:''}`;$('publicAssignmentDetails').classList.remove('hidden');$('publicAssignmentUploadForm').classList.remove('hidden');$('publicAssignmentUploadStatus').textContent='';}
+  catch(error){assignmentMessage('publicAssignmentLookupStatus','Tugas tidak dapat ditemukan atau data siswa tidak cocok. Periksa kode, NIS, nama lengkap, dan status tugas. '+(error?.message||''),true);}
+  finally{button.disabled=false;button.textContent='Periksa Tugas';}
+}
+function assignmentMimeForFile(file){const byName={pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png'};return file.type||byName[file.name.split('.').pop().toLowerCase()]||'';}
+async function submitPublicAssignment(event){
+  event.preventDefault();if(!publicAssignmentPreview)return;const file=$('publicAssignmentFile').files?.[0];if(!file)return assignmentMessage('publicAssignmentUploadStatus','Pilih berkas tugas terlebih dahulu.',true);
+  const mime=assignmentMimeForFile(file);if(!ASSIGNMENT_MIME_TYPES.includes(mime))return assignmentMessage('publicAssignmentUploadStatus','Format berkas yang didukung hanya PDF, DOCX, JPG, atau PNG.',true);if(file.size>ASSIGNMENT_MAX_BYTES)return assignmentMessage('publicAssignmentUploadStatus','Ukuran file melebihi batas 20 MB.',true);
+  const button=$('submitAssignmentBtn');button.disabled=true;button.textContent='Mengunggah…';assignmentMessage('publicAssignmentUploadStatus','Mengunggah berkas dengan aman ke penyimpanan privat…');let submissionId=null,uploaded=false;
+  try{
+    const code=$('publicAssignmentCode').value.trim().toUpperCase(),nis=$('publicStudentNis').value.trim(),name=$('publicStudentName').value.trim();
+    const {data,error}=await withTimeout(db.rpc('create_assignment_submission',{p_code:code,p_nis:nis,p_full_name:name,p_original_file_name:file.name.slice(0,200),p_content_type:mime,p_file_size_bytes:file.size}),20000,'Waktu tunggu menyiapkan pengumpulan habis.');if(error)throw error;submissionId=data.submission_id;
+    const upload=await db.storage.from(ASSIGNMENT_BUCKET).upload(data.storage_path,file,{contentType:mime,cacheControl:'3600',upsert:false});if(upload.error)throw upload.error;uploaded=true;
+    let final=await db.rpc('finalize_assignment_submission',{p_submission_id:submissionId,p_code:code,p_nis:nis});if(final.error)final=await db.rpc('finalize_assignment_submission',{p_submission_id:submissionId,p_code:code,p_nis:nis});if(final.error)throw new Error('Berkas sudah terunggah, tetapi konfirmasi belum berhasil. Jangan mengirim ulang; hubungi guru agar statusnya diperiksa. Detail: '+final.error.message);
+    $('publicAssignmentUploadForm').reset();$('publicAssignmentUploadForm').classList.add('hidden');assignmentMessage('publicAssignmentUploadStatus','Tugas berhasil dikirim. Anda dapat menutup halaman ini.');
+  }catch(error){
+    if(submissionId&&!uploaded){const code=$('publicAssignmentCode').value.trim().toUpperCase(),nis=$('publicStudentNis').value.trim();await db.rpc('cancel_assignment_submission',{p_submission_id:submissionId,p_code:code,p_nis:nis}).catch(()=>{});}
+    assignmentMessage('publicAssignmentUploadStatus','Pengumpulan gagal: '+(error?.message||error),true);
+  }finally{button.disabled=false;button.textContent='Kirim Tugas';}
+}
+$('createAssignmentBtn').addEventListener('click',openCreateAssignmentDialog);
+$('reloadAssignmentsBtn').addEventListener('click',loadTeacherAssignments);
+$('createAssignmentForm').addEventListener('submit',createAssignmentFromForm);
+$('assignmentClassInput').addEventListener('change',loadAssignmentComponents);$('assignmentSubjectInput').addEventListener('change',loadAssignmentComponents);$('assignmentYearInput').addEventListener('change',loadAssignmentComponents);$('assignmentSemesterInput').addEventListener('change',loadAssignmentComponents);
+$('assignmentTeacherList').addEventListener('click',event=>{const button=event.target.closest('[data-select-assignment]');if(!button)return;selectedAssignmentId=button.dataset.selectAssignment;renderTeacherAssignments();});
+$('assignmentSubmissionsBody').addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;if(button.dataset.reviewSubmission)prepareReviewSubmission(button.dataset.reviewSubmission);if(button.dataset.deleteSubmissionFile)deleteReviewedSubmissionFile(button.dataset.deleteSubmissionFile);if(button.dataset.submissionLink)prepareSubmissionFileLink(button.dataset.submissionLink);if(button.dataset.confirmSubmission)confirmAssignmentUpload(button.dataset.confirmSubmission);});
+$('regenerateAssignmentCodeBtn').addEventListener('click',regenerateSelectedAssignmentCode);$('toggleAssignmentOpenBtn').addEventListener('click',toggleSelectedAssignmentOpen);$('reviewAssignmentForm').addEventListener('submit',saveReviewedSubmission);
+$('copyAssignmentCodeBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastGeneratedAssignmentCode);alertBox('Kode tugas disalin.','success');}catch{alertBox('Salin kode secara manual dari kotak kode.','error');}});
+$('studentAssignmentLookupForm').addEventListener('submit',lookupPublicAssignment);$('publicAssignmentUploadForm').addEventListener('submit',submitPublicAssignment);
+$('publicAssignmentCode').addEventListener('input',event=>{event.target.value=event.target.value.toUpperCase().replace(/[^A-F0-9]/g,'').slice(0,18);});
+['publicAssignmentCode','publicStudentNis','publicStudentName'].forEach(id=>$(id).addEventListener('input',()=>{publicAssignmentPreview=null;$('publicAssignmentDetails').classList.add('hidden');$('publicAssignmentUploadForm').classList.add('hidden');$('publicAssignmentLookupStatus').textContent='';$('publicAssignmentUploadStatus').textContent='';}));
+$('publicAssignmentFile').addEventListener('change',()=>{const file=$('publicAssignmentFile').files?.[0];if(file&&file.size>ASSIGNMENT_MAX_BYTES)assignmentMessage('publicAssignmentUploadStatus','Ukuran file melebihi batas 20 MB.',true);else if(file)assignmentMessage('publicAssignmentUploadStatus',`${file.name} siap dikirim.`);});
+if(IS_STUDENT_SUBMISSION_PORTAL){$('loginView').classList.add('hidden');$('appView').classList.add('hidden');$('studentSubmissionView').classList.remove('hidden');}
 if(db){
   $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();});
   db.auth.onAuthStateChange(async(event,session)=>{
@@ -1775,7 +1983,7 @@ function subscribeRealtime(){
     .on('postgres_changes',{event:'*',schema:'public',table:'classes'},async()=>{await loadMasterData();if(currentPage==='classes')renderClasses();})
     .subscribe();
 }
-if(db)db.auth.getSession().then(({data})=>{if(data.session)startApp(data.session.user);}).catch(error=>console.warn('Sesi ACADEMIA gagal dimuat:',error));
+if(db&&!IS_STUDENT_SUBMISSION_PORTAL)db.auth.getSession().then(({data})=>{if(data.session)startApp(data.session.user);}).catch(error=>console.warn('Sesi ACADEMIA gagal dimuat:',error));
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'}).catch(error=>{console.warn('Service worker tidak dapat dipasang:',error);setInstallStatus('Fitur pemasangan belum siap. Pastikan service-worker.js, manifest.webmanifest, offline.html, dan folder icons berada di folder deploy yang sama dengan index.html, lalu buka situs melalui HTTPS.','warning');});
 }
