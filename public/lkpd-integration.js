@@ -52,6 +52,7 @@
     gate.setAttribute('aria-labelledby', 'academiaLkpdGateTitle');
     gate.innerHTML = `<div class="academia-lkpd-gate-card"><span class="academia-lkpd-gate-kicker">ACADEMIA · LKPD Online</span><h1 id="academiaLkpdGateTitle">Mulai ${escapeHtml(config.title)}</h1><p>Masukkan token dari guru dan data tepat enam anggota kelompok. NIS serta nama akan dicocokkan dengan daftar siswa pada kelas tugas.</p><form id="academiaLkpdTokenForm" class="academia-lkpd-gate-form"><label for="academiaLkpdToken">Token akses</label><div class="academia-lkpd-code-row"><input id="academiaLkpdToken" autocomplete="one-time-code" maxlength="24" required placeholder="Masukkan token dari guru"><button id="academiaLkpdCheck" type="submit">Periksa token</button></div><p id="academiaLkpdTokenMessage" class="academia-lkpd-message" aria-live="polite"></p></form><p id="academiaLkpdAccessSummary" class="academia-lkpd-summary" hidden></p><form id="academiaLkpdGroupForm" class="academia-lkpd-roster-wrap" hidden><strong>Anggota kelompok (wajib 6 siswa)</strong><p>Isi NIS dan nama lengkap 
     document.body.append(gate);
+    document.documentElement.classList.remove('academia-lkpd-booting');
 
     const actionbar = document.createElement('div');
     actionbar.className = 'academia-lkpd-actionbar';
@@ -115,6 +116,7 @@
       if ('inert' in element) element.inert = locked;
     }
     document.getElementById('academiaLkpdGate').hidden = !locked;
+    if (!locked) document.documentElement.classList.remove('academia-lkpd-pending');
   }
 
   async function ensureClient() {
@@ -367,11 +369,7 @@
 
   async function boot() {
     addBaseUi();
-    try {
-      await restoreSession();
-    } catch (error) {
-      gateMessage('academiaLkpdTokenMessage', `Layanan belum siap. ${error?.message || error}`, 'error');
-    }
+    document.getElementById('academiaLkpdToken').focus({preventScroll:true});
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, {once:true});
