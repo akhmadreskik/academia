@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LKPD | ACADEMIA</title>
+    <script>document.documentElement.classList.add('academia-lkpd-pending','academia-lkpd-booting');</script>
+    <style>
+      html.academia-lkpd-pending body > :not(#lkpdAccessGate){visibility:hidden!important;pointer-events:none!important}
+      html.academia-lkpd-booting body::before{content:'Menyiapkan akses LKPD…';position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:2rem;background:#f0f9ff;color:#0f172a;text-align:center;font:600 15px/1.5 system-ui,sans-serif}
+    </style>
     <!-- Supabase JS Client via CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
@@ -512,7 +517,7 @@
   .btn-reset{background:#ffffff16;color:#fff;border:1px solid #ffffff35}.btn-reset:hover{background:#ffffff25;color:#fff}
   .nav-tabs{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e2e6f0;box-shadow:0 5px 15px #2117350a;padding:.65rem clamp(1rem,3vw,2.5rem)}.tab-btn{border-radius:.8rem;color:#66728a}.tab-btn.active{background:#eee8ff;color:#6038bd;border-color:#d9ccff;box-shadow:0 4px 12px #6d45cb18}
   .panel,.lkpd-sheet,.quiz-card{border:1px solid #e2e6f0;border-radius:1rem;box-shadow:0 8px 25px #1e1b2b08}.panel-header{color:#25223a}.btn-dip,.btn-record-lkpd,.btn-db-submit{background:#7047d1;color:white;border-radius:.7rem}.btn-dip:hover,.btn-record-lkpd:hover,.btn-db-submit:hover{background:#5632ad;color:white}.sample-btn.active,.sample-btn.selected{border-color:#7047d1;background:#f3efff;color:#5632ad}
-  .lkpd-gate-wrap{min-height:calc(100vh - 5rem);display:grid;place-items:center;padding:2rem 1rem}.lkpd-gate-card{width:min(100%,48rem);background:white;border:1px solid #e3e6f0;border-radius:1.25rem;padding:clamp(1.25rem,4vw,2.2rem);box-shadow:0 18px 55px #21173514}.lkpd-gate-kicker{display:inline-flex;padding:.35rem .65rem;background:#f0eaff;color:#6038bd;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.08em}.lkpd-gate-card h2{font-size:1.7rem;margin:.8rem 0 .3rem}.lkpd-gate-intro,.lkpd-gate-card .muted,.lkpd-privacy-note{color:#68748d;line-height:1.55}.lkpd-gate-form{margin-top:1.4rem}.lkpd-gate-form>label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}.lkpd-code-row{display:flex;gap:.6rem}.lkpd-code-row input,.lkpd-member-grid input{width:100%;min-width:0;border:1px solid #dfe3ee;border-radius:.72rem;padding:.8rem .9rem;background:#fff;color:#17172a}.lkpd-code-row button,.lkpd-start-btn{border:0;border-radius:.72rem;padding:.75rem 1rem;background:#7047d1;color:white;font-weight:750;white-space:nowrap;cursor:pointer}.lkpd-code-row button:hover,.lkpd-start-btn:hover{background:#5632ad}.lkpd-group-form{border-top:1px solid #e9eaf1;margin-top:1.3rem;padding-top:1.3rem}.lkpd-group-form h3{font-size:1.08rem;margin:.5rem 0 .1rem}.lkpd-access-summary{border:1px solid #e4dbff;border-radius:.8rem;background:#f8f5ff;padding:.8rem 1rem;color:#453279}.lkpd-member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:.9rem}.lkpd-member-row{display:grid;grid-template-columns:2rem minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:.4rem}.lkpd-member-number{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:#f0eaff;color:#6038bd;font-size:.78rem;font-weight:800}.lkpd-member-grid input{padding:.65rem .7rem;font-size:.84rem}.lkpd-gate-message{min-height:1.2rem;margin:.55rem 0;color:#65718a;font-size:.84rem}.lkpd-gate-message.error{color:#c6284b}.lkpd-gate-message.success{color:#087f5b}.lkpd-start-btn{width:100%;margin-top:.45rem}.lkpd-privacy-note{font-size:.75rem;margin:.75rem 0 0}
+  .lkpd-gate-wrap{min-height:calc(100vh - 5rem);display:grid;place-items:center;padding:2rem 1rem}.lkpd-gate-card{width:min(100%,48rem);background:white;border:1px solid #e3e6f0;border-radius:1.25rem;padding:clamp(1.25rem,4vw,2.2rem);box-shadow:0 18px 55px #21173514}.lkpd-gate-kicker{display:inline-flex;padding:.35rem .65rem;background:#f0eaff;color:#6038bd;border-radius:99px;font-size:.72rem;font-weight:800;letter-spacing:.08em}.lkpd-gate-card h2{font-size:1.7rem;margin:.8rem 0 .3rem}.lkpd-gate-intro,.lkpd-gate-card .muted,.lkpd-privacy-note{color:#68748d;line-height:1.55}.lkpd-gate-form{margin-top:1.4rem}.lkpd-gate-form>label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}.lkpd-code-row{display:flex;gap:.6rem}.lkpd-code-row input,.lkpd-member-grid input{width:100%;min-width:0;border:1px solid #dfe3ee;border-radius:.72rem;padding:.8rem .9rem;background:#fff;color:#17172a}.lkpd-code-row button,.lkpd-start-btn{border:0;border-radius:.72rem;padding:.75rem 1rem;backgrou
   .identity-summary{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.85rem 1rem;margin:1rem 0 1.2rem;background:#f7f5ff;border:1px solid #e6ddff;border-radius:.8rem;color:#453279;font-size:.88rem}.identity-summary span{color:#68748d}.identity-summary .identity-group-name{color:#211735;font-weight:800}.identity-summary input{accent-color:#7047d1}
   .result-content .metric-value{color:#5632ad}.quiz-score-banner{background:linear-gradient(120deg,#7047d1,#5632ad)}
   @media(max-width:700px){.lkpd-member-grid{grid-template-columns:1fr}.lkpd-code-row{flex-direction:column}.lkpd-code-row button{width:100%}.header-actions{width:100%;justify-content:flex-start}.academia-lkpd-header{align-items:flex-start}}
@@ -921,6 +926,7 @@
             document.getElementById('lkpdTanggal').valueAsDate = new Date();
             document.getElementById('lkpdAccessGate').classList.add('hidden');
             document.getElementById('lkpdWorkspace').classList.remove('hidden');
+            document.documentElement.classList.remove('academia-lkpd-pending');
             restoreLkpdDraft();
             showGateMessage('lkpdGroupMessage', '');
             window.scrollTo({top: 0, behavior: 'smooth'});
@@ -954,6 +960,7 @@
     document.getElementById('lkpdGroupForm').addEventListener('submit', beginLkpdForGroup);
     document.getElementById('lkpdWorkspace').addEventListener('input', saveLkpdDraft);
     document.getElementById('lkpdWorkspace').addEventListener('change', saveLkpdDraft);
+    document.documentElement.classList.remove('academia-lkpd-booting');
     renderGroupFields();
     // Data 9 Sampel Air Realistis
     const waterSamples = [
