@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydrolysis Lab Pro — Virtual Lab & LKPD Interaktif Kimia</title>
+    <script src="./lkpd-storage-scope.js" data-material-key="hydrolysis" data-storage-key="hydrolysis_lab_lkpd_v2"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                            mono: ['"JetBrains Mono"', 'monospace'],
+                        },
+                        colors: {
+                            lab: {
+                                950: '#040812',
+                                900: '#0a1122',
+                                800: '#111b33',
+                                700: '#1c2b4f',
+                                cyan: '#06b6d4',
+                                emerald: '#10b981',
+                                rose: '#f43f5e',
+                                indigo: '#6366f1',
+                                amber: '#f59e0b'
+                            }
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #040812;
+            background-image: 
+                radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.16) 0%, transparent 42%);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            box-shadow: 0 10px 32px -4px rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover:not(:disabled) {
+            border-color: rgba(56, 189, 248, 0.5);
+            background: rgba(30, 41, 59, 0.78);
+            transform: translateY(-2px);
+        }
+
+        @keyframes waveMove {
+            0%, 100% { transform: translateX(0) scaleY(1); }
+            50% { transform: translateX(-4%) scaleY(1.06); }
+        }
+
+        @keyframes crystalDrop {
+            0% { transform: translateY(-65px) scale(0.7) rotate(0deg); opacity: 0; }
+            45% { opacity: 1; }
+            85% { transform: translateY(55px) scale(1) rotate(140deg); opacity: 0.9; }
+            100% { transform: translateY(72px) scale(0.1) rotate(180deg); opacity: 0; }
+        }
+
+        .animate-crystal {
+            animation: crystalDrop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .liquid-surface {
+            animation: waveMove 3.5s ease-in-out infinite;
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #0a1122; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+        @media print {
+            body { background: white !important; color: black !important; }
+            header, nav, #view-lab, #view-quiz, .no-print, #teacherModal { display: none !important; }
+            #view-lkpd { display: block !important; }
+            .glass-panel, .glass-card {
+                background: white !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                color: black !important;
+            }
+            input, textarea {
+                border: 1px solid #94a3b8 !important;
+                background: white !important;
+                color: black !important;
+            }
+            th { background: #0f172a !important; color: white !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-white">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80 px-4 md:px-8 py-3.5">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/25">
+                    <i data-lucide="flask-conical" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg md:text-xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 via-sky-200 to-indigo-300 bg-clip-text text-transparent">
+                            HYDROLYSIS LAB PRO
+                        </h1>
+                        <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            Siap Pakai Offline/Online
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400">Praktikum Virtual Hidrolisis Garam, Lensa Sub-Mikroskopis & LKPD Interaktif</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button type="button" id="btnOpenTeacher" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                    <span>Panel Guru & Kunci</span>
+                </button>
+                <button type="button" id="btnResetLab" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Reset Meja</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NAVIGASI TAB UTAMA ==================== -->
+    <nav class="max-w-7xl w-full mx-auto px-4 md:px-8 mt-5 no-print">
+        <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl glass-panel">
+            <button type="button" data-tab="lab" class="nav-tab-btn active px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-2 transition cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25">
+                <i data-lucide="microscope" class="w-4 h-4"></i>
+                <span>1. Laboratorium Virtual & Molekuler</span>
+            </button>
+            <button type="button" data-tab="lkpd" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-2 transition cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/60">
+                <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                <span>2. LKPD Digital (10 Soal)</span>
+                <span id="lkpdBadgeCount" class="px-2 py-0.5 text-[11px] font-mono rounded-full bg-slate-800 text-cyan-300 border border-slate-700">0/8</span>
+            </button>
+            <button type="button" data-tab="quiz" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-2 transition cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/60">
+                <i data-lucide="award" class="w-4 h-4"></i>
+                <span>3. Tantangan Evaluasi</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== VIEW 1: LABORATORIUM VIRTUAL ==================== -->
+    <main id="view-lab" class="tab-view max-w-7xl w-full mx-auto px-4 md:px-8 mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        
+        <!-- KOLOM KIRI: RAK SAMPEL GARAM -->
+        <section class="lg:col-span-3 glass-panel rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3.5">
+                    <h2 class="text-sm font-extrabold text-cyan-300 uppercase tracking-wider flex items-center gap-2">
+                        <i data-lucide="test-tubes" class="w-4 h-4"></i> Rak Reagen Garam
+                    </h2>
+                    <span class="text-[11px] font-mono text-slate-400">0,1 M</span>
+                </div>
+                <div id="saltListContainer" class="space-y-2 max-h-[540px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="mt-4 p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
+                <span class="text-cyan-400 font-bold">Langkah Uji:</span> Pilih garam &rarr; klik <b>Larutkan Garam</b> &rarr; celupkan indikator &rarr; buka <b>Lensa Molekuler</b>.
+            </div>
+        </section>
+
+        <!-- KOLOM TENGAH: MEJA PRAKTIKUM & LENSA MOLEKULER -->
+        <section class="lg:col-span-5 glass-panel rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span id="activeSaltCode" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold">
+                        SAMPEL #01
+                    </span>
+                    <div class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+                        <button type="button" id="btnModeMacro" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition cursor-pointer">
+                            Gelas Kimia
+                        </button>
+                        <button type="button" id="btnModeMicro" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer flex items-center gap-1">
+                            <i data-lucide="atom" class="w-3.5 h-3.5 text-cyan-400"></i> Lensa Molekuler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800/90">
+                    <div class="flex items-baseline justify-between gap-2">
+                        <h3 id="activeSaltFormula" class="text-xl font-extrabold font-mono text-white">NaCl (0,1 M)</h3>
+                        <span id="activeSaltCommonName" class="text-xs font-semibold text-cyan-300">Garam Dapur</span>
+                    </div>
+                    <p id="activeSaltDesc" class="text-xs text-slate-400 mt-1">Deskripsi garam...</p>
+                </div>
+            </div>
+
+            <!-- STAGE VISUALISASI -->
+            <div class="relative my-4 h-[330px] rounded-2xl bg-gradient-to-b from-slate-900/60 to-slate-950/95 border border-slate-800/80 flex flex-col items-center justify-end overflow-hidden select-none">
+                
+                <!-- MODE 1: GELAS KIMIA MAKROSKOPIS -->
+                <div id="stageMacro" class="w-full h-full flex flex-col items-center justify-end pb-5 relative">
+                    <div id="stagePrompt" class="absolute top-3 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700 text-[11px] text-slate-300 flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+                        <span>Klik <b>"Larutkan Kristal Garam"</b> terlebih dahulu</span>
+                    </div>
+
+                    <!-- Kristal Garam Jatuh -->
+                    <div id="saltCrystalAnim" class="hidden absolute top-14 z-20 flex gap-1.5">
+                        <span class="w-3 h-3 bg-white rounded-sm rotate-12 shadow-md shadow-white/50"></span>
+                        <span class="w-2.5 h-2.5 bg-slate-200 rounded-sm -rotate-12 shadow-md"></span>
+                        <span class="w-3 h-3 bg-white rounded-sm rotate-45 shadow-md"></span>
+                    </div>
+
+                    <!-- Strip Kertas Lakmus -->
+                    <div id="litmusVisual" class="hidden absolute bottom-32 w-6 h-32 rounded-sm shadow-xl border border-white/20 overflow-hidden z-20 transition-all duration-700">
+                        <div id="litmusTopHalf" class="w-full h-1/2 bg-rose-500"></div>
+                        <div id="litmusBottomHalf" class="w-full h-1/2 bg-rose-500 transition-colors duration-700"></div>
+                    </div>
+
+                    <!-- Strip Indikator Universal -->
+                    <div id="universalVisual" class="hidden absolute bottom-32 w-7 h-36 bg-slate-100 rounded-sm border border-slate-400 p-1 flex flex-col justify-end gap-1 z-20 shadow-xl transition-all duration-700">
+                        <div id="uPad0" class="w-full h-3.5 rounded-[2px] bg-yellow-300 transition-colors duration-700"></div>
+                        <div id="uPad1" class="w-full h-3.5 rounded-[2px] bg-yellow-300 transition-colors duration-700"></div>
+                        <div id="uPad2" class="w-full h-3.5 rounded-[2px] bg-yellow-300 transition-colors duration-700"></div>
+                        <div id="uPad3" class="w-full h-3.5 rounded-[2px] bg-yellow-300 transition-colors duration-700"></div>
+                    </div>
+
+                    <!-- pH Meter Digital -->
+                    <div id="phMeterVisual" class="hidden absolute bottom-36 flex flex-col items-center z-20 transition-all duration-700">
+                        <div class="w-24 h-28 rounded-xl bg-slate-800 border-2 border-slate-600 p-2 flex flex-col items-center shadow-2xl">
+                            <div id="phMeterLcd" class="w-full h-10 rounded bg-lime-400 border-2 border-lime-700 flex items-center justify-center font-mono font-extrabold text-slate-950 text-lg">
+                                7.00
+                            </div>
+                            <span class="text-[9px] font-mono text-slate-300 mt-1.5 tracking-widest">pH-PRO 2026</span>
+                            <div class="w-3 h-3 rounded-full bg-cyan-400 mt-1.5 animate-pulse"></div>
+                        </div>
+                        <div class="w-2.5 h-16 bg-gradient-to-r from-slate-400 via-slate-200 to-slate-500 rounded-b-full relative">
+                            <div class="w-3 h-3 rounded-full bg-cyan-400/80 border border-cyan-200 absolute -bottom-1 -left-[1px]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Beaker Glass -->
+                    <div class="relative w-44 h-48 z-10">
+                        <div class="absolute -top-1.5 -left-2 w-[calc(100%+16px)] h-3 rounded-full border-2 border-slate-400/60 bg-white/10"></div>
+                        <div class="w-full h-full border-x-4 border-b-4 border-slate-400/60 rounded-b-3xl bg-gradient-to-r from-white/10 via-white/5 to-white/15 relative overflow-hidden backdrop-blur-[2px]">
+                            <div id="beakerLiquid" class="absolute bottom-0 left-0 w-full h-[68%] bg-sky-400/35 transition-colors duration-700">
+                                <div class="liquid-surface absolute -top-2 left-0 w-[108%] h-4 bg-white/25 rounded-full"></div>
+                            </div>
+                            <div class="absolute right-3 bottom-4 h-28 flex flex-col justify-between text-[9px] font-mono text-slate-300/80 pointer-events-none">
+                                <div class="flex items-center justify-end gap-1">250mL <span class="w-2.5 h-[1px] bg-slate-300"></span></div>
+                                <div class="flex items-center justify-end gap-1">200mL <span class="w-2.5 h-[1px] bg-slate-300"></span></div>
+                                <div class="flex items-center justify-end gap-1">150mL <span class="w-2.5 h-[1px] bg-slate-300"></span></div>
+                                <div class="flex items-center justify-end gap-1">100mL <span class="w-2.5 h-[1px] bg-slate-300"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-11/12 h-3 rounded-full bg-gradient-to-r from-slate-800 via-slate-600 to-slate-800 mt-0.5 shadow-lg"></div>
+                </div>
+
+                <!-- MODE 2: LENSA SUB-MIKROSKOPIS -->
+                <div id="stageMicro" class="hidden w-full h-full relative">
+                    <canvas id="molecularCanvas" class="w-full h-full block"></canvas>
+                    <div class="absolute top-2.5 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-cyan-500/40 text-[11px] font-mono text-cyan-300">
+                            Simulasi Sub-Mikroskopis Ion + H₂O
+                        </span>
+                        <div class="flex items-center gap-2 text-[10px] bg-slate-950/85 px-2.5 py-1 rounded-lg border border-slate-800">
+                            <span class="flex items-center gap-1 text-slate-300"><span class="w-2 h-2 rounded-full bg-slate-400"></span> Spektator</span>
+                            <span class="flex items-center gap-1 text-amber-300"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Terhidrolisis</span>
+                        </div>
+                    </div>
+                    <div id="microReactionOverlay" class="absolute bottom-2.5 left-3 right-3 p-2 rounded-xl bg-slate-950/90 border border-slate-800 text-[11px] font-mono text-center text-emerald-300">
+                        Larutkan garam terlebih dahulu untuk melihat pergerakan ion!
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL KONTROL AKSI & ALAT UJI -->
+            <div class="space-y-2.5">
+                <button type="button" id="btnDissolveSalt" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>1. Larutkan Kristal Garam ke Akuades (0,1 M)</span>
+                </button>
+
+                <div class="grid grid-cols-4 gap-2">
+                    <button type="button" data-tool="red" class="tool-btn p-2 rounded-xl glass-card flex flex-col items-center gap-1 text-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+                        <span class="w-2.5 h-6 rounded-sm bg-rose-500 border border-rose-300"></span>
+                        <span class="text-[11px] font-bold text-slate-200 leading-tight">Lakmus Merah</span>
+                    </button>
+                    <button type="button" data-tool="blue" class="tool-btn p-2 rounded-xl glass-card flex flex-col items-center gap-1 text-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+                        <span class="w-2.5 h-6 rounded-sm bg-blue-500 border border-blue-300"></span>
+                        <span class="text-[11px] font-bold text-slate-200 leading-tight">Lakmus Biru</span>
+                    </button>
+                    <button type="button" data-tool="universal" class="tool-btn p-2 rounded-xl glass-card flex flex-col items-center gap-1 text-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+                        <span class="w-3 h-6 rounded-sm bg-gradient-to-b from-red-500 via-green-400 to-indigo-500 border border-white/40"></span>
+                        <span class="text-[11px] font-bold text-slate-200 leading-tight">Indikator Univ.</span>
+                    </button>
+                    <button type="button" data-tool="ph" class="tool-btn p-2 rounded-xl glass-card flex flex-col items-center gap-1 text-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+                        <i data-lucide="gauge" class="w-6 h-6 text-lime-400"></i>
+                        <span class="text-[11px] font-bold text-slate-200 leading-tight">pH Meter</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- KOLOM KANAN: ANALISIS ION & HASIL PENGAMATAN -->
+        <section class="lg:col-span-4 glass-panel rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                    <h2 class="text-sm font-extrabold text-cyan-300 uppercase tracking-wider flex items-center gap-2">
+                        <i data-lucide="activity" class="w-4 h-4"></i> Analisis Hidrolisis & pH
+                    </h2>
+                    <span id="hydrolysisTypeBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400">
+                        Menunggu Uji
+                    </span>
+                </div>
+
+                <div id="analysisEmptyState" class="py-12 px-4 text-center rounded-2xl border border-dashed border-slate-700 bg-slate-900/40">
+                    <i data-lucide="beaker" class="w-10 h-10 text-slate-500 mx-auto mb-2.5"></i>
+                    <p class="text-sm font-bold text-slate-300">Belum Ada Data Pengujian</p>
+                    <p class="text-xs text-slate-400 mt-1">Larutkan garam dan celupkan indikator untuk mengamati sifat larutan serta reaksi hidrolisisnya.</p>
+                </div>
+
+                <div id="analysisResultContent" class="hidden space-y-3.5">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">pH Larutan</div>
+                            <div id="resPhDisplay" class="text-xl font-extrabold font-mono text-cyan-300 mt-0.5">-</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-center">
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sifat Garam</div>
+                            <div id="resNatureDisplay" class="text-lg font-extrabold mt-0.5">-</div>
+                        </div>
+                    </div>
+
+                    <div id="phBarWrapper" class="hidden p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+                        <div class="h-2.5 rounded-full bg-gradient-to-r from-rose-600 via-emerald-500 to-indigo-600 relative">
+                            <div id="phBarPointer" class="w-3.5 h-5 bg-white border-2 border-slate-950 rounded-sm absolute -top-1.5 -translate-x-1/2 transition-all duration-500 shadow"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1.5">
+                            <span>0 (Asam)</span>
+                            <span>7 (Netral)</span>
+                            <span>14 (Basa)</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-slate-900/75 border border-slate-800 text-xs space-y-1.5">
+                        <div class="font-bold text-slate-300 mb-1">Hasil Pengamatan Indikator:</div>
+                        <div id="obsLitmusRed" class="text-slate-400">• Lakmus Merah: <i>Belum diuji</i></div>
+                        <div id="obsLitmusBlue" class="text-slate-400">• Lakmus Biru: <i>Belum diuji</i></div>
+                        <div id="obsUniversal" class="text-slate-400">• Indikator Universal: <i>Belum diuji</i></div>
+                    </div>
+
+                    <div id="reactionDetailCard" class="hidden p-3.5 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-xs space-y-2">
+                        <div class="font-bold text-indigo-300 flex items-center gap-1.5">
+                            <i data-lucide="git-merge" class="w-3.5 h-3.5"></i> Persamaan Reaksi Molekuler:
+                        </div>
+                        <div class="font-mono text-[11px] bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 space-y-1 text-slate-200">
+                            <div id="eqIonization"></div>
+                            <div id="eqHydrolysis" class="text-cyan-300"></div>
+                        </div>
+                        <p id="hydrolysisExplanation" class="text-slate-300 leading-relaxed text-[11px]"></p>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="btnRecordToLkpd" class="hidden mt-4 w-full py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition cursor-pointer">
+                <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+                <span>Catat Data ke Tabel LKPD Digital</span>
+            </button>
+        </section>
+    </main>
+
+    <!-- ==================== VIEW 2: LKPD DIGITAL INTERAKTIF (10 SOAL) ==================== -->
+    <section id="view-lkpd" class="tab-view hidden max-w-6xl w-full mx-auto px-4 md:px-8 mt-5 mb-12">
+        <div class="glass-panel rounded-2xl p-6 md:p-8">
+            <div class="text-center border-b border-slate-700 pb-5 mb-6">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">Lembar Kerja Peserta Didik (LKPD) Kimia Kelas XI</span>
+                <h2 class="text-xl md:text-2xl font-extrabold text-white mt-1">PRAKTIKUM VIRTUAL HIDROLISIS GARAM & KESEIMBANGAN ION</h2>
+                <p class="text-xs md:text-sm text-slate-400 mt-1">Pengamatan Laboratorium Virtual, 5 Soal Analisis Teori, dan 5 Soal Perhitungan pH Garam</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-900/75 border border-slate-800 mb-6">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">Nama Lengkap / Kelompok *</label>
+                    <input type="text" id="studentName" placeholder="Contoh: Raka Pratama (Kelompok 2)" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">Kelas / No. Absen *</label>
+                    <input type="text" id="studentClass" placeholder="Contoh: XI MIPA 3 / 18" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">Tanggal Praktikum</label>
+                    <input type="date" id="practiceDate" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- TABEL PENGAMATAN -->
+            <div class="mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-base font-extrabold text-cyan-300 flex items-center gap-2">
+                        <i data-lucide="table" class="w-4 h-4"></i> A. Tabel Data Hasil Pengamatan (Konsentrasi 0,1 M)
+                    </h3>
+                    <span class="text-xs text-slate-400 no-print">Otomatis terisi saat Anda menekan <b>"Catat Data ke Tabel LKPD"</b> di Lab Virtual</span>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-700">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900 text-cyan-300 border-b border-slate-700">
+                                <th class="p-3">No</th>
+                                <th class="p-3">Rumus & Nama Garam</th>
+                                <th class="p-3">Ion Terhidrolisis</th>
+                                <th class="p-3">Jenis Hidrolisis</th>
+                                <th class="p-3">Lakmus (M / B)</th>
+                                <th class="p-3">pH Digital</th>
+                                <th class="p-3">Sifat Larutan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lkpdTableBody" class="divide-y divide-slate-800 bg-slate-950/50"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BAGIAN B: 5 SOAL TEORI & ANALISIS KONSEP -->
+            <div class="space-y-4 mb-8">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <h3 class="text-base font-extrabold text-cyan-300 flex items-center gap-2">
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i> B. Pertanyaan Analisis Teori & Konsep (Soal 1 – 5)
+                    </h3>
+                    <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">5 Soal Teori</span>
+                </div>
+
+                <!-- TEORI 1 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        1. Mengapa larutan NaCl dan KNO₃ memiliki pH netral (~7,0), sedangkan larutan NH₄Cl bersifat asam dan CH₃COONa bersifat basa? Jelaskan berdasarkan kekuatan asam-basa pembentuk serta interaksi ion-ionnya dengan molekul H₂O!
+                    </label>
+                    <textarea id="ans1" rows="3" placeholder="Tuliskan penjelasan mengenai ion spektator dan ion yang bereaksi dengan molekul air..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- TEORI 2 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        2. Tuliskan persamaan reaksi ionisasi sempurna dan reaksi kesetimbangan hidrolisis dari larutan garam: (a) Amonium sulfat (NH₄)₂SO₄, dan (b) Natrium karbonat Na₂CO₃! Tentukan pula jenis hidrolisisnya (kation/anion) dan perubahan warna kertas lakmusnya!
+                    </label>
+                    <textarea id="ans2" rows="3" placeholder="Tuliskan reaksi ionisasi dan hidrolisis (a) dan (b) beserta prediksi warna lakmus..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- TEORI 3 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        3. Garam yang terbentuk dari asam lemah dan basa lemah mengalami hidrolisis total. Jelaskan faktor yang menentukan apakah larutan garam terhidrolisis total bersifat asam, netral, atau basa! Bandingkan sifat larutan CH₃COONH₄ (Ka = 1,8 × 10⁻⁵; Kb = 1,8 × 10⁻⁵) dengan NH₄CN (Ka HCN = 6,2 × 10⁻¹⁰; Kb NH₃ = 1,8 × 10⁻⁵)!
+                    </label>
+                    <textarea id="ans3" rows="3" placeholder="Jelaskan perbandingan harga Ka dan Kb serta sifat masing-masing garam..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- TEORI 4 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        4. Pada instalasi pengolahan air bersih (PDAM), penambahan koagulan tawas Al₂(SO₄)₃ sering kali menyebabkan pH air turun (menjadi asam), sehingga operator perlu menambahkan kapur tohor (CaO) atau soda abu (Na₂CO₃). Jelaskan fenomena tersebut menggunakan konsep hidrolisis garam!
+                    </label>
+                    <textarea id="ans4" rows="3" placeholder="Tuliskan reaksi hidrolisis kation Al³⁺ dan alasan penambahan soda abu/kapur..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- TEORI 5 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        5. (a) Mengapa penggunaan pupuk ZA (amonium sulfat, (NH₄)₂SO₄) secara terus-menerus dapat menurunkan pH tanah pertanian? (b) Mengapa larutan pemutih pakaian yang mengandung natrium hipoklorit (NaOCl) terasa licin di tangan dan bersifat basa?
+                    </label>
+                    <textarea id="ans5" rows="3" placeholder="Jelaskan berdasarkan ion lemah yang terhidrolisis pada pupuk ZA dan NaOCl..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+            </div>
+
+            <!-- BAGIAN C: 5 SOAL PERHITUNGAN KUANTITATIF pH GARAM -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <h3 class="text-base font-extrabold text-indigo-300 flex items-center gap-2">
+                        <i data-lucide="calculator" class="w-4 h-4"></i> C. Pertanyaan Perhitungan Kuantitatif pH Garam (Soal 6 – 10)
+                    </h3>
+                    <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">5 Soal Hitungan</span>
+                </div>
+
+                <!-- HITUNGAN 6 (SOAL 1 HITUNGAN) -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        6. Hitunglah pH larutan amonium klorida (NH₄Cl) 0,1 M jika diketahui tetapan ionisasi basa lemah Kb NH₃ = 1,8 × 10⁻⁵ dan Kw = 10⁻¹⁴! (Diketahui √(5,56 × 10⁻¹¹) ≈ 7,45 × 10⁻⁶ dan log 7,45 ≈ 0,87)
+                    </label>
+                    <div class="px-3 py-1.5 rounded-lg bg-cyan-500/10 border-l-4 border-cyan-400 font-mono text-[11px] text-cyan-200">
+                        Rumus: [H⁺] = √( (Kw / Kb) × [Kation] ) &nbsp;|&nbsp; pH = −log [H⁺]
+                    </div>
+                    <textarea id="ans6" rows="3" placeholder="Tuliskan langkah perhitungan [H⁺] dan pH larutan NH₄Cl 0,1 M..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-indigo-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- HITUNGAN 7 (SOAL 2 HITUNGAN) -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        7. Hitunglah pH larutan natrium asetat (CH₃COONa) 0,1 M jika diketahui Ka CH₃COOH = 1,8 × 10⁻⁵ dan Kw = 10⁻¹⁴! (Gunakan nilai √(5,56 × 10⁻¹¹) ≈ 7,45 × 10⁻⁶ dan log 7,45 ≈ 0,87)
+                    </label>
+                    <div class="px-3 py-1.5 rounded-lg bg-indigo-500/10 border-l-4 border-indigo-400 font-mono text-[11px] text-indigo-200">
+                        Rumus: [OH⁻] = √( (Kw / Ka) × [Anion] ) &nbsp;|&nbsp; pOH = −log [OH⁻] &nbsp;|&nbsp; pH = 14 − pOH
+                    </div>
+                    <textarea id="ans7" rows="3" placeholder="Tuliskan langkah perhitungan [OH⁻], pOH, dan pH larutan CH₃COONa 0,1 M..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-indigo-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- HITUNGAN 8 (SOAL 3 HITUNGAN) -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        8. Sebanyak 13,2 gram kristal amonium sulfat (NH₄)₂SO₄ (Mr = 132 g/mol) dilarutkan dalam akuades hingga volume tepat 500 mL. Jika diketahui Kb NH₃ = 2 × 10⁻⁵ dan Kw = 10⁻¹⁴, hitunglah pH larutan garam tersebut! (Perhatikan valensi ion NH₄⁺ = 2; log 2 = 0,30)
+                    </label>
+                    <div class="px-3 py-1.5 rounded-lg bg-amber-500/10 border-l-4 border-amber-400 font-mono text-[11px] text-amber-200">
+                        Petunjuk: M garam = (massa / Mr) × (1000 / V mL), lalu [NH₄⁺] = 2 × M garam
+                    </div>
+                    <textarea id="ans8" rows="4" placeholder="Tuliskan perhitungan molaritas garam, [NH₄⁺], [H⁺], dan pH..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-indigo-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- HITUNGAN 9 (SOAL 4 HITUNGAN) -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        9. Sebanyak 50 mL larutan asam sianida (HCN) 0,2 M tepat habis bereaksi dengan 50 mL larutan natrium hidroksida (NaOH) 0,2 M membentuk garam NaCN. Jika diketahui Ka HCN = 1 × 10⁻⁹ dan Kw = 10⁻¹⁴, hitunglah pH larutan pada titik ekuivalen tersebut!
+                    </label>
+                    <div class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border-l-4 border-emerald-400 font-mono text-[11px] text-emerald-200">
+                        Petunjuk: Volume total campuran = 100 mL &rarr; hitung konsentrasi [CN⁻] campuran terlebih dahulu!
+                    </div>
+                    <textarea id="ans9" rows="4" placeholder="Tuliskan reaksi HCN + NaOH → NaCN + H₂O, molaritas NaCN campuran, [OH⁻], dan pH..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-indigo-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- HITUNGAN 10 (SOAL 5 HITUNGAN) -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        10. Seorang analis laboratorium ingin membuat 250 mL larutan kalium fluorida (KF, Mr = 58 g/mol) dengan nilai pH = 8,0. Jika diketahui tetapan ionisasi asam lemah Ka HF = 5 × 10⁻⁴ dan Kw = 10⁻¹⁴, berapa gram kristal KF yang harus ditimbang?
+                    </label>
+                    <div class="px-3 py-1.5 rounded-lg bg-rose-500/10 border-l-4 border-rose-400 font-mono text-[11px] text-rose-200">
+                        Petunjuk: Dari pH = 8 &rarr; pOH = 6 &rarr; [OH⁻] = 10⁻⁶ M, substitusi ke [OH⁻]² = (Kw / Ka) × [F⁻]
+                    </div>
+                    <textarea id="ans10" rows="4" placeholder="Tuliskan langkah mencari [F⁻], mol KF dalam 250 mL, dan massa kristal KF (gram)..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-indigo-400 focus:outline-none"></textarea>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center gap-3 no-print">
+                <button type="button" id="btnExportCsv" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs md:text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                    <span>Unduh Laporan Excel (.csv)</span>
+                </button>
+                <button type="button" id="btnPrintLkpd" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-bold text-xs md:text-sm flex items-center gap-2 transition cursor-pointer">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>Cetak / Simpan PDF</span>
+                </button>
+                <span class="text-xs text-slate-400 ml-auto flex items-center gap-1.5">
+                    <i data-lucide="save" class="w-3.5 h-3.5 text-cyan-400"></i> Tersimpan otomatis di browser perangkat
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TANTANGAN EVALUASI ==================== -->
+    <section id="view-quiz" class="tab-view hidden max-w-4xl w-full mx-auto px-4 md:px-8 mt-5 mb-12">
+        <div class="glass-panel rounded-2xl p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-5">
+                <div>
+                    <h2 class="text-lg md:text-xl font-extrabold text-white flex items-center gap-2">
+                        <i data-lucide="trophy" class="w-5 h-5 text-amber-400"></i> Evaluasi Penguasaan Konsep Hidrolisis
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Uji pemahaman reaksi hidrolisis, identifikasi ion, dan perhitungan pH garam</p>
+                </div>
+                <button type="button" id="btnResetQuiz" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 cursor-pointer">
+                    Ulangi Kuis
+                </button>
+            </div>
+
+            <div id="quizScoreBox" class="hidden mb-6 p-5 rounded-2xl bg-gradient-to-r from-cyan-600 to-indigo-600 text-white text-center shadow-xl">
+                <div class="text-xs uppercase tracking-wider font-bold opacity-90">Skor Akhir Evaluasi Anda</div>
+                <div id="quizScoreNumber" class="text-4xl font-extrabold font-mono my-1">100 / 100</div>
+                <div id="quizScoreDesc" class="text-xs md:text-sm opacity-95"></div>
+            </div>
+
+            <div id="quizListContainer" class="space-y-4"></div>
+
+            <button type="button" id="btnSubmitQuiz" class="mt-6 w-full py-3 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition cursor-pointer">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                <span>Periksa Jawaban & Hitung Skor</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL PANEL GURU & KUNCI JAWABAN ==================== -->
+    <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-panel rounded-2xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 border border-slate-700">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-4">
+                <h3 class="text-base md:text-lg font-extrabold text-amber-300 flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i> Panel Guru — Pembahasan & Kunci Jawaban LKPD (10 Soal)
+                </h3>
+                <button type="button" id="btnCloseTeacher" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <div id="teacherPinGate" class="py-8 text-center space-y-3">
+                <p class="text-xs md:text-sm text-slate-300">Masukkan <b>PIN Guru</b> untuk membuka kunci jawaban 10 soal LKPD & kuis.<br><span class="text-slate-500 font-mono text-xs">(PIN Default: 1234)</span></p>
+                <div class="flex justify-center gap-2 max-w-xs mx-auto">
+                    <input type="password" id="teacherPinInput" maxlength="6" placeholder="PIN..." class="w-36 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-center font-mono text-white focus:border-amber-400 focus:outline-none">
+                    <button type="button" id="btnVerifyPin" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Buka</button>
+                </div>
+                <p id="teacherPinError" class="hidden text-xs text-rose-400 font-semibold">PIN tidak sesuai. Silakan coba lagi.</p>
+            </div>
+
+            <div id="teacherKeysContent" class="hidden space-y-4 text-xs md:text-sm text-slate-300 leading-relaxed">
+                <div class="p-4 rounded-xl bg-slate-900/90 border-l-4 border-cyan-400 space-y-2">
+                    <h4 class="font-extrabold text-cyan-300">Bagian B — Kunci Jawaban 5 Soal Teori:</h4>
+                    <p><b>1. Sifat Larutan Garam:</b> NaCl dan KNO₃ tersusun dari kation basa kuat (Na⁺, K⁺) dan anion asam kuat (Cl⁻, NO₃⁻) yang tidak mampu menarik H⁺ atau OH⁻ dari H₂O (tidak terhidrolisis), sehingga pH = 7. Pada NH₄Cl, kation lemah NH₄⁺ terhidrolisis menghasilkan ion H₃O⁺ (asam). Pada CH₃COONa, anion lemah CH₃COO⁻ terhidrolisis menghasilkan ion OH⁻ (basa).</p>
+                    <p><b>2. Reaksi Hidrolisis Parsial:</b><br>
+                    (a) (NH₄)₂SO₄ &rarr; 2NH₄⁺ + SO₄²⁻ | Hidrolisis kation: NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺ (Asam, memerahkan lakmus biru).<br>
+                    (b) Na₂CO₃ &rarr; 2Na⁺ + CO₃²⁻ | Hidrolisis anion: CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻ (Basa, membirukan lakmus merah).</p>
+                    <p><b>3. Hidrolisis Total:</b> Sifat larutan ditentukan perbandingan harga Ka dan Kb. Pada CH₃COONH₄ (Ka = Kb = 1,8×10⁻⁵), larutan bersifat <b>netral</b> (pH ≈ 7). Pada NH₄CN (Kb NH₃ > Ka HCN), anion CN⁻ terhidrolisis lebih kuat menghasilkan OH⁻ berlebih sehingga larutan bersifat <b>basa</b>.</p>
+                    <p><b>4. Penjernihan Air PDAM:</b> Al₂(SO₄)₃ terionisasi menghasilkan Al³⁺ yang mengalami hidrolisis parsial: Al³⁺ + 3H₂O ⇌ Al(OH)₃ + 3H⁺. Ion H⁺ bebas menurunkan pH air sehingga perlu dinetralkan dengan basa (CaO) atau garam basa (Na₂CO₃).</p>
+                    <p><b>5. Pupuk ZA & Pemutih NaOCl:</b> (a) Pupuk ZA mengandung kation NH₄⁺ yang terhidrolisis melepas H₃O⁺ ke dalam tanah sehingga pH tanah turun (asam). (b) NaOCl terionisasi menghasilkan anion lemah OCl⁻ yang terhidrolisis: OCl⁻ + H₂O ⇌ HOCl + OH⁻, menghasilkan ion OH⁻ (bersifat basa/licin).</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-900/90 border-l-4 border-indigo-400 space-y-2">
+                    <h4 class="font-extrabold text-indigo-300">Bagian C — Kunci Jawaban 5 Soal Perhitungan:</h4>
+                    <p><b>6. pH NH₄Cl 0,1 M:</b><br>
+                    [H⁺] = √((10⁻¹⁴ / 1,8×10⁻⁵) × 0,1) = √(5,56 × 10⁻¹¹) = 7,45 × 10⁻⁶ M &rarr; <b>pH = 5,13</b></p>
+                    <p><b>7. pH CH₃COONa 0,1 M:</b><br>
+                    [OH⁻] = √((10⁻¹⁴ / 1,8×10⁻⁵) × 0,1) = 7,45 × 10⁻⁶ M &rarr; pOH = 5,13 &rarr; <b>pH = 8,87</b></p>
+                    <p><b>8. pH (NH₄)₂SO₄ (13,2 g dalam 500 mL):</b><br>
+                    M garam = (13,2 / 132) × (1000 / 500) = 0,2 M &rarr; [NH₄⁺] = 2 × 0,2 = 0,4 M.<br>
+                    [H⁺] = √((10⁻¹⁴ / 2×10⁻⁵) × 0,4) = √(2 × 10⁻¹⁰) = 1,41 × 10⁻⁵ M &rarr; <b>pH = 5 − ½ log 2 = 4,85</b></p>
+                    <p><b>9. Titik Ekuivalen HCN + NaOH:</b><br>
+                    mol HCN = mol NaOH = 50 × 0,2 = 10 mmol &rarr; terbentuk 10 mmol NaCN dalam 100 mL ([CN⁻] = 0,1 M).<br>
+                    [OH⁻] = √((10⁻¹⁴ / 10⁻⁹) × 0,1) = √(10⁻⁶) = 10⁻³ M &rarr; pOH = 3 &rarr; <b>pH = 11,0</b></p>
+                    <p><b>10. Massa Kristal KF (250 mL, pH = 8,0):</b><br>
+                    pH = 8 &rarr; pOH = 6 &rarr; [OH⁻] = 10⁻⁶ M.<br>
+                    (10⁻⁶)² = (10⁻¹⁴ / 5×10⁻⁴) × [F⁻] &rarr; 10⁻¹² = 2×10⁻¹¹ × [F⁻] &rarr; [F⁻] = 0,05 M.<br>
+                    mol KF = 0,05 M × 0,25 L = 0,0125 mol &rarr; <b>massa KF = 0,0125 × 58 = 0,725 gram</b></p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-900/90 border-l-4 border-amber-400">
+                    <h4 class="font-extrabold text-amber-300 mb-1.5">Kunci Jawaban Kuis Evaluasi:</h4>
+                    <ol class="list-decimal pl-5 space-y-1 text-xs">
+                        <li><b>C</b> — NH₄⁺ terhidrolisis menghasilkan ion H₃O⁺ sehingga pH &lt; 7.</li>
+                        <li><b>B</b> — Na₂CO₃ (soda abu) berasal dari basa kuat NaOH dan asam lemah H₂CO₃.</li>
+                        <li><b>A</b> — Ion Na⁺ dan Cl⁻ merupakan ion spektator yang tidak bereaksi dengan H₂O.</li>
+                        <li><b>D</b> — pH = 9,0 (dihitung dari [OH⁻] = √((10⁻¹⁴/10⁻⁵)×0,1) = 10⁻⁵ M &rarr; pOH = 5).</li>
+                        <li><b>B</b> — Sifat larutan garam terhidrolisis total bergantung pada perbandingan Ka dan Kb.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NATIVE JS ENGINE (100% READY TO CLICK) ==================== -->
+    <script>
+        (function () {
+            const SALT_SAMPLES = [
+                {
+                    id: 1,
+                    formula: 'NaCl',
+                    commonName: 'Natrium Klorida (Garam Dapur)',
+                    category: 'Netral',
+                    hydrolysisType: 'Tidak Terhidrolisis',
+                    cations: [{ symbol: 'Na⁺', isWeak: false }],
+                    anions: [{ symbol: 'Cl⁻', isWeak: false }],
+                    targetPh: 7.00,
+                    liquidColor: 'rgba(56, 189, 248, 0.25)',
+                    dotColor: '#38bdf8',
+                    desc: 'Terbentuk dari basa kuat NaOH dan asam kuat HCl. Larutan jernih dan tidak mengubah pH akuades.',
+                    ionizationEq: 'NaCl(aq) → Na⁺(aq) + Cl⁻(aq)',
+                    hydrolysisEq: 'Na⁺(aq) + H₂O(l) ↛ | Cl⁻(aq) + H₂O(l) ↛',
+                    explanation: 'Baik kation Na⁺ maupun anion Cl⁻ berasal dari elektrolit kuat sehingga tidak bereaksi dengan molekul air. Konsentrasi [H⁺] tetap sama dengan [OH⁻] (10⁻⁷ M).'
+                },
+                {
+                    id: 2,
+                    formula: 'NH₄Cl',
+                    commonName: 'Amonium Klorida (Elektrolit Baterai)',
+                    category: 'Asam',
+                    hydrolysisType: 'Hidrolisis Parsial (Kation)',
+                    cations: [{ symbol: 'NH₄⁺', isWeak: true }],
+                    anions: [{ symbol: 'Cl⁻', isWeak: false }],
+                    targetPh: 5.13,
+                    liquidColor: 'rgba(244, 63, 94, 0.26)',
+                    dotColor: '#f43f5e',
+                    desc: 'Garam dari asam kuat HCl dan basa lemah NH₃. Digunakan sebagai pasta elektrolit pada baterai kering.',
+                    ionizationEq: 'NH₄Cl(aq) → NH₄⁺(aq) + Cl⁻(aq)',
+                    hydrolysisEq: 'NH₄⁺(aq) + H₂O(l) ⇌ NH₃(aq) + H₃O⁺(aq)',
+                    explanation: 'Kation NH₄⁺ mendonorkan proton (H⁺) kepada molekul air membentuk ion hidronium (H₃O⁺), sehingga larutan bersifat asam (pH < 7).'
+                },
+                {
+                    id: 3,
+                    formula: 'CH₃COONa',
+                    commonName: 'Natrium Asetat (Pengawet & Buffer)',
+                    category: 'Basa',
+                    hydrolysisType: 'Hidrolisis Parsial (Anion)',
+                    cations: [{ symbol: 'Na⁺', isWeak: false }],
+                    anions: [{ symbol: 'CH₃COO⁻', isWeak: true }],
+                    targetPh: 8.87,
+                    liquidColor: 'rgba(99, 102, 241, 0.28)',
+                    dotColor: '#6366f1',
+                    desc: 'Garam dari basa kuat NaOH dan asam lemah CH₃COOH. Sering dimanfaatkan pada industri pangan dan penghangat instan.',
+                    ionizationEq: 'CH₃COONa(aq) → Na⁺(aq) + CH₃COO⁻(aq)',
+                    hydrolysisEq: 'CH₃COO⁻(aq) + H₂O(l) ⇌ CH₃COOH(aq) + OH⁻(aq)',
+                    explanation: 'Anion CH₃COO⁻ menarik proton (H⁺) dari molekul air dan melepaskan ion hidroksida (OH⁻) bebas ke dalam larutan sehingga pH > 7.'
+                },
+                {
+                    id: 4,
+                    formula: 'NaHCO₃',
+                    commonName: 'Natrium Bikarbonat (Soda Kue)',
+                    category: 'Basa',
+                    hydrolysisType: 'Hidrolisis Parsial (Anion)',
+                    cations: [{ symbol: 'Na⁺', isWeak: false }],
+                    anions: [{ symbol: 'HCO₃⁻', isWeak: true }],
+                    targetPh: 8.35,
+                    liquidColor: 'rgba(59, 130, 246, 0.28)',
+                    dotColor: '#3b82f6',
+                    desc: 'Garam dari basa kuat NaOH dan asam lemah H₂CO₃. Digunakan sebagai pengembang adonan dan penetral asam lambung.',
+                    ionizationEq: 'NaHCO₃(aq) → Na⁺(aq) + HCO₃⁻(aq)',
+                    hydrolysisEq: 'HCO₃⁻(aq) + H₂O(l) ⇌ H₂CO₃(aq) + OH⁻(aq)',
+                    explanation: 'Ion bikarbonat (HCO₃⁻) cenderung terhidrolisis menangkap H⁺ dari air menghasilkan OH⁻, menjadikan larutan bersifat basa lemah.'
+                },
+                {
+                    id: 5,
+                    formula: 'Al₂(SO₄)₃',
+                    commonName: 'Aluminium Sulfat (Tawas PDAM)',
+                    category: 'Asam',
+                    hydrolysisType: 'Hidrolisis Parsial (Kation)',
+                    cations: [{ symbol: 'Al³⁺', isWeak: true }],
+                    anions: [{ symbol: 'SO₄²⁻', isWeak: false }],
+                    targetPh: 4.15,
+                    liquidColor: 'rgba(251, 113, 133, 0.30)',
+                    dotColor: '#fb7185',
+                    desc: 'Koagulan utama pada instalasi pengolahan air bersih (PDAM) untuk mengendapkan partikel lumpur koloid.',
+                    ionizationEq: 'Al₂(SO₄)₃(aq) → 2Al³⁺(aq) + 3SO₄²⁻(aq)',
+                    hydrolysisEq: 'Al³⁺(aq) + 3H₂O(l) ⇌ Al(OH)₃(s) + 3H⁺(aq)',
+                    explanation: 'Kation Al³⁺ bermuatan tinggi menarik pasangan elektron H₂O dan melepaskan ion H⁺ secara signifikan sehingga menurunkan pH air.'
+                },
+                {
+                    id: 6,
+                    formula: 'Na₂CO₃',
+                    commonName: 'Natrium Karbonat (Soda Abu)',
+                    category: 'Basa',
+                    hydrolysisType: 'Hidrolisis Parsial (Anion)',
+                    cations: [{ symbol: 'Na⁺', isWeak: false }],
+                    anions: [{ symbol: 'CO₃²⁻', isWeak: true }],
+                    targetPh: 11.20,
+                    liquidColor: 'rgba(139, 92, 246, 0.32)',
+                    dotColor: '#8b5cf6',
+                    desc: 'Garam basa kuat dari NaOH dan H₂CO₃. Digunakan pada industri kaca, deterjen, dan pelunak air sadah.',
+                    ionizationEq: 'Na₂CO₃(aq) → 2Na⁺(aq) + CO₃²⁻(aq)',
+                    hydrolysisEq: 'CO₃²⁻(aq) + H₂O(l) ⇌ HCO₃⁻(aq) + OH⁻(aq)',
+                    explanation: 'Anion CO₃²⁻ memiliki Kb cukup besar sehingga terhidrolisis kuat menghasilkan ion OH⁻ dalam jumlah tinggi (basa kuat).'
+                },
+                {
+                    id: 7,
+                    formula: 'KNO₃',
+                    commonName: 'Kalium Nitrat (Pupuk & Sendawa)',
+                    category: 'Netral',
+                    hydrolysisType: 'Tidak Terhidrolisis',
+                    cations: [{ symbol: 'K⁺', isWeak: false }],
+                    anions: [{ symbol: 'NO₃⁻', isWeak: false }],
+                    targetPh: 7.00,
+                    liquidColor: 'rgba(16, 185, 129, 0.22)',
+                    dotColor: '#10b981',
+                    desc: 'Terbentuk dari basa kuat KOH dan asam kuat HNO₃. Digunakan dalam pupuk kalium dan formulasi khusus.',
+                    ionizationEq: 'KNO₃(aq) → K⁺(aq) + NO₃⁻(aq)',
+                    hydrolysisEq: 'K⁺(aq) + H₂O(l) ↛ | NO₃⁻(aq) + H₂O(l) ↛',
+                    explanation: 'Ion K⁺ dan NO₃⁻ merupakan ion spektator yang stabil dalam air dan tidak mengubah kesetimbangan autoionisasi H₂O.'
+                },
+                {
+                    id: 8,
+                    formula: 'CH₃COONH₄',
+                    commonName: 'Amonium Asetat',
+                    category: 'Total',
+                    hydrolysisType: 'Hidrolisis Total (Kation & Anion)',
+                    cations: [{ symbol: 'NH₄⁺', isWeak: true }],
+                    anions: [{ symbol: 'CH₃COO⁻', isWeak: true }],
+                    targetPh: 7.00,
+                    liquidColor: 'rgba(20, 184, 166, 0.26)',
+                    dotColor: '#14b8a6',
+                    desc: 'Terbentuk dari asam lemah CH₃COOH (Ka = 1,8×10⁻⁵) dan basa lemah NH₃ (Kb = 1,8×10⁻⁵).',
+                    ionizationEq: 'CH₃COONH₄(aq) → NH₄⁺(aq) + CH₃COO⁻(aq)',
+                    hydrolysisEq: 'NH₄⁺ + CH₃COO⁻ + H₂O ⇌ NH₃ + CH₃COOH',
+                    explanation: 'Kedua ion mengalami hidrolisis bersamaan. Karena nilai Ka = Kb (1,8 × 10⁻⁵), ion H⁺ dan OH⁻ yang dihasilkan setara sehingga pH tetap netral (~7,0).'
+                }
+            ];
+
+            const UNIVERSAL_COLORS = {
+                4: ['#f59e0b', '#fbbf24', '#fde047', '#fef08a'],
+                5: ['#eab308', '#facc15', '#bef264', '#a3e635'],
+                7: ['#16a34a', '#22c55e', '#10b981', '#059669'],
+                8: ['#0d9488', '#14b8a6', '#06b6d4', '#0284c7'],
+                9: ['#0284c7', '#2563eb', '#1d4ed8', '#3b82f6'],
+                11: ['#4338ca', '#5b21b6', '#6d28d9', '#7c3aed']
+            };
+
+            const QUIZ_DATA = [
+                {
+                    question: '1. Larutan garam NH₄Cl 0,1 M akan memerahkan kertas lakmus biru karena...',
+                    options: [
+                        'Ion Cl⁻ bereaksi dengan air menghasilkan ion H⁺',
+                        'Garam NH₄Cl berasal dari asam lemah dan basa kuat',
+                        'Kation NH₄⁺ mengalami hidrolisis menghasilkan ion H₃O⁺',
+                        'Ion NH₄⁺ dan Cl⁻ keduanya tidak terhidrolisis'
+                    ],
+                    correctIndex: 2,
+                    rationale: 'NH₄⁺ berasal dari basa lemah NH₃ sehingga terhidrolisis dalam air: NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺ (bersifat asam).'
+                },
+                {
+                    question: '2. Di antara garam berikut, manakah yang mengalami hidrolisis parsial dan bersifat BASA dalam air?',
+                    options: ['NH₄NO₃', 'Na₂CO₃', 'K₂SO₄', 'AlCl₃'],
+                    correctIndex: 1,
+                    rationale: 'Na₂CO₃ tersusun atas basa kuat NaOH dan asam lemah H₂CO₃, sehingga anion CO₃²⁻ terhidrolisis menghasilkan OH⁻.'
+                },
+                {
+                    question: '3. Mengapa larutan kalium nitrat (KNO₃) memiliki nilai pH = 7,00?',
+                    options: [
+                        'Ion K⁺ dan NO₃⁻ berasal dari basa kuat dan asam kuat sehingga tidak terhidrolisis',
+                        'Ion K⁺ menghasilkan H⁺ yang tepat menetralkan OH⁻ dari NO₃⁻',
+                        'KNO₃ tidak dapat terionisasi di dalam pelarut air',
+                        'Tetapan Ka HNO₃ sama dengan tetapan Kb KOH'
+                    ],
+                    correctIndex: 0,
+                    rationale: 'Ion K⁺ dan NO₃⁻ merupakan ion spektator dari elektrolit kuat yang tidak menarik H⁺ maupun OH⁻ dari air.'
+                },
+                {
+                    question: '4. Suatu garam natrium dari asam lemah HX (Ka = 1 × 10⁻⁵) dilarutkan hingga konsentrasinya 0,1 M. Jika Kw = 10⁻¹⁴, berapakah pH larutan garam NaX tersebut?',
+                    options: ['pH = 5,0', 'pH = 7,0', 'pH = 8,5', 'pH = 9,0'],
+                    correctIndex: 3,
+                    rationale: '[OH⁻] = √((Kw/Ka) × M) = √((10⁻¹⁴ / 10⁻⁵) × 0,1) = √(10⁻¹⁰) = 10⁻⁵ M → pOH = 5 → pH = 14 − 5 = 9,0.'
+                },
+                {
+                    question: '5. Pada garam yang mengalami hidrolisis total (tersusun dari asam lemah dan basa lemah), faktor utama yang menentukan apakah larutan bersifat asam atau basa adalah...',
+                    options: [
+                        'Konsentrasi molaritas garam di dalam gelas kimia',
+                        'Perbandingan nilai tetapan ionisasi Ka dan Kb pembentuknya',
+                        'Volume akuades yang digunakan untuk melarutkan kristal',
+                        'Jenis indikator kertas lakmus yang dicelupkan'
+                    ],
+                    correctIndex: 1,
+                    rationale: 'Pada hidrolisis total, pH tidak bergantung pada konsentrasi garam, melainkan perbandingan Ka dan Kb (jika Ka > Kb asam; Kb > Ka basa; Ka = Kb netral).'
+                }
+            ];
+
+            const ANSWER_IDS = ['ans1', 'ans2', 'ans3', 'ans4', 'ans5', 'ans6', 'ans7', 'ans8', 'ans9', 'ans10'];
+
+            let activeSalt = SALT_SAMPLES[0];
+            let measuredPh = 7.00;
+            let isDissolved = false;
+            let viewMode = 'macro';
+            let testedTools = { red: false, blue: false, universal: false, ph: false };
+            let lkpdStore = {};
+            let particles = [];
+
+            function refreshIcons() {
+                if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                    lucide.createIcons();
+                }
+            }
+
+            function bootstrapApp() {
+                refreshIcons();
+                const dateInput = document.getElementById('practiceDate');
+                if (dateInput) dateInput.valueAsDate = new Date();
+
+                loadSavedState();
+                renderSaltRack();
+                renderLkpdTable();
+                renderQuizItems();
+                bindEvents();
+                selectSalt(0);
+                startMolecularLoop();
+            }
+
+            function loadSavedState() {
+                try {
+                    const raw = localStorage.getItem('hydrolysis_lab_lkpd_v2');
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        lkpdStore = parsed.records || {};
+                        if (parsed.name) document.getElementById('studentName').value = parsed.name;
+                        if (parsed.className) document.getElementById('studentClass').value = parsed.className;
+                        ANSWER_IDS.forEach(id => {
+                            if (parsed[id] && document.getElementById(id)) {
+                                document.getElementById(id).value = parsed[id];
+                            }
+                        });
+                    }
+                } catch (e) {}
+                updateBadgeCounter();
+            }
+
+            function persistState() {
+                try {
+                    const payload = {
+                        records: lkpdStore,
+                        name: document.getElementById('studentName').value,
+                        className: document.getElementById('studentClass').value
+                    };
+                    ANSWER_IDS.forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) payload[id] = el.value;
+                    });
+                    localStorage.setItem('hydrolysis_lab_lkpd_v2', JSON.stringify(payload));
+                } catch (e) {}
+                updateBadgeCounter();
+            }
+
+            function updateBadgeCounter() {
+                const badge = document.getElementById('lkpdBadgeCount');
+                if (badge) badge.textContent = `${Object.keys(lkpdStore).length}/${SALT_SAMPLES.length}`;
+            }
+
+            function renderSaltRack() {
+                const container = document.getElementById('saltListContainer');
+                container.innerHTML = '';
+
+                SALT_SAMPLES.forEach((salt, idx) => {
+                    const isRecorded = Boolean(lkpdStore[salt.id]);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'salt-item-btn w-full p-2.5 rounded-xl glass-card flex items-center justify-between text-left cursor-pointer';
+                    btn.dataset.index = String(idx);
+                    btn.innerHTML = `
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-3 h-3 rounded-full shrink-0 shadow" style="background:${salt.dotColor}"></span>
+                            <div class="truncate">
+                                <div class="text-xs font-extrabold font-mono text-white truncate">${salt.formula}</div>
+                                <div class="text-[11px] text-slate-400 truncate">${salt.commonName}</div>
+                            </div>
+                        </div>
+                        ${isRecorded ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold shrink-0">✓</span>' : ''}
+                    `;
+                    btn.addEventListener('click', () => selectSalt(idx));
+                    container.appendChild(btn);
+                });
+            }
+
+            function selectSalt(index) {
+                activeSalt = SALT_SAMPLES[index];
+                const jitter = activeSalt.targetPh === 7.00 ? 0 : (Math.random() * 0.08 - 0.04);
+                measuredPh = parseFloat((activeSalt.targetPh + jitter).toFixed(2));
+                isDissolved = false;
+                testedTools = { red: false, blue: false, universal: false, ph: false };
+
+                document.querySelectorAll('.salt-item-btn').forEach((el, i) => {
+                    el.classList.toggle('border-cyan-400', i === index);
+                    el.classList.toggle('bg-slate-800/90', i === index);
+                });
+
+                document.getElementById('activeSaltCode').textContent = `SAMPEL #0${activeSalt.id}`;
+                document.getElementById('activeSaltFormula').textContent = `${activeSalt.formula} (0,1 M)`;
+                document.getElementById('activeSaltCommonName').textContent = activeSalt.commonName;
+                document.getElementById('activeSaltDesc').textContent = activeSalt.desc;
+
+                const liquid = document.getElementById('beakerLiquid');
+                liquid.style.backgroundColor = 'rgba(186, 230, 253, 0.22)';
+
+                document.getElementById('litmusVisual').classList.add('hidden');
+                document.getElementById('universalVisual').classList.add('hidden');
+                document.getElementById('phMeterVisual').classList.add('hidden');
+                document.getElementById('saltCrystalAnim').classList.add('hidden');
+
+                const promptEl = document.getElementById('stagePrompt');
+                promptEl.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i><span>Klik <b>"Larutkan Kristal Garam"</b> terlebih dahulu</span>`;
+
+                const dissolveBtn = document.getElementById('btnDissolveSalt');
+                dissolveBtn.disabled = false;
+                dissolveBtn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>1. Larutkan Kristal ${activeSalt.formula} ke Akuades</span>`;
+
+                document.querySelectorAll('.tool-btn').forEach(b => { b.disabled = true; });
+
+                document.getElementById('analysisEmptyState').classList.remove('hidden');
+                document.getElementById('analysisResultContent').classList.add('hidden');
+                document.getElementById('btnRecordToLkpd').classList.add('hidden');
+                const badge = document.getElementById('hydrolysisTypeBadge');
+                badge.textContent = 'Menunggu Uji';
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400';
+
+                particles = [];
+                document.getElementById('microReactionOverlay').textContent = `Larutkan kristal ${activeSalt.formula} untuk mengamati tumbukan ion di dalam air!`;
+                refreshIcons();
+            }
+
+            function dissolveSalt() {
+                if (isDissolved) return;
+                isDissolved = true;
+
+                const crystal = document.getElementById('saltCrystalAnim');
+                crystal.classList.remove('hidden');
+                crystal.classList.remove('animate-crystal');
+                void crystal.offsetWidth;
+                crystal.classList.add('animate-crystal');
+
+                setTimeout(() => {
+                    document.getElementById('beakerLiquid').style.backgroundColor = activeSalt.liquidColor;
+                    document.getElementById('stagePrompt').innerHTML = `<i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i><span>Larutan <b>${activeSalt.formula} 0,1 M</b> siap diuji indikator!</span>`;
+
+                    document.querySelectorAll('.tool-btn').forEach(b => { b.disabled = false; });
+                    const dissolveBtn = document.getElementById('btnDissolveSalt');
+                    dissolveBtn.disabled = true;
+                    dissolveBtn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Kristal ${activeSalt.formula} Telah Terlarut</span>`;
+                    refreshIcons();
+
+                    spawnMolecularParticles();
+                }, 550);
+            }
+
+            function useIndicatorTool(tool) {
+                if (!isDissolved) return;
+
+                document.getElementById('litmusVisual').classList.add('hidden');
+                document.getElementById('universalVisual').classList.add('hidden');
+                document.getElementById('phMeterVisual').classList.add('hidden');
+
+                if (tool === 'red' || tool === 'blue') {
+                    testedTools[tool] = true;
+                    const strip = document.getElementById('litmusVisual');
+                    const top = document.getElementById('litmusTopHalf');
+                    const bottom = document.getElementById('litmusBottomHalf');
+                    const initialColor = tool === 'red' ? '#f43f5e' : '#3b82f6';
+                    top.style.backgroundColor = initialColor;
+                    bottom.style.backgroundColor = initialColor;
+                    strip.classList.remove('hidden');
+
+                    setTimeout(() => {
+                        if (tool === 'red') {
+                            bottom.style.backgroundColor = measuredPh > 7.05 ? '#3b82f6' : '#f43f5e';
+                        } else {
+                            bottom.style.backgroundColor = measuredPh < 6.95 ? '#f43f5e' : '#3b82f6';
+                        }
+                    }, 200);
+                } else if (tool === 'universal') {
+                    testedTools.universal = true;
+                    const uStrip = document.getElementById('universalVisual');
+                    uStrip.classList.remove('hidden');
+                    const rounded = Math.round(measuredPh);
+                    const closestKey = Object.keys(UNIVERSAL_COLORS).map(Number).reduce((prev, curr) =>
+                        Math.abs(curr - rounded) < Math.abs(prev - rounded) ? curr : prev
+                    );
+                    const palette = UNIVERSAL_COLORS[closestKey] || UNIVERSAL_COLORS[7];
+                    setTimeout(() => {
+                        palette.forEach((hex, idx) => {
+                            const pad = document.getElementById(`uPad${idx}`);
+                            if (pad) pad.style.backgroundColor = hex;
+                        });
+                    }, 200);
+                } else if (tool === 'ph') {
+                    testedTools.ph = true;
+                    const phVis = document.getElementById('phMeterVisual');
+                    const lcd = document.getElementById('phMeterLcd');
+                    lcd.textContent = '----';
+                    phVis.classList.remove('hidden');
+                    setTimeout(() => {
+                        lcd.textContent = measuredPh.toFixed(2);
+                    }, 400);
+                }
+
+                updateAnalysisPanel();
+            }
+
+            function updateAnalysisPanel() {
+                document.getElementById('analysisEmptyState').classList.add('hidden');
+                document.getElementById('analysisResultContent').classList.remove('hidden');
+                document.getElementById('btnRecordToLkpd').classList.remove('hidden');
+
+                const badge = document.getElementById('hydrolysisTypeBadge');
+                badge.textContent = activeSalt.hydrolysisType;
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
+
+                const redText = testedTools.red
+                    ? (measuredPh > 7.05 ? '<span class="text-blue-400 font-bold">Berubah BIRU</span>' : '<span class="text-rose-400 font-bold">Tetap MERAH</span>')
+                    : '<i>Belum diuji</i>';
+                const blueText = testedTools.blue
+                    ? (measuredPh < 6.95 ? '<span class="text-rose-400 font-bold">Berubah MERAH</span>' : '<span class="text-blue-400 font-bold">Tetap BIRU</span>')
+                    : '<i>Belum diuji</i>';
+                const univText = testedTools.universal
+                    ? `<span class="text-emerald-300 font-bold">Skala pH ~${Math.round(measuredPh)}</span>`
+                    : '<i>Belum diuji</i>';
+
+                document.getElementById('obsLitmusRed').innerHTML = `• Lakmus Merah: ${redText}`;
+                document.getElementById('obsLitmusBlue').innerHTML = `• Lakmus Biru: ${blueText}`;
+                document.getElementById('obsUniversal').innerHTML = `• Indikator Universal: ${univText}`;
+
+                const phDisp = document.getElementById('resPhDisplay');
+                const natDisp = document.getElementById('resNatureDisplay');
+
+                if (testedTools.ph) {
+                    phDisp.textContent = measuredPh.toFixed(2);
+                    document.getElementById('phBarWrapper').classList.remove('hidden');
+                    const pct = Math.min(100, Math.max(0, (measuredPh / 14) * 100));
+                    document.getElementById('phBarPointer').style.left = `${pct}%`;
+                } else if (testedTools.universal) {
+                    phDisp.textContent = `~${Math.round(measuredPh)}`;
+                } else {
+                    phDisp.textContent = 'Uji pH Meter';
+                }
+
+                if (measuredPh < 6.95) {
+                    natDisp.textContent = 'GARAM ASAM';
+                    natDisp.className = 'text-base font-extrabold mt-0.5 text-rose-400';
+                } else if (measuredPh > 7.05) {
+                    natDisp.textContent = 'GARAM BASA';
+                    natDisp.className = 'text-base font-extrabold mt-0.5 text-indigo-400';
+                } else {
+                    natDisp.textContent = 'GARAM NETRAL';
+                    natDisp.className = 'text-base font-extrabold mt-0.5 text-emerald-400';
+                }
+
+                document.getElementById('reactionDetailCard').classList.remove('hidden');
+                document.getElementById('eqIonization').textContent = activeSalt.ionizationEq;
+                document.getElementById('eqHydrolysis').textContent = activeSalt.hydrolysisEq;
+                document.getElementById('hydrolysisExplanation').textContent = activeSalt.explanation;
+            }
+
+            function recordCurrentToLkpd() {
+                const weakIons = [
+                    ...activeSalt.cations.filter(c => c.isWeak).map(c => c.symbol),
+                    ...activeSalt.anions.filter(a => a.isWeak).map(a => a.symbol)
+                ];
+                const redStr = testedTools.red ? (measuredPh > 7.05 ? 'Biru' : 'Merah') : '-';
+                const blueStr = testedTools.blue ? (measuredPh < 6.95 ? 'Merah' : 'Biru') : '-';
+                const natureStr = measuredPh < 6.95 ? 'Asam' : (measuredPh > 7.05 ? 'Basa' : 'Netral');
+
+                lkpdStore[activeSalt.id] = {
+                    saltId: activeSalt.id,
+                    formula: activeSalt.formula,
+                    commonName: activeSalt.commonName,
+                    hydrolyzedIons: weakIons.length > 0 ? weakIons.join(', ') : 'Tidak ada (Spektator)',
+                    hydrolysisType: activeSalt.hydrolysisType,
+                    litmusResult: `${redStr} / ${blueStr}`,
+                    measuredPh: testedTools.ph ? measuredPh.toFixed(2) : `~${Math.round(measuredPh)}`,
+                    nature: natureStr
+                };
+
+                persistState();
+                renderSaltRack();
+                renderLkpdTable();
+
+                const btn = document.getElementById('btnRecordToLkpd');
+                const origHtml = btn.innerHTML;
+                btn.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>Tersimpan ke LKPD!</span>`;
+                refreshIcons();
+                setTimeout(() => {
+                    btn.innerHTML = origHtml;
+                    refreshIcons();
+                }, 1300);
+            }
+
+            function renderLkpdTable() {
+                const tbody = document.getElementById('lkpdTableBody');
+                tbody.innerHTML = '';
+
+                SALT_SAMPLES.forEach(salt => {
+                    const rec = lkpdStore[salt.id];
+                    const tr = document.createElement('tr');
+                    if (rec) {
+                        const badgeClass = rec.nature === 'Asam' ? 'text-rose-400' : (rec.nature === 'Basa' ? 'text-indigo-400' : 'text-emerald-400');
+                        tr.innerHTML = `
+                            <td class="p-3 font-mono">${salt.id}</td>
+                            <td class="p-3"><strong class="font-mono text-white">${salt.formula}</strong><br><span class="text-[11px] text-slate-400">${salt.commonName}</span></td>
+                            <td class="p-3 font-mono text-amber-300">${rec.hydrolyzedIons}</td>
+                            <td class="p-3 text-slate-300">${rec.hydrolysisType}</td>
+                            <td class="p-3">${rec.litmusResult}</td>
+                            <td class="p-3 font-mono font-bold text-cyan-300">${rec.measuredPh}</td>
+                            <td class="p-3 font-extrabold ${badgeClass}">${rec.nature}</td>
+                        `;
+                    } else {
+                        tr.innerHTML = `
+                            <td class="p-3 font-mono text-slate-500">${salt.id}</td>
+                            <td class="p-3"><strong class="font-mono text-slate-400">${salt.formula}</strong> <span class="text-[11px] text-slate-500">(${salt.commonName})</span></td>
+                            <td colspan="5" class="p-3 text-slate-500 italic">Belum diuji di laboratorium virtual</td>
+                        `;
+                    }
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function spawnMolecularParticles() {
+                const canvas = document.getElementById('molecularCanvas');
+                const w = canvas.width || 420;
+                const h = canvas.height || 320;
+                particles = [];
+
+                for (let i = 0; i < 10; i++) {
+                    particles.push({
+                        x: 40 + Math.random() * (w - 80),
+                        y: 55 + Math.random() * (h - 110),
+                        vx: (Math.random() - 0.5) * 1.1,
+                        vy: (Math.random() - 0.5) * 1.1,
+                        radius: 13,
+                        label: 'H₂O',
+                        type: 'water',
+                        color: '#0ea5e9'
+                    });
+                }
+
+                activeSalt.cations.forEach(c => {
+                    for (let i = 0; i < 4; i++) {
+                        particles.push({
+                            x: 40 + Math.random() * (w - 80),
+                            y: 55 + Math.random() * (h - 110),
+                            vx: (Math.random() - 0.5) * 1.6,
+                            vy: (Math.random() - 0.5) * 1.6,
+                            radius: c.isWeak ? 18 : 16,
+                            label: c.symbol,
+                            type: c.isWeak ? 'weak' : 'spectator',
+                            color: c.isWeak ? '#f59e0b' : '#64748b'
+                        });
+                    }
+                });
+
+                activeSalt.anions.forEach(a => {
+                    for (let i = 0; i < 4; i++) {
+                        particles.push({
+                            x: 40 + Math.random() * (w - 80),
+                            y: 55 + Math.random() * (h - 110),
+                            vx: (Math.random() - 0.5) * 1.6,
+                            vy: (Math.random() - 0.5) * 1.6,
+                            radius: a.isWeak ? 19 : 16,
+                            label: a.symbol,
+                            type: a.isWeak ? 'weak' : 'spectator',
+                            color: a.isWeak ? '#f59e0b' : '#64748b'
+                        });
+                    }
+                });
+
+                if (activeSalt.category === 'Asam' || activeSalt.category === 'Basa') {
+                    const prodLabel = activeSalt.category === 'Asam' ? 'H₃O⁺' : 'OH⁻';
+                    const prodColor = activeSalt.category === 'Asam' ? '#f43f5e' : '#818cf8';
+                    for (let i = 0; i < 4; i++) {
+                        particles.push({
+                            x: 50 + Math.random() * (w - 100),
+                            y: 60 + Math.random() * (h - 120),
+                            vx: (Math.random() - 0.5) * 1.8,
+                            vy: (Math.random() - 0.5) * 1.8,
+                            radius: 15,
+                            label: prodLabel,
+                            type: 'product',
+                            color: prodColor
+                        });
+                    }
+                }
+
+                document.getElementById('microReactionOverlay').textContent = activeSalt.hydrolysisEq;
+            }
+
+            function startMolecularLoop() {
+                const canvas = document.getElementById('molecularCanvas');
+                const ctx = canvas.getContext('2d');
+
+                function renderFrame() {
+                    if (viewMode === 'micro') {
+                        const rect = canvas.getBoundingClientRect();
+                        if (rect.width > 0 && (canvas.width !== rect.width || canvas.height !== rect.height)) {
+                            canvas.width = rect.width;
+                            canvas.height = rect.height;
+                        }
+
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                        particles.forEach(p => {
+                            p.x += p.vx;
+                            p.y += p.vy;
+
+                            if (p.x - p.radius < 15 || p.x + p.radius > canvas.width - 15) p.vx *= -1;
+                            if (p.y - p.radius < 45 || p.y + p.radius > canvas.height - 45) p.vy *= -1;
+
+                            ctx.save();
+                            if (p.type === 'weak' || p.type === 'product') {
+                                ctx.shadowBlur = 14;
+                                ctx.shadowColor = p.color;
+                            }
+
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                            ctx.fillStyle = p.color;
+                            ctx.fill();
+
+                            ctx.lineWidth = p.type === 'spectator' ? 1.5 : 2;
+                            ctx.strokeStyle = p.type === 'spectator' ? '#94a3b8' : '#ffffff';
+                            ctx.stroke();
+                            ctx.restore();
+
+                            ctx.fillStyle = '#ffffff';
+                            ctx.font = 'bold 10px monospace';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(p.label, p.x, p.y);
+                        });
+                    }
+                    requestAnimationFrame(renderFrame);
+                }
+                requestAnimationFrame(renderFrame);
+            }
+
+            function renderQuizItems() {
+                const container = document.getElementById('quizListContainer');
+                container.innerHTML = '';
+
+                QUIZ_DATA.forEach((item, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-4 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2.5';
+                    const optsHtml = item.options.map((opt, oIdx) => `
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-cyan-500/50 cursor-pointer text-xs md:text-sm text-slate-200 transition">
+                            <input type="radio" name="quiz_q_${qIdx}" value="${oIdx}" class="mt-1 accent-cyan-400">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('');
+
+                    card.innerHTML = `
+                        <div class="font-bold text-xs md:text-sm text-white">${item.question}</div>
+                        <div class="space-y-1.5">${optsHtml}</div>
+                        <div id="quizFeedback_${qIdx}" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            function evaluateQuiz() {
+                let score = 0;
+                QUIZ_DATA.forEach((item, qIdx) => {
+                    const picked = document.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
+                    const fb = document.getElementById(`quizFeedback_${qIdx}`);
+                    fb.classList.remove('hidden');
+
+                    if (picked && Number(picked.value) === item.correctIndex) {
+                        score++;
+                        fb.className = 'p-3 rounded-xl text-xs leading-relaxed bg-emerald-500/15 border border-emerald-500/40 text-emerald-200';
+                        fb.innerHTML = `<b>✅ Tepat!</b> ${item.rationale}`;
+                    } else {
+                        fb.className = 'p-3 rounded-xl text-xs leading-relaxed bg-rose-500/15 border border-rose-500/40 text-rose-200';
+                        fb.innerHTML = `<b>❌ Kurang Tepat.</b> Jawaban benar: <b>${item.options[item.correctIndex]}</b>.<br>${item.rationale}`;
+                    }
+                });
+
+                const finalScore = Math.round((score / QUIZ_DATA.length) * 100);
+                const box = document.getElementById('quizScoreBox');
+                box.classList.remove('hidden');
+                document.getElementById('quizScoreNumber').textContent = `${finalScore} / 100`;
+                document.getElementById('quizScoreDesc').textContent = `Anda menjawab benar ${score} dari ${QUIZ_DATA.length} soal konsep hidrolisis garam.`;
+                box.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function exportCsvReport() {
+                const name = (document.getElementById('studentName').value || 'Siswa').trim();
+                const cls = (document.getElementById('studentClass').value || '-').trim();
+                const date = document.getElementById('practiceDate').value || '-';
+
+                const rows = [
+                    ['LAPORAN PRAKTIKUM VIRTUAL KIMIA: HIDROLISIS GARAM'],
+                    ['Nama Peserta Didik / Kelompok', name],
+                    ['Kelas / No. Absen', cls],
+                    ['Tanggal Praktikum', date],
+                    [],
+                    ['No', 'Rumus Garam', 'Nama Garam', 'Ion Terhidrolisis', 'Jenis Hidrolisis', 'Lakmus (Merah/Biru)', 'pH Terukur', 'Sifat Larutan']
+                ];
+
+                SALT_SAMPLES.forEach(s => {
+                    const r = lkpdStore[s.id];
+                    if (r) {
+                        rows.push([String(s.id), s.formula, s.commonName, r.hydrolyzedIons, r.hydrolysisType, r.litmusResult, r.measuredPh.replace('.', ','), r.nature]);
+                    } else {
+                        rows.push([String(s.id), s.formula, s.commonName, 'Belum diuji', '-', '-', '-', '-']);
+                    }
+                });
+
+                rows.push([]);
+                ANSWER_IDS.forEach((id, i) => {
+                    const jenis = i < 5 ? 'Teori' : 'Hitungan';
+                    const val = (document.getElementById(id).value || '-').replace(/[\r\n;]+/g, ' ');
+                    rows.push([`Jawaban Soal ${i + 1} (${jenis})`, val]);
+                });
+
+                const csv = '\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `LKPD_Hidrolisis_Garam_10Soal_${name.replace(/[^a-zA-Z0-9_-]/g, '_')}.csv`;
+                link.click();
+                URL.revokeObjectURL(url);
+            }
+
+            function bindEvents() {
+                document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const target = btn.dataset.tab;
+                        document.querySelectorAll('.nav-tab-btn').forEach(b => {
+                            b.className = 'nav-tab-btn px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-2 transition cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/60';
+                        });
+                        btn.className = 'nav-tab-btn active px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-2 transition cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25';
+
+                        document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+                        document.getElementById(`view-${target}`).classList.remove('hidden');
+                    });
+                });
+
+                const btnMacro = document.getElementById('btnModeMacro');
+                const btnMicro = document.getElementById('btnModeMicro');
+                btnMacro.addEventListener('click', () => {
+                    viewMode = 'macro';
+                    btnMacro.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition cursor-pointer';
+                    btnMicro.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer flex items-center gap-1';
+                    document.getElementById('stageMacro').classList.remove('hidden');
+                    document.getElementById('stageMicro').classList.add('hidden');
+                });
+
+                btnMicro.addEventListener('click', () => {
+                    viewMode = 'micro';
+                    btnMicro.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition cursor-pointer flex items-center gap-1';
+                    btnMacro.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+                    document.getElementById('stageMacro').classList.add('hidden');
+                    document.getElementById('stageMicro').classList.remove('hidden');
+                    if (isDissolved && particles.length === 0) spawnMolecularParticles();
+                });
+
+                document.getElementById('btnDissolveSalt').addEventListener('click', dissolveSalt);
+                document.querySelectorAll('.tool-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        useIndicatorTool(btn.dataset.tool);
+                    });
+                });
+                document.getElementById('btnRecordToLkpd').addEventListener('click', recordCurrentToLkpd);
+                document.getElementById('btnResetLab').addEventListener('click', () => {
+                    const idx = SALT_SAMPLES.findIndex(s => s.id === activeSalt.id);
+                    selectSalt(idx >= 0 ? idx : 0);
+                });
+
+                ['studentName', 'studentClass', ...ANSWER_IDS].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.addEventListener('input', persistState);
+                });
+
+                document.getElementById('btnExportCsv').addEventListener('click', exportCsvReport);
+                document.getElementById('btnPrintLkpd').addEventListener('click', () => window.print());
+
+                document.getElementById('btnSubmitQuiz').addEventListener('click', evaluateQuiz);
+                document.getElementById('btnResetQuiz').addEventListener('click', () => {
+                    document.querySelectorAll('#quizListContainer input[type="radio"]').forEach(r => { r.checked = false; });
+                    document.querySelectorAll('[id^="quizFeedback_"]').forEach(f => f.classList.add('hidden'));
+                    document.getElementById('quizScoreBox').classList.add('hidden');
+                });
+
+                const modal = document.getElementById('teacherModal');
+                document.getElementById('btnOpenTeacher').addEventListener('click', () => modal.classList.remove('hidden'));
+                document.getElementById('btnCloseTeacher').addEventListener('click', () => modal.classList.add('hidden'));
+                document.getElementById('btnVerifyPin').addEventListener('click', () => {
+                    const pin = document.getElementById('teacherPinInput').value.trim();
+                    if (pin === '1234') {
+                        document.getElementById('teacherPinGate').classList.add('hidden');
+                        document.getElementById('teacherKeysContent').classList.remove('hidden');
+                        document.getElementById('teacherPinError').classList.add('hidden');
+                    } else {
+                        document.getElementById('teacherPinError').classList.remove('hidden');
+                    }
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bootstrapApp);
+            } else {
+                bootstrapApp();
+            }
+        })();
+    </script>
+    <script src="./lkpd-integration.js" data-material-key="hydrolysis" data-material-title="Hidrolisis Garam" data-storage-key="hydrolysis_lab_lkpd_v2" data-answer-prefix="ans"></script>
+</body>
+</html>

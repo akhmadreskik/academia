@@ -877,7 +877,7 @@
         button.disabled = true; button.textContent = 'Memeriksa…';
         showGateMessage('lkpdTokenMessage', 'Memeriksa token…');
         try {
-            const {data, error} = await supabaseClient.rpc('get_lkpd_asam_basa_access', {p_code: code});
+            const {data, error} = await supabaseClient.rpc('get_lkpd_material_access', {p_code: code, p_material_key: 'asam_basa'});
             if (error) throw error;
             lkpdAccess = data;
             lkpdAccessToken = code;
@@ -909,7 +909,7 @@
         button.disabled = true; button.textContent = 'Memvalidasi kelompok…';
         showGateMessage('lkpdGroupMessage', 'Memeriksa data keenam siswa…');
         try {
-            const {data, error} = await supabaseClient.rpc('start_lkpd_asam_basa_group', {p_code: lkpdAccessToken, p_members: members});
+            const {data, error} = await supabaseClient.rpc('start_lkpd_material_group', {p_code: lkpdAccessToken, p_material_key: 'asam_basa', p_members: members});
             if (error) throw error;
             lkpdSubmissionId = data.submission_id;
             lkpdGroupMembers = data.members || members;
@@ -1280,13 +1280,16 @@
         statusMsg.className = 'db-status-msg';
         statusMsg.textContent = 'Mengirim jawaban kelompok ke ACADEMIA…';
         try {
-            const {data, error} = await supabaseClient.rpc('submit_lkpd_asam_basa_group', {
+            const {data, error} = await supabaseClient.rpc('submit_lkpd_material', {
                 p_code: lkpdAccessToken,
                 p_submission_id: lkpdSubmissionId,
-                p_practical_date: document.getElementById('lkpdTanggal').value || null,
-                p_answers: answers,
-                p_observations: lkpdRecords,
-                p_quiz_answers: quizAnswers
+                p_material_key: 'asam_basa',
+                p_material_data: {
+                    practical_date: document.getElementById('lkpdTanggal').value || null,
+                    answers,
+                    observations: lkpdRecords,
+                    quiz_answers: quizAnswers
+                }
             });
             if (error) throw error;
             statusMsg.className = 'db-status-msg success';

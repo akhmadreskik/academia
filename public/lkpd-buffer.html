@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buffer Lab Pro — Virtual Lab Larutan Penyangga & LKPD Interaktif</title>
+    <script src="./lkpd-storage-scope.js" data-material-key="buffer" data-storage-key="buffer_lab_lkpd_v1"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                            mono: ['"JetBrains Mono"', 'monospace'],
+                        },
+                        colors: {
+                            lab: {
+                                950: '#040812',
+                                900: '#0a1122',
+                                800: '#111b33',
+                                700: '#1c2b4f',
+                                cyan: '#06b6d4',
+                                emerald: '#10b981',
+                                rose: '#f43f5e',
+                                indigo: '#6366f1',
+                                amber: '#f59e0b'
+                            }
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #040812;
+            background-image: 
+                radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.16) 0%, transparent 42%);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            box-shadow: 0 10px 32px -4px rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover:not(:disabled) {
+            border-color: rgba(56, 189, 248, 0.5);
+            background: rgba(30, 41, 59, 0.78);
+            transform: translateY(-2px);
+        }
+
+        @keyframes waveMove {
+            0%, 100% { transform: translateX(0) scaleY(1); }
+            50% { transform: translateX(-4%) scaleY(1.06); }
+        }
+
+        @keyframes dropFall {
+            0% { transform: translateY(-45px) scale(0.8); opacity: 0; }
+            40% { opacity: 1; }
+            90% { transform: translateY(45px) scale(1); opacity: 0.9; }
+            100% { transform: translateY(55px) scale(0.2); opacity: 0; }
+        }
+
+        .animate-drop {
+            animation: dropFall 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .liquid-surface {
+            animation: waveMove 3.5s ease-in-out infinite;
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #0a1122; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+        @media print {
+            body { background: white !important; color: black !important; }
+            header, nav, #view-lab, #view-quiz, .no-print, #teacherModal { display: none !important; }
+            #view-lkpd { display: block !important; }
+            .glass-panel, .glass-card {
+                background: white !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                color: black !important;
+            }
+            input, textarea {
+                border: 1px solid #94a3b8 !important;
+                background: white !important;
+                color: black !important;
+            }
+            th { background: #0f172a !important; color: white !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-white">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80 px-4 md:px-8 py-3.5">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/25">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg md:text-xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 via-sky-200 to-indigo-300 bg-clip-text text-transparent">
+                            BUFFER LAB PRO
+                        </h1>
+                        <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            Siap Pakai Offline/Online
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400">Praktikum Virtual Larutan Penyangga (Buffer), Uji Gangguan Asam/Basa & LKPD Interaktif</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button type="button" id="btnOpenTeacher" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                    <span>Panel Guru & Kunci</span>
+                </button>
+                <button type="button" id="btnResetLab" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Reset Larutan</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NAVIGASI TAB UTAMA ==================== -->
+    <nav class="max-w-7xl w-full mx-auto px-4 md:px-8 mt-5 no-print">
+        <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl glass-panel">
+            <button type="button" data-tab="lab" class="nav-tab-btn active px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-2 transition cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25">
+                <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                <span>1. Laboratorium Virtual & Molekuler</span>
+            </button>
+            <button type="button" data-tab="lkpd" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-2 transition cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/60">
+                <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                <span>2. LKPD Digital (10 Soal)</span>
+                <span id="lkpdBadgeCount" class="px-2 py-0.5 text-[11px] font-mono rounded-full bg-slate-800 text-cyan-300 border border-slate-700">0/6</span>
+            </button>
+            <button type="button" data-tab="quiz" class="nav-tab-btn px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-2 transition cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/60">
+                <i data-lucide="award" class="w-4 h-4"></i>
+                <span>3. Tantangan Evaluasi</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== VIEW 1: LABORATORIUM VIRTUAL BUFFER ==================== -->
+    <main id="view-lab" class="tab-view max-w-7xl w-full mx-auto px-4 md:px-8 mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        
+        <!-- KOLOM KIRI: PILIH SISTEM LARUTAN -->
+        <section class="lg:col-span-3 glass-panel rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3.5">
+                    <h2 class="text-sm font-extrabold text-cyan-300 uppercase tracking-wider flex items-center gap-2">
+                        <i data-lucide="test-tubes" class="w-4 h-4"></i> Rak Larutan Uji
+                    </h2>
+                    <span class="text-[11px] font-mono text-slate-400">100 mL</span>
+                </div>
+                <div id="bufferListContainer" class="space-y-2 max-h-[540px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="mt-4 p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
+                <span class="text-cyan-400 font-bold">Langkah Uji:</span> Pilih sistem larutan &rarr; teteskan sedikit <b>HCl 0,1 M</b>, <b>NaOH 0,1 M</b>, atau <b>Akuades</b> &rarr; amati ketahanan nilai pH!
+            </div>
+        </section>
+
+        <!-- KOLOM TENGAH: GELAS KIMIA & PIPET PENETES -->
+        <section class="lg:col-span-5 glass-panel rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span id="activeSystemCode" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold">
+                        SISTEM #01
+                    </span>
+                    <div class="flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+                        <button type="button" id="btnModeMacro" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition cursor-pointer">
+                            Gelas Kimia & pH
+                        </button>
+                        <button type="button" id="btnModeMicro" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer flex items-center gap-1">
+                            <i data-lucide="atom" class="w-3.5 h-3.5 text-cyan-400"></i> Lensa Molekuler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800/90">
+                    <div class="flex items-baseline justify-between gap-2">
+                        <h3 id="activeSystemFormula" class="text-base md:text-lg font-extrabold font-mono text-white">CH₃COOH + CH₃COONa</h3>
+                        <span id="activeSystemBadge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Buffer Asam</span>
+                    </div>
+                    <p id="activeSystemDesc" class="text-xs text-slate-400 mt-1">Deskripsi larutan...</p>
+                </div>
+            </div>
+
+            <!-- STAGE VISUALISASI -->
+            <div class="relative my-4 h-[330px] rounded-2xl bg-gradient-to-b from-slate-900/60 to-slate-950/95 border border-slate-800/80 flex flex-col items-center justify-end overflow-hidden select-none">
+                
+                <!-- MODE 1: GELAS KIMIA & pH METER REAL-TIME -->
+                <div id="stageMacro" class="w-full h-full flex flex-col items-center justify-end pb-5 relative">
+                    <!-- Display pH Meter Digital di Pojok Kiri Atas -->
+                    <div class="absolute top-3 left-3 p-2.5 rounded-xl bg-slate-900/95 border border-slate-700 shadow-xl z-20">
+                        <div class="text-[9px] font-mono uppercase tracking-wider text-slate-400">pH Meter Digital</div>
+                        <div id="livePhLcd" class="mt-1 px-2.5 py-1 rounded bg-lime-400 border border-lime-700 font-mono font-extrabold text-slate-950 text-lg text-center">
+                            4.74
+                        </div>
+                        <div id="deltaPhTag" class="text-[10px] font-mono text-slate-300 mt-1 text-center">ΔpH = 0,00</div>
+                    </div>
+
+                    <!-- Indikator Kapasitas Buffer di Pojok Kanan Atas -->
+                    <div class="absolute top-3 right-3 p-2.5 rounded-xl bg-slate-900/95 border border-slate-700 shadow-xl z-20 w-32">
+                        <div class="text-[9px] font-mono uppercase tracking-wider text-slate-400">Daya Tahan Buffer</div>
+                        <div class="w-full h-2 rounded-full bg-slate-800 mt-1.5 overflow-hidden">
+                            <div id="capacityBar" class="h-full bg-emerald-400 transition-all duration-500" style="width: 100%"></div>
+                        </div>
+                        <div id="capacityStatusText" class="text-[10px] font-bold text-emerald-300 mt-1">Aktif (Stabil)</div>
+                    </div>
+
+                    <!-- Tetesan Reagen Jatuh -->
+                    <div id="reagentDropAnim" class="hidden absolute top-20 z-20">
+                        <div id="dropDroplet" class="w-3.5 h-5 rounded-full bg-rose-400 shadow-lg"></div>
+                    </div>
+
+                    <!-- Beaker Glass -->
+                    <div class="relative w-44 h-48 z-10">
+                        <!-- Elektroda pH tercelup -->
+                        <div class="absolute -top-6 left-7 w-2.5 h-32 bg-gradient-to-r from-slate-400 via-slate-200 to-slate-500 rounded-b-full z-20 border border-slate-600">
+                            <div class="w-3 h-3 rounded-full bg-cyan-400 border border-white absolute -bottom-1 -left-[1px]"></div>
+                        </div>
+
+                        <div class="absolute -top-1.5 -left-2 w-[calc(100%+16px)] h-3 rounded-full border-2 border-slate-400/60 bg-white/10"></div>
+                        <div class="w-full h-full border-x-4 border-b-4 border-slate-400/60 rounded-b-3xl bg-gradient-to-r from-white/10 via-white/5 to-white/15 relative overflow-hidden backdrop-blur-[2px]">
+                            <div id="beakerLiquid" class="absolute bottom-0 left-0 w-full h-[65%] bg-sky-400/35 transition-all duration-700">
+                                <div class="liquid-surface absolute -top-2 left-0 w-[108%] h-4 bg-white/25 rounded-full"></div>
+                            </div>
+                            <div class="absolute right-3 bottom-4 h-28 flex flex-col justify-between text-[9px] font-mono text-slate-300/80 pointer-events-none">
+                                <div class="flex items-center justify-end gap-1">200mL <span class="w-2.5 h-[1px] bg-slate-300"></span></div>
+                                <div class="flex items-center justify-end gap-1">150mL <span class="w-2.5 h-[1px] bg-slate-300"></span></div>
+                                <div class="flex items-center justify-end gap-1">100mL <span class="w-2.5 h-[1px] bg-slate-300"></span></div>
+                                <div class="flex items-center justify-end gap-1">50mL <span class="w-2.5 h-[1px] bg-slate-300"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-11/12 h-3 rounded-full bg-gradient-to-r from-slate-800 via-slate-600 to-slate-800 mt-0.5 shadow-lg"></div>
+                </div>
+
+                <!-- MODE 2: LENSA SUB-MIKROSKOPIS -->
+                <div id="stageMicro" class="hidden w-full h-full relative">
+                    <canvas id="molecularCanvas" class="w-full h-full block"></canvas>
+                    <div class="absolute top-2.5 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-cyan-500/40 text-[11px] font-mono text-cyan-300">
+                            Komponen Penyangga (HA & A⁻ / B & BH⁺)
+                        </span>
+                        <div class="flex items-center gap-2 text-[10px] bg-slate-950/85 px-2.5 py-1 rounded-lg border border-slate-800">
+                            <span class="flex items-center gap-1 text-amber-300"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Spesi Lemah</span>
+                            <span class="flex items-center gap-1 text-indigo-300"><span class="w-2 h-2 rounded-full bg-indigo-400"></span> Konjugasi</span>
+                        </div>
+                    </div>
+                    <div id="microReactionOverlay" class="absolute bottom-2.5 left-3 right-3 p-2 rounded-xl bg-slate-950/90 border border-slate-800 text-[11px] font-mono text-center text-emerald-300">
+                        Teteskan HCl atau NaOH untuk mengamati reaksi penetralan oleh pasangan konjugasi!
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOMBOL PENAMBAHAN REAGEN GANGGUAN -->
+            <div class="space-y-2">
+                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tambahkan Reagen Gangguan (+2 mL per klik):</div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" id="btnAddAcid" class="p-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 flex flex-col items-center gap-1 text-center transition cursor-pointer">
+                        <span class="text-xs font-extrabold font-mono text-rose-300">+ HCl 0,1 M</span>
+                        <span class="text-[10px] text-slate-300">Asam Kuat (H⁺)</span>
+                    </button>
+                    <button type="button" id="btnAddBase" class="p-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 flex flex-col items-center gap-1 text-center transition cursor-pointer">
+                        <span class="text-xs font-extrabold font-mono text-indigo-300">+ NaOH 0,1 M</span>
+                        <span class="text-[10px] text-slate-300">Basa Kuat (OH⁻)</span>
+                    </button>
+                    <button type="button" id="btnAddWater" class="p-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 flex flex-col items-center gap-1 text-center transition cursor-pointer">
+                        <span class="text-xs font-extrabold font-mono text-cyan-300">+ H₂O (50 mL)</span>
+                        <span class="text-[10px] text-slate-300">Pengenceran</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- KOLOM KANAN: REKAM DATA pH & REAKSI PENETRALAN -->
+        <section class="lg:col-span-4 glass-panel rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                    <h2 class="text-sm font-extrabold text-cyan-300 uppercase tracking-wider flex items-center gap-2">
+                        <i data-lucide="activity" class="w-4 h-4"></i> Pembacaan pH & Reaksi
+                    </h2>
+                    <span id="systemTypeTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                        Larutan Penyangga
+                    </span>
+                </div>
+
+                <div class="space-y-3.5">
+                    <!-- Matriks 4 Nilai pH -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <div class="text-[10px] font-bold uppercase text-slate-400">pH Awal</div>
+                            <div id="valPhInitial" class="text-lg font-extrabold font-mono text-white mt-0.5">4.74</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <div class="text-[10px] font-bold uppercase text-slate-400">pH + Sedikit Asam</div>
+                            <div id="valPhAcid" class="text-lg font-extrabold font-mono text-rose-300 mt-0.5">Belum diuji</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <div class="text-[10px] font-bold uppercase text-slate-400">pH + Sedikit Basa</div>
+                            <div id="valPhBase" class="text-lg font-extrabold font-mono text-indigo-300 mt-0.5">Belum diuji</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <div class="text-[10px] font-bold uppercase text-slate-400">pH + Pengenceran</div>
+                            <div id="valPhWater" class="text-lg font-extrabold font-mono text-cyan-300 mt-0.5">Belum diuji</div>
+                        </div>
+                    </div>
+
+                    <!-- Skala pH Visual -->
+                    <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+                        <div class="h-2.5 rounded-full bg-gradient-to-r from-rose-600 via-emerald-500 to-indigo-600 relative">
+                            <div id="phBarPointer" class="w-3.5 h-5 bg-white border-2 border-slate-950 rounded-sm absolute -top-1.5 -translate-x-1/2 transition-all duration-500 shadow" style="left: 33.8%"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1.5">
+                            <span>0 (Asam)</span>
+                            <span>7 (Netral)</span>
+                            <span>14 (Basa)</span>
+                        </div>
+                    </div>
+
+                    <!-- Persamaan Reaksi Penyangga -->
+                    <div class="p-3.5 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-xs space-y-2">
+                        <div class="font-bold text-indigo-300 flex items-center gap-1.5">
+                            <i data-lucide="git-merge" class="w-3.5 h-3.5"></i> Mekanisme Pertahanan pH:
+                        </div>
+                        <div class="font-mono text-[11px] bg-slate-950/80 p-2.5 rounded-lg border border-slate-800 space-y-1 text-slate-200">
+                            <div id="eqBufferAcid" class="text-rose-300"></div>
+                            <div id="eqBufferBase" class="text-cyan-300"></div>
+                        </div>
+                        <p id="lastActionLog" class="text-slate-300 leading-relaxed text-[11px]"></p>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="btnRecordToLkpd" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition cursor-pointer">
+                <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+                <span>Catat Data ke Tabel LKPD Digital</span>
+            </button>
+        </section>
+    </main>
+
+    <!-- ==================== VIEW 2: LKPD DIGITAL INTERAKTIF (10 SOAL) ==================== -->
+    <section id="view-lkpd" class="tab-view hidden max-w-6xl w-full mx-auto px-4 md:px-8 mt-5 mb-12">
+        <div class="glass-panel rounded-2xl p-6 md:p-8">
+            <div class="text-center border-b border-slate-700 pb-5 mb-6">
+                <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">Lembar Kerja Peserta Didik (LKPD) Kimia Kelas XI</span>
+                <h2 class="text-xl md:text-2xl font-extrabold text-white mt-1">PRAKTIKUM VIRTUAL LARUTAN PENYANGGA (BUFFER)</h2>
+                <p class="text-xs md:text-sm text-slate-400 mt-1">Tabel Pengamatan Ketahanan pH, 5 Soal Konsep Larutan Penyangga, dan 5 Soal Perhitungan pH Buffer</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-900/75 border border-slate-800 mb-6">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">Nama Lengkap / Kelompok *</label>
+                    <input type="text" id="studentName" placeholder="Contoh: Nadia Putri (Kelompok 1)" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">Kelas / No. Absen *</label>
+                    <input type="text" id="studentClass" placeholder="Contoh: XI MIPA 2 / 14" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1.5">Tanggal Praktikum</label>
+                    <input type="date" id="practiceDate" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- BAGIAN A: TABEL PENGAMATAN -->
+            <div class="mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-base font-extrabold text-cyan-300 flex items-center gap-2">
+                        <i data-lucide="table" class="w-4 h-4"></i> A. Tabel Data Pengamatan Ketahanan pH Larutan
+                    </h3>
+                    <span class="text-xs text-slate-400 no-print">Otomatis terisi saat Anda menekan <b>"Catat Data ke Tabel LKPD"</b> di Lab Virtual</span>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-700">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900 text-cyan-300 border-b border-slate-700">
+                                <th class="p-3">No</th>
+                                <th class="p-3">Komposisi Larutan</th>
+                                <th class="p-3">Jenis Sistem</th>
+                                <th class="p-3">pH Awal</th>
+                                <th class="p-3">pH + HCl 0,1 M</th>
+                                <th class="p-3">pH + NaOH 0,1 M</th>
+                                <th class="p-3">pH + Pengenceran</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lkpdTableBody" class="divide-y divide-slate-800 bg-slate-950/50"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BAGIAN B: 5 SOAL TEORI (LANGSUNG KE SOAL TANPA LABEL KATEGORI) -->
+            <div class="space-y-4 mb-8">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <h3 class="text-base font-extrabold text-cyan-300 flex items-center gap-2">
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i> B. Pertanyaan Konsep Larutan Penyangga (Soal 1 – 5)
+                    </h3>
+                    <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">5 Soal Konsep</span>
+                </div>
+
+                <!-- SOAL 1 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        1. Bandingkan perubahan nilai pH antara larutan campuran CH₃COOH + CH₃COONa dengan larutan NaCl murni ketika keduanya ditambahkan sedikit HCl 0,1 M atau NaOH 0,1 M! Mengapa perubahan pH pada kedua larutan tersebut sangat berbeda?
+                    </label>
+                    <textarea id="ans1" rows="3" placeholder="Tuliskan perbandingan perubahan pH dan penyebabnya..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- SOAL 2 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        2. Tuliskan persamaan reaksi yang terjadi pada sistem larutan penyangga basa NH₃ / NH₄Cl apabila ke dalamnya ditambahkan: (a) sedikit asam kuat HCl (ion H⁺), dan (b) sedikit basa kuat NaOH (ion OH⁻)!
+                    </label>
+                    <textarea id="ans2" rows="3" placeholder="Tuliskan persamaan reaksi (a) dan (b) secara lengkap..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- SOAL 3 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        3. Jelaskan dua cara membuat larutan penyangga asam (misalnya pasangan CH₃COOH dan CH₃COO⁻) di laboratorium: (a) melalui pencampuran langsung asam lemah dengan garamnya, dan (b) melalui reaksi antara asam lemah berlebih dengan basa kuat!
+                    </label>
+                    <textarea id="ans3" rows="3" placeholder="Jelaskan perbedaan syarat mol pada cara langsung dan cara tidak langsung..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- SOAL 4 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        4. Mengapa pengenceran larutan penyangga dengan penambahan sejumlah akuades hampir tidak mengubah nilai pH larutan, sedangkan penambahan asam kuat secara terus-menerus pada akhirnya merusak kerja larutan penyangga?
+                    </label>
+                    <textarea id="ans4" rows="3" placeholder="Jelaskan pengaruh pengenceran terhadap perbandingan mol dan konsep kapasitas penyangga..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- SOAL 5 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        5. Darah manusia mempertahankan pH pada kisaran sempit 7,35 – 7,45 menggunakan sistem penyangga karbonat (H₂CO₃ / HCO₃⁻). Tuliskan reaksi yang terjadi di dalam plasma darah ketika tubuh memproduksi asam laktat berlebih (ion H⁺) setelah berolahraga berat!
+                    </label>
+                    <textarea id="ans5" rows="3" placeholder="Tuliskan reaksi ion HCO₃⁻ dalam menangkap ion H⁺ berlebih..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+            </div>
+
+            <!-- BAGIAN C: 5 SOAL PERHITUNGAN pH BUFFER (LANGSUNG KE SOAL TANPA LABEL KATEGORI) -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <h3 class="text-base font-extrabold text-indigo-300 flex items-center gap-2">
+                        <i data-lucide="calculator" class="w-4 h-4"></i> C. Pertanyaan Perhitungan Kuantitatif pH Buffer (Soal 6 – 10)
+                    </h3>
+                    <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">5 Soal Hitungan</span>
+                </div>
+
+                <!-- SOAL 6 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        6. Sebanyak 100 mL larutan asam asetat (CH₃COOH) 0,2 M dicampurkan dengan 100 mL larutan natrium asetat (CH₃COONa) 0,1 M. Jika diketahui Ka CH₃COOH = 1,8 × 10⁻⁵ dan log 3,6 = 0,56, hitunglah pH larutan penyangga tersebut!
+                    </label>
+                    <div class="px-3 py-1.5 rounded-lg bg-cyan-500/10 border-l-4 border-cyan-400 font-mono text-[11px] text-cyan-200">
+                        Rumus: [H⁺] = Ka × (mol asam lemah / mol basa konjugasi) &nbsp;|&nbsp; pH = −log [H⁺]
+                    </div>
+                    <textarea id="ans6" rows="3" placeholder="Tuliskan perhitungan mol CH₃COOH, mol CH₃COO⁻, [H⁺], dan pH..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-indigo-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- SOAL 7 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        7. Sebanyak 50 mL larutan amonia (NH₃) 0,4 M dicampurkan dengan 50 mL larutan asam klorida (HCl) 0,2 M. Jika diketahui Kb NH₃ = 1,8 × 10⁻⁵ dan log 1,8 = 0,26, tentukan pH campuran yang terbentuk!
+                    </label>
+                    <div class="px-3 py-1.5 rounded-lg bg-indigo-500/10 border-l-4 border-indigo-400 font-mono text-[11px] text-indigo-200">
+                        Petunjuk: Buat bagan mula-mula, reaksi, sisa (MRS) untuk NH₃ + HCl → NH₄Cl!
+                    </div>
+                    <textarea id="ans7" rows="4" placeholder="Tuliskan bagan reaksi MRS, sisa mol NH₃, mol NH₄⁺ terbentuk, [OH⁻], dan pH..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-indigo-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- SOAL 8 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        8. Sebanyak 100 mL larutan asam format (HCOOH) 0,3 M direaksikan dengan 50 mL larutan natrium hidroksida (NaOH) 0,2 M. Jika diketahui Ka HCOOH = 2 × 10⁻⁴ dan log 4 = 0,60, hitunglah pH larutan penyangga yang dihasilkan!
+                    </label>
+                    <div class="px-3 py-1.5 rounded-lg bg-amber-500/10 border-l-4 border-amber-400 font-mono text-[11px] text-amber-200">
+                        Petunjuk: Reaksi HCOOH + NaOH → HCOONa + H₂O menyisakan asam lemah HCOOH dan garam HCOONa
+                    </div>
+                    <textarea id="ans8" rows="4" placeholder="Tuliskan bagan MRS, sisa mol HCOOH, mol HCOO⁻ terbentuk, [H⁺], dan pH..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-indigo-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- SOAL 9 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        9. Suatu larutan penyangga mengandung 0,1 mol CH₃COOH dan 0,1 mol CH₃COONa dalam 1 liter larutan (Ka = 1 × 10⁻⁵). Jika ke dalam larutan tersebut ditambahkan 0,02 mol gas HCl tanpa mengubah volume, hitunglah pH larutan sebelum dan sesudah penambahan HCl! (Diketahui log 1,5 = 0,18)
+                    </label>
+                    <div class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border-l-4 border-emerald-400 font-mono text-[11px] text-emerald-200">
+                        Petunjuk: H⁺ dari HCl bereaksi dengan CH₃COO⁻ membentuk CH₃COOH (mol asam bertambah, mol garam berkurang)
+                    </div>
+                    <textarea id="ans9" rows="4" placeholder="Tuliskan perhitungan pH awal, perubahan mol setelah +0,02 mol HCl, dan pH akhir..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-indigo-400 focus:outline-none"></textarea>
+                </div>
+
+                <!-- SOAL 10 -->
+                <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
+                    <label class="block text-xs md:text-sm font-bold text-slate-200">
+                        10. Berapa gram kristal amonium klorida (NH₄Cl, Mr = 53,5 g/mol) yang harus dilarutkan ke dalam 500 mL larutan NH₃ 0,2 M (Kb = 1,8 × 10⁻⁵) agar diperoleh larutan penyangga dengan nilai pH = 9,0? (Diketahui log 1,8 = 0,26)
+                    </label>
+                    <div class="px-3 py-1.5 rounded-lg bg-rose-500/10 border-l-4 border-rose-400 font-mono text-[11px] text-rose-200">
+                        Petunjuk: Dari pH = 9 → pOH = 5 → [OH⁻] = 10⁻⁵ M, gunakan [OH⁻] = Kb × (mol NH₃ / mol NH₄Cl)
+                    </div>
+                    <textarea id="ans10" rows="4" placeholder="Tuliskan langkah mencari mol NH₃, mol NH₄Cl yang diperlukan, dan massa NH₄Cl (gram)..." class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 text-xs md:text-sm text-white focus:border-indigo-400 focus:outline-none"></textarea>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center gap-3 no-print">
+                <button type="button" id="btnExportCsv" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs md:text-sm flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                    <span>Unduh Laporan Excel (.csv)</span>
+                </button>
+                <button type="button" id="btnPrintLkpd" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-bold text-xs md:text-sm flex items-center gap-2 transition cursor-pointer">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>Cetak / Simpan PDF</span>
+                </button>
+                <span class="text-xs text-slate-400 ml-auto flex items-center gap-1.5">
+                    <i data-lucide="save" class="w-3.5 h-3.5 text-cyan-400"></i> Tersimpan otomatis di browser perangkat
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TANTANGAN EVALUASI ==================== -->
+    <section id="view-quiz" class="tab-view hidden max-w-4xl w-full mx-auto px-4 md:px-8 mt-5 mb-12">
+        <div class="glass-panel rounded-2xl p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-5">
+                <div>
+                    <h2 class="text-lg md:text-xl font-extrabold text-white flex items-center gap-2">
+                        <i data-lucide="trophy" class="w-5 h-5 text-amber-400"></i> Evaluasi Penguasaan Larutan Penyangga
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Uji pemahaman komponen penyangga, mekanisme pertahanan pH, dan perhitungan pH buffer</p>
+                </div>
+                <button type="button" id="btnResetQuiz" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 cursor-pointer">
+                    Ulangi Kuis
+                </button>
+            </div>
+
+            <div id="quizScoreBox" class="hidden mb-6 p-5 rounded-2xl bg-gradient-to-r from-cyan-600 to-indigo-600 text-white text-center shadow-xl">
+                <div class="text-xs uppercase tracking-wider font-bold opacity-90">Skor Akhir Evaluasi Anda</div>
+                <div id="quizScoreNumber" class="text-4xl font-extrabold font-mono my-1">100 / 100</div>
+                <div id="quizScoreDesc" class="text-xs md:text-sm opacity-95"></div>
+            </div>
+
+            <div id="quizListContainer" class="space-y-4"></div>
+
+            <button type="button" id="btnSubmitQuiz" class="mt-6 w-full py-3 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition cursor-pointer">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                <span>Periksa Jawaban & Hitung Skor</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL PANEL GURU & KUNCI JAWABAN ==================== -->
+    <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-panel rounded-2xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 border border-slate-700">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-4">
+                <h3 class="text-base md:text-lg font-extrabold text-amber-300 flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i> Panel Guru — Pembahasan & Kunci Jawaban LKPD Buffer (10 Soal)
+                </h3>
+                <button type="button" id="btnCloseTeacher" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <div id="teacherPinGate" class="py-8 text-center space-y-3">
+                <p class="text-xs md:text-sm text-slate-300">Masukkan <b>PIN Guru</b> untuk membuka kunci jawaban 10 soal LKPD & kuis.<br><span class="text-slate-500 font-mono text-xs">(PIN Default: 1234)</span></p>
+                <div class="flex justify-center gap-2 max-w-xs mx-auto">
+                    <input type="password" id="teacherPinInput" maxlength="6" placeholder="PIN..." class="w-36 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-center font-mono text-white focus:border-amber-400 focus:outline-none">
+                    <button type="button" id="btnVerifyPin" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Buka</button>
+                </div>
+                <p id="teacherPinError" class="hidden text-xs text-rose-400 font-semibold">PIN tidak sesuai. Silakan coba lagi.</p>
+            </div>
+
+            <div id="teacherKeysContent" class="hidden space-y-4 text-xs md:text-sm text-slate-300 leading-relaxed">
+                <div class="p-4 rounded-xl bg-slate-900/90 border-l-4 border-cyan-400 space-y-2">
+                    <h4 class="font-extrabold text-cyan-300">Bagian B — Kunci Jawaban 5 Soal Konsep:</h4>
+                    <p><b>1.</b> Larutan CH₃COOH + CH₃COONa mempertahankan pH relatif tetap (perubahan sangat kecil) karena memiliki pasangan asam lemah dan basa konjugasi yang menetralkan ion H⁺ maupun OH⁻ yang masuk. Sebaliknya, larutan NaCl bukan penyangga sehingga penambahan sedikit HCl menurunkan pH drastis (ke ~2–3) dan NaOH menaikkan pH drastis (ke ~11–12).</p>
+                    <p><b>2.</b> (a) Penambahan asam (H⁺): NH₃(aq) + H⁺(aq) → NH₄⁺(aq)<br>
+                    (b) Penambahan basa (OH⁻): NH₄⁺(aq) + OH⁻(aq) → NH₃(aq) + H₂O(l)</p>
+                    <p><b>3.</b> (a) Pencampuran langsung: mencampurkan asam lemah (misal CH₃COOH) dengan garamnya yang mengandung basa konjugasi (CH₃COONa).<br>
+                    (b) Pencampuran tidak langsung: mereaksikan asam lemah berlebih dengan basa kuat (misal CH₃COOH berlebih + NaOH), sehingga basa kuat habis bereaksi dan menyisakan asam lemah serta garamnya.</p>
+                    <p><b>4.</b> Pengenceran menambah volume total secara merata pada komponen asam maupun konjugasinya sehingga perbandingan mol (n_asam / n_garam) tetap konstan dan pH relatif tidak berubah. Namun, jika asam kuat ditambahkan terus-menerus melebihi jumlah mol basa konjugasi, komponen penyangga habis dan pH turun tajam (kapasitas buffer terlampaui).</p>
+                    <p><b>5.</b> Ion bikarbonat (HCO₃⁻) menangkap kelebihan ion H⁺: HCO₃⁻(aq) + H⁺(aq) ⇌ H₂CO₃(aq) ⇌ H₂O(l) + CO₂(g) (kelebihan CO₂ kemudian dikeluarkan melalui paru-paru).</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-900/90 border-l-4 border-indigo-400 space-y-2">
+                    <h4 class="font-extrabold text-indigo-300">Bagian C — Kunci Jawaban 5 Soal Perhitungan:</h4>
+                    <p><b>6.</b> mol CH₃COOH = 100 × 0,2 = 20 mmol; mol CH₃COO⁻ = 100 × 0,1 = 10 mmol.<br>
+                    [H⁺] = 1,8 × 10⁻⁵ × (20 / 10) = 3,6 × 10⁻⁵ M &rarr; <b>pH = 5 − log 3,6 = 4,44</b></p>
+                    <p><b>7.</b> mula-mula: NH₃ = 20 mmol, HCl = 10 mmol. Setelah reaksi: sisa NH₃ = 10 mmol, terbentuk NH₄Cl (NH₄⁺) = 10 mmol.<br>
+                    [OH⁻] = 1,8 × 10⁻⁵ × (10 / 10) = 1,8 × 10⁻⁵ M &rarr; pOH = 5 − 0,26 = 4,74 &rarr; <b>pH = 9,26</b></p>
+                    <p><b>8.</b> mula-mula: HCOOH = 30 mmol, NaOH = 10 mmol. Setelah reaksi: sisa HCOOH = 20 mmol, terbentuk HCOONa (HCOO⁻) = 10 mmol.<br>
+                    [H⁺] = 2 × 10⁻⁴ × (20 / 10) = 4 × 10⁻⁴ M &rarr; <b>pH = 4 − log 4 = 3,40</b></p>
+                    <p><b>9.</b> pH awal: [H⁺] = 10⁻⁵ × (0,1 / 0,1) = 10⁻⁵ M &rarr; <b>pH awal = 5,00</b>.<br>
+                    Setelah +0,02 mol HCl: mol CH₃COOH = 0,1 + 0,02 = 0,12 mol; mol CH₃COO⁻ = 0,1 − 0,02 = 0,08 mol.<br>
+                    [H⁺] = 10⁻⁵ × (0,12 / 0,08) = 1,5 × 10⁻⁵ M &rarr; <b>pH akhir = 5 − log 1,5 = 4,82</b> (hanya turun 0,18 satuan).</p>
+                    <p><b>10.</b> pH = 9 &rarr; pOH = 5 &rarr; [OH⁻] = 10⁻⁵ M. mol NH₃ = 0,5 L × 0,2 M = 0,1 mol.<br>
+                    10⁻⁵ = 1,8 × 10⁻⁵ × (0,1 / mol NH₄Cl) &rarr; mol NH₄Cl = 0,18 mol.<br>
+                    <b>Massa NH₄Cl = 0,18 mol × 53,5 g/mol = 9,63 gram</b></p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-900/90 border-l-4 border-amber-400">
+                    <h4 class="font-extrabold text-amber-300 mb-1.5">Kunci Jawaban Kuis Evaluasi:</h4>
+                    <ol class="list-decimal pl-5 space-y-1 text-xs">
+                        <li><b>B</b> — Pasangan asam lemah H₂PO₄⁻ dan basa konjugasinya HPO₄²⁻ membentuk penyangga.</li>
+                        <li><b>C</b> — Ion CH₃COO⁻ menangkap H⁺ membentuk CH₃COOH lemah yang sedikit terionisasi.</li>
+                        <li><b>A</b> — HClO berlebih (20 mmol) bereaksi dengan NaOH (10 mmol) menyisakan 10 mmol HClO dan 10 mmol NaClO.</li>
+                        <li><b>D</b> — Perbandingan mol asam lemah dan basa konjugasi tidak berubah saat diencerkan dengan akuades.</li>
+                        <li><b>B</b> — [H⁺] = 10⁻⁵ × (0,05 / 0,05) = 10⁻⁵ M &rarr; pH = 5,0.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NATIVE JS ENGINE ==================== -->
+    <script>
+        (function () {
+            const BUFFER_SYSTEMS = [
+                {
+                    id: 1,
+                    formula: 'CH₃COOH + CH₃COONa',
+                    typeLabel: 'Buffer Asam',
+                    isBuffer: true,
+                    initialPh: 4.74,
+                    acidDelta: -0.09,
+                    baseDelta: +0.09,
+                    waterDelta: 0.00,
+                    capacity: 4,
+                    liquidColor: 'rgba(244, 63, 94, 0.24)',
+                    dotColor: '#f43f5e',
+                    desc: 'Campuran asam asetat 0,1 M (50 mL) + natrium asetat 0,1 M (50 mL). Mempertahankan pH pada daerah asam (~4,74).',
+                    acidEq: '+ H⁺ : CH₃COO⁻(aq) + H⁺(aq) → CH₃COOH(aq)',
+                    baseEq: '+ OH⁻: CH₃COOH(aq) + OH⁻(aq) → CH₃COO⁻(aq) + H₂O(l)',
+                    weakLabel: 'CH₃COOH',
+                    conjLabel: 'CH₃COO⁻'
+                },
+                {
+                    id: 2,
+                    formula: 'NH₃ + NH₄Cl',
+                    typeLabel: 'Buffer Basa',
+                    isBuffer: true,
+                    initialPh: 9.26,
+                    acidDelta: -0.09,
+                    baseDelta: +0.09,
+                    waterDelta: 0.00,
+                    capacity: 4,
+                    liquidColor: 'rgba(99, 102, 241, 0.26)',
+                    dotColor: '#6366f1',
+                    desc: 'Campuran amonia 0,1 M (50 mL) + amonium klorida 0,1 M (50 mL). Mempertahankan pH pada daerah basa (~9,26).',
+                    acidEq: '+ H⁺ : NH₃(aq) + H⁺(aq) → NH₄⁺(aq)',
+                    baseEq: '+ OH⁻: NH₄⁺(aq) + OH⁻(aq) → NH₃(aq) + H₂O(l)',
+                    weakLabel: 'NH₃',
+                    conjLabel: 'NH₄⁺'
+                },
+                {
+                    id: 3,
+                    formula: 'H₂CO₃ + NaHCO₃',
+                    typeLabel: 'Buffer Darah',
+                    isBuffer: true,
+                    initialPh: 7.40,
+                    acidDelta: -0.06,
+                    baseDelta: +0.06,
+                    waterDelta: 0.00,
+                    capacity: 5,
+                    liquidColor: 'rgba(16, 185, 129, 0.25)',
+                    dotColor: '#10b981',
+                    desc: 'Sistem penyangga utama plasma darah manusia (perbandingan [HCO₃⁻] : [H₂CO₃] = 20 : 1) menjaga pH ~7,40.',
+                    acidEq: '+ H⁺ : HCO₃⁻(aq) + H⁺(aq) → H₂CO₃(aq)',
+                    baseEq: '+ OH⁻: H₂CO₃(aq) + OH⁻(aq) → HCO₃⁻(aq) + H₂O(l)',
+                    weakLabel: 'H₂CO₃',
+                    conjLabel: 'HCO₃⁻'
+                },
+                {
+                    id: 4,
+                    formula: 'NaH₂PO₄ + Na₂HPO₄',
+                    typeLabel: 'Buffer Intrasel',
+                    isBuffer: true,
+                    initialPh: 7.21,
+                    acidDelta: -0.08,
+                    baseDelta: +0.08,
+                    waterDelta: 0.00,
+                    capacity: 4,
+                    liquidColor: 'rgba(6, 182, 212, 0.25)',
+                    dotColor: '#06b6d4',
+                    desc: 'Sistem penyangga fosfat dalam cairan intraseluler ginjal dan media kultur biokimia (pKa₂ = 7,21).',
+                    acidEq: '+ H⁺ : HPO₄²⁻(aq) + H⁺(aq) → H₂PO₄⁻(aq)',
+                    baseEq: '+ OH⁻: H₂PO₄⁻(aq) + OH⁻(aq) → HPO₄²⁻(aq) + H₂O(l)',
+                    weakLabel: 'H₂PO₄⁻',
+                    conjLabel: 'HPO₄²⁻'
+                },
+                {
+                    id: 5,
+                    formula: 'NaCl 0,1 M (Kontrol)',
+                    typeLabel: 'Bukan Buffer',
+                    isBuffer: false,
+                    initialPh: 7.00,
+                    acidDelta: -4.30,
+                    baseDelta: +4.30,
+                    waterDelta: 0.00,
+                    capacity: 0,
+                    liquidColor: 'rgba(148, 163, 184, 0.22)',
+                    dotColor: '#94a3b8',
+                    desc: 'Larutan garam netral pembanding (100 mL). Tidak memiliki komponen penahan ion H⁺ maupun OH⁻.',
+                    acidEq: '+ H⁺ : Tidak ada penahan H⁺ → [H⁺] melonjak tajam!',
+                    baseEq: '+ OH⁻: Tidak ada penahan OH⁻ → [OH⁻] melonjak tajam!',
+                    weakLabel: 'Na⁺',
+                    conjLabel: 'Cl⁻'
+                },
+                {
+                    id: 6,
+                    formula: 'HCl 0,001 M (Kontrol)',
+                    typeLabel: 'Bukan Buffer',
+                    isBuffer: false,
+                    initialPh: 3.00,
+                    acidDelta: -0.60,
+                    baseDelta: +7.90,
+                    waterDelta: +0.30,
+                    capacity: 0,
+                    liquidColor: 'rgba(251, 146, 60, 0.24)',
+                    dotColor: '#fb923c',
+                    desc: 'Larutan asam kuat encer pembanding (100 mL). pH mudah berubah drastis saat ditetesi basa kuat atau diencerkan.',
+                    acidEq: '+ H⁺ : Konsentrasi H⁺ bebas langsung meningkat',
+                    baseEq: '+ OH⁻: H⁺ habis dinetralkan dan pH melonjak ke basa',
+                    weakLabel: 'H₃O⁺',
+                    conjLabel: 'Cl⁻'
+                }
+            ];
+
+            const QUIZ_DATA = [
+                {
+                    question: '1. Pasangan spesi kimia berikut yang dapat membentuk larutan penyangga di dalam cairan sel adalah...',
+                    options: [
+                        'HCl dan NaCl',
+                        'H₂PO₄⁻ dan HPO₄²⁻',
+                        'HNO₃ dan KNO₃',
+                        'NaOH dan Na₂SO₄'
+                    ],
+                    correctIndex: 1,
+                    rationale: 'H₂PO₄⁻ (asam lemah) dan HPO₄²⁻ (basa konjugasinya) merupakan pasangan asam-basa konjugasi pembentuk penyangga fosfat.'
+                },
+                {
+                    question: '2. Ketika sedikit larutan HCl ditambahkan ke dalam larutan penyangga CH₃COOH / CH₃COONa, pH larutan hampir tidak berubah karena...',
+                    options: [
+                        'Ion Cl⁻ bereaksi dengan CH₃COOH menghasilkan endapan',
+                        'Molekul CH₃COOH mengikat ion H⁺ membentuk CH₃COOH₂⁺',
+                        'Anion CH₃COO⁻ menangkap ion H⁺ membentuk molekul CH₃COOH',
+                        'Ion Na⁺ menetralkan ion Cl⁻ menjadi garam dapur'
+                    ],
+                    correctIndex: 2,
+                    rationale: 'Basa konjugasi CH₃COO⁻ bereaksi dengan H⁺ dari asam kuat membentuk asam lemah CH₃COOH yang sedikit terionisasi.'
+                },
+                {
+                    question: '3. Campuran manakah yang menghasilkan larutan penyangga asam?',
+                    options: [
+                        '100 mL HClO 0,2 M + 50 mL NaOH 0,2 M',
+                        '50 mL HClO 0,2 M + 100 mL NaOH 0,2 M',
+                        '50 mL HCl 0,2 M + 50 mL NaOH 0,2 M',
+                        '100 mL NH₃ 0,2 M + 50 mL HCl 0,2 M'
+                    ],
+                    correctIndex: 0,
+                    rationale: '100 mL HClO 0,2 M (20 mmol) berlebih saat direaksikan dengan 50 mL NaOH 0,2 M (10 mmol), menyisakan 10 mmol HClO dan 10 mmol NaClO.'
+                },
+                {
+                    question: '4. Jika 100 mL larutan penyangga CH₃COOH / CH₃COONa dengan pH = 5,0 diencerkan dengan menambahkan 100 mL akuades, maka pH larutan menjadi...',
+                    options: [
+                        'Turun menjadi 2,5',
+                        'Naik menjadi 7,0',
+                        'Naik menjadi 10,0',
+                        'Tetap sekitar 5,0'
+                    ],
+                    correctIndex: 3,
+                    rationale: 'Pengenceran memperbesar volume secara sama pada asam lemah dan basa konjugasinya sehingga rasio mol keduanya tetap dan pH tidak berubah.'
+                },
+                {
+                    question: '5. Larutan penyangga dibuat dengan mencampurkan 50 mL CH₃COOH 0,1 M (Ka = 1 × 10⁻⁵) dengan 50 mL CH₃COONa 0,1 M. Nilai pH larutan tersebut adalah...',
+                    options: ['4,0', '5,0', '6,0', '9,0'],
+                    correctIndex: 1,
+                    rationale: 'Karena mol CH₃COOH = mol CH₃COONa = 5 mmol, maka [H⁺] = Ka × (5/5) = 1 × 10⁻⁵ M → pH = 5,0.'
+                }
+            ];
+
+            const ANSWER_IDS = ['ans1', 'ans2', 'ans3', 'ans4', 'ans5', 'ans6', 'ans7', 'ans8', 'ans9', 'ans10'];
+
+            let activeSys = BUFFER_SYSTEMS[0];
+            let currentPh = 4.74;
+            let acidClicks = 0;
+            let baseClicks = 0;
+            let recordedState = { acid: null, base: null, water: null };
+            let viewMode = 'macro';
+            let lkpdStore = {};
+            let particles = [];
+
+            function refreshIcons() {
+                if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                    lucide.createIcons();
+                }
+            }
+
+            function bootstrapApp() {
+                refreshIcons();
+                const dateInput = document.getElementById('practiceDate');
+                if (dateInput) dateInput.valueAsDate = new Date();
+
+                loadSavedState();
+                renderSystemRack();
+                renderLkpdTable();
+                renderQuizItems();
+                bindEvents();
+                selectSystem(0);
+                startMolecularLoop();
+            }
+
+            function loadSavedState() {
+                try {
+                    const raw = localStorage.getItem('buffer_lab_lkpd_v1');
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        lkpdStore = parsed.records || {};
+                        if (parsed.name) document.getElementById('studentName').value = parsed.name;
+                        if (parsed.className) document.getElementById('studentClass').value = parsed.className;
+                        ANSWER_IDS.forEach(id => {
+                            if (parsed[id] && document.getElementById(id)) {
+                                document.getElementById(id).value = parsed[id];
+                            }
+                        });
+                    }
+                } catch (e) {}
+                updateBadgeCounter();
+            }
+
+            function persistState() {
+                try {
+                    const payload = {
+                        records: lkpdStore,
+                        name: document.getElementById('studentName').value,
+                        className: document.getElementById('studentClass').value
+                    };
+                    ANSWER_IDS.forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) payload[id] = el.value;
+                    });
+                    localStorage.setItem('buffer_lab_lkpd_v1', JSON.stringify(payload));
+                } catch (e) {}
+                updateBadgeCounter();
+            }
+
+            function updateBadgeCounter() {
+                const badge = document.getElementById('lkpdBadgeCount');
+                if (badge) badge.textContent = `${Object.keys(lkpdStore).length}/${BUFFER_SYSTEMS.length}`;
+            }
+
+            function renderSystemRack() {
+                const container = document.getElementById('bufferListContainer');
+                container.innerHTML = '';
+
+                BUFFER_SYSTEMS.forEach((sys, idx) => {
+                    const isRecorded = Boolean(lkpdStore[sys.id]);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'sys-item-btn w-full p-2.5 rounded-xl glass-card flex items-center justify-between text-left cursor-pointer';
+                    btn.innerHTML = `
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-3 h-3 rounded-full shrink-0 shadow" style="background:${sys.dotColor}"></span>
+                            <div class="truncate">
+                                <div class="text-xs font-extrabold font-mono text-white truncate">${sys.formula}</div>
+                                <div class="text-[11px] text-slate-400 truncate">${sys.typeLabel} (pH ${sys.initialPh.toFixed(2)})</div>
+                            </div>
+                        </div>
+                        ${isRecorded ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold shrink-0">✓</span>' : ''}
+                    `;
+                    btn.addEventListener('click', () => selectSystem(idx));
+                    container.appendChild(btn);
+                });
+            }
+
+            function selectSystem(index) {
+                activeSys = BUFFER_SYSTEMS[index];
+                currentPh = activeSys.initialPh;
+                acidClicks = 0;
+                baseClicks = 0;
+                recordedState = { acid: null, base: null, water: null };
+
+                document.querySelectorAll('.sys-item-btn').forEach((el, i) => {
+                    el.classList.toggle('border-cyan-400', i === index);
+                    el.classList.toggle('bg-slate-800/90', i === index);
+                });
+
+                document.getElementById('activeSystemCode').textContent = `SISTEM #0${activeSys.id}`;
+                document.getElementById('activeSystemFormula').textContent = activeSys.formula;
+                const badge = document.getElementById('activeSystemBadge');
+                badge.textContent = activeSys.typeLabel;
+                badge.className = activeSys.isBuffer
+                    ? 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300'
+                    : 'text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300';
+
+                document.getElementById('activeSystemDesc').textContent = activeSys.desc;
+                const liquid = document.getElementById('beakerLiquid');
+                liquid.style.backgroundColor = activeSys.liquidColor;
+                liquid.style.height = '65%';
+
+                document.getElementById('systemTypeTag').textContent = activeSys.isBuffer ? 'Larutan Penyangga' : 'Bukan Penyangga';
+                document.getElementById('systemTypeTag').className = activeSys.isBuffer
+                    ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300'
+                    : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300';
+
+                document.getElementById('valPhInitial').textContent = activeSys.initialPh.toFixed(2);
+                document.getElementById('valPhAcid').textContent = 'Belum diuji';
+                document.getElementById('valPhBase').textContent = 'Belum diuji';
+                document.getElementById('valPhWater').textContent = 'Belum diuji';
+
+                document.getElementById('eqBufferAcid').textContent = activeSys.acidEq;
+                document.getElementById('eqBufferBase').textContent = activeSys.baseEq;
+                document.getElementById('lastActionLog').textContent = 'Silakan klik salah satu tombol reagen gangguan (+ HCl, + NaOH, atau + H₂O) untuk menguji ketahanan pH larutan.';
+
+                updateLiveLcd(0);
+                updateCapacityMeter();
+                spawnMolecularParticles();
+            }
+
+            function triggerDropAnimation(colorHex) {
+                const animWrap = document.getElementById('reagentDropAnim');
+                const droplet = document.getElementById('dropDroplet');
+                droplet.style.backgroundColor = colorHex;
+                animWrap.classList.remove('hidden');
+                droplet.classList.remove('animate-drop');
+                void droplet.offsetWidth;
+                droplet.classList.add('animate-drop');
+            }
+
+            function applyReagent(mode) {
+                if (mode === 'acid') {
+                    triggerDropAnimation('#f43f5e');
+                    acidClicks++;
+                    if (activeSys.isBuffer && acidClicks <= activeSys.capacity) {
+                        currentPh = Math.max(0.5, activeSys.initialPh + activeSys.acidDelta * acidClicks);
+                        document.getElementById('lastActionLog').textContent = `Ditambahkan HCl 0,1 M (${acidClicks * 2} mL): Basa konjugasi ${activeSys.conjLabel} menetralkan ion H⁺ sehingga pH hanya turun sangat kecil menjadi ${currentPh.toFixed(2)}.`;
+                    } else if (activeSys.isBuffer && acidClicks > activeSys.capacity) {
+                        currentPh = Math.max(1.2, currentPh - 1.45);
+                        document.getElementById('lastActionLog').textContent = `Kapasitas penyangga terlampaui! Komponen ${activeSys.conjLabel} habis bereaksi sehingga pH turun drastis ke ${currentPh.toFixed(2)}.`;
+                    } else {
+                        currentPh = Math.max(1.2, activeSys.initialPh + activeSys.acidDelta * acidClicks);
+                        document.getElementById('lastActionLog').textContent = `Larutan non-buffer tidak memiliki penahan ion H⁺ sehingga pH anjlok drastis menjadi ${currentPh.toFixed(2)}.`;
+                    }
+                    recordedState.acid = currentPh.toFixed(2);
+                    document.getElementById('valPhAcid').textContent = recordedState.acid;
+                } else if (mode === 'base') {
+                    triggerDropAnimation('#818cf8');
+                    baseClicks++;
+                    if (activeSys.isBuffer && baseClicks <= activeSys.capacity) {
+                        currentPh = Math.min(13.5, activeSys.initialPh + activeSys.baseDelta * baseClicks);
+                        document.getElementById('lastActionLog').textContent = `Ditambahkan NaOH 0,1 M (${baseClicks * 2} mL): Asam lemah ${activeSys.weakLabel} menetralkan ion OH⁻ sehingga pH hanya naik sangat kecil menjadi ${currentPh.toFixed(2)}.`;
+                    } else if (activeSys.isBuffer && baseClicks > activeSys.capacity) {
+                        currentPh = Math.min(13.0, currentPh + 1.45);
+                        document.getElementById('lastActionLog').textContent = `Kapasitas penyangga terlampaui! Komponen ${activeSys.weakLabel} habis bereaksi sehingga pH melonjak drastis ke ${currentPh.toFixed(2)}.`;
+                    } else {
+                        currentPh = Math.min(13.0, activeSys.initialPh + activeSys.baseDelta * baseClicks);
+                        document.getElementById('lastActionLog').textContent = `Larutan non-buffer tidak memiliki penahan ion OH⁻ sehingga pH melonjak tajam menjadi ${currentPh.toFixed(2)}.`;
+                    }
+                    recordedState.base = currentPh.toFixed(2);
+                    document.getElementById('valPhBase').textContent = recordedState.base;
+                } else if (mode === 'water') {
+                    triggerDropAnimation('#38bdf8');
+                    const liquid = document.getElementById('beakerLiquid');
+                    liquid.style.height = '82%';
+                    currentPh = Math.min(14, Math.max(0, currentPh + activeSys.waterDelta));
+                    recordedState.water = currentPh.toFixed(2);
+                    document.getElementById('valPhWater').textContent = recordedState.water;
+                    document.getElementById('lastActionLog').textContent = activeSys.isBuffer
+                        ? `Pengenceran 50 mL akuades: Perbandingan mol komponen penyangga tetap konstan sehingga pH tidak berubah (${currentPh.toFixed(2)}).`
+                        : `Pengenceran 50 mL akuades mengubah konsentrasi ion bebas sehingga nilai pH bergeser menjadi ${currentPh.toFixed(2)}.`;
+                }
+
+                const delta = currentPh - activeSys.initialPh;
+                updateLiveLcd(delta);
+                updateCapacityMeter();
+            }
+
+            function updateLiveLcd(delta) {
+                document.getElementById('livePhLcd').textContent = currentPh.toFixed(2);
+                const sign = delta > 0 ? '+' : '';
+                document.getElementById('deltaPhTag').textContent = `ΔpH = ${sign}${delta.toFixed(2)}`;
+                const pct = Math.min(100, Math.max(0, (currentPh / 14) * 100));
+                document.getElementById('phBarPointer').style.left = `${pct}%`;
+            }
+
+            function updateCapacityMeter() {
+                const bar = document.getElementById('capacityBar');
+                const txt = document.getElementById('capacityStatusText');
+                if (!activeSys.isBuffer) {
+                    bar.style.width = '0%';
+                    bar.className = 'h-full bg-rose-500 transition-all duration-500';
+                    txt.textContent = 'Tidak Ada';
+                    txt.className = 'text-[10px] font-bold text-rose-400 mt-1';
+                    return;
+                }
+                const used = Math.max(acidClicks, baseClicks);
+                const remPct = Math.max(0, Math.round(((activeSys.capacity - used) / activeSys.capacity) * 100));
+                bar.style.width = `${remPct}%`;
+                if (remPct > 25) {
+                    bar.className = 'h-full bg-emerald-400 transition-all duration-500';
+                    txt.textContent = `Aktif (${remPct}%)`;
+                    txt.className = 'text-[10px] font-bold text-emerald-300 mt-1';
+                } else if (remPct > 0) {
+                    bar.className = 'h-full bg-amber-400 transition-all duration-500';
+                    txt.textContent = `Menipis (${remPct}%)`;
+                    txt.className = 'text-[10px] font-bold text-amber-300 mt-1';
+                } else {
+                    bar.className = 'h-full bg-rose-500 transition-all duration-500';
+                    txt.textContent = 'Habis (Rusak)';
+                    txt.className = 'text-[10px] font-bold text-rose-400 mt-1';
+                }
+            }
+
+            function recordCurrentToLkpd() {
+                lkpdStore[activeSys.id] = {
+                    sysId: activeSys.id,
+                    formula: activeSys.formula,
+                    typeLabel: activeSys.typeLabel,
+                    initialPh: activeSys.initialPh.toFixed(2),
+                    acidPh: recordedState.acid || currentPh.toFixed(2),
+                    basePh: recordedState.base || currentPh.toFixed(2),
+                    waterPh: recordedState.water || currentPh.toFixed(2)
+                };
+
+                persistState();
+                renderSystemRack();
+                renderLkpdTable();
+
+                const btn = document.getElementById('btnRecordToLkpd');
+                const origHtml = btn.innerHTML;
+                btn.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>Tersimpan ke LKPD!</span>`;
+                refreshIcons();
+                setTimeout(() => {
+                    btn.innerHTML = origHtml;
+                    refreshIcons();
+                }, 1300);
+            }
+
+            function renderLkpdTable() {
+                const tbody = document.getElementById('lkpdTableBody');
+                tbody.innerHTML = '';
+
+                BUFFER_SYSTEMS.forEach(sys => {
+                    const rec = lkpdStore[sys.id];
+                    const tr = document.createElement('tr');
+                    if (rec) {
+                        const badgeClass = sys.isBuffer ? 'text-emerald-400' : 'text-amber-400';
+                        tr.innerHTML = `
+                            <td class="p-3 font-mono">${sys.id}</td>
+                            <td class="p-3 font-mono font-bold text-white">${sys.formula}</td>
+                            <td class="p-3 font-bold ${badgeClass}">${sys.typeLabel}</td>
+                            <td class="p-3 font-mono text-slate-200">${rec.initialPh}</td>
+                            <td class="p-3 font-mono text-rose-300">${rec.acidPh}</td>
+                            <td class="p-3 font-mono text-indigo-300">${rec.basePh}</td>
+                            <td class="p-3 font-mono text-cyan-300">${rec.waterPh}</td>
+                        `;
+                    } else {
+                        tr.innerHTML = `
+                            <td class="p-3 font-mono text-slate-500">${sys.id}</td>
+                            <td class="p-3 font-mono text-slate-400">${sys.formula}</td>
+                            <td colspan="5" class="p-3 text-slate-500 italic">Belum diuji di laboratorium virtual</td>
+                        `;
+                    }
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function spawnMolecularParticles() {
+                const canvas = document.getElementById('molecularCanvas');
+                const w = canvas.width || 420;
+                const h = canvas.height || 320;
+                particles = [];
+
+                for (let i = 0; i < 8; i++) {
+                    particles.push({
+                        x: 40 + Math.random() * (w - 80),
+                        y: 55 + Math.random() * (h - 110),
+                        vx: (Math.random() - 0.5) * 1.1,
+                        vy: (Math.random() - 0.5) * 1.1,
+                        radius: 12,
+                        label: 'H₂O',
+                        color: '#0ea5e9'
+                    });
+                }
+
+                for (let i = 0; i < 5; i++) {
+                    particles.push({
+                        x: 40 + Math.random() * (w - 80),
+                        y: 55 + Math.random() * (h - 110),
+                        vx: (Math.random() - 0.5) * 1.5,
+                        vy: (Math.random() - 0.5) * 1.5,
+                        radius: 21,
+                        label: activeSys.weakLabel,
+                        color: '#f59e0b'
+                    });
+                    particles.push({
+                        x: 40 + Math.random() * (w - 80),
+                        y: 55 + Math.random() * (h - 110),
+                        vx: (Math.random() - 0.5) * 1.5,
+                        vy: (Math.random() - 0.5) * 1.5,
+                        radius: 21,
+                        label: activeSys.conjLabel,
+                        color: '#6366f1'
+                    });
+                }
+                document.getElementById('microReactionOverlay').textContent = `${activeSys.acidEq}  |  ${activeSys.baseEq}`;
+            }
+
+            function startMolecularLoop() {
+                const canvas = document.getElementById('molecularCanvas');
+                const ctx = canvas.getContext('2d');
+
+                function renderFrame() {
+                    if (viewMode === 'micro') {
+                        const rect = canvas.getBoundingClientRect();
+                        if (rect.width > 0 && (canvas.width !== rect.width || canvas.height !== rect.height)) {
+                            canvas.width = rect.width;
+                            canvas.height = rect.height;
+                        }
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                        particles.forEach(p => {
+                            p.x += p.vx;
+                            p.y += p.vy;
+                            if (p.x - p.radius < 15 || p.x + p.radius > canvas.width - 15) p.vx *= -1;
+                            if (p.y - p.radius < 45 || p.y + p.radius > canvas.height - 45) p.vy *= -1;
+
+                            ctx.save();
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                            ctx.fillStyle = p.color;
+                            ctx.fill();
+                            ctx.lineWidth = 1.5;
+                            ctx.strokeStyle = '#ffffff';
+                            ctx.stroke();
+                            ctx.restore();
+
+                            ctx.fillStyle = '#ffffff';
+                            ctx.font = 'bold 9px monospace';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(p.label, p.x, p.y);
+                        });
+                    }
+                    requestAnimationFrame(renderFrame);
+                }
+                requestAnimationFrame(renderFrame);
+            }
+
+            function renderQuizItems() {
+                const container = document.getElementById('quizListContainer');
+                container.innerHTML = '';
+
+                QUIZ_DATA.forEach((item, qIdx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-4 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2.5';
+                    const optsHtml = item.options.map((opt, oIdx) => `
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-cyan-500/50 cursor-pointer text-xs md:text-sm text-slate-200 transition">
+                            <input type="radio" name="quiz_q_${qIdx}" value="${oIdx}" class="mt-1 accent-cyan-400">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('');
+
+                    card.innerHTML = `
+                        <div class="font-bold text-xs md:text-sm text-white">${item.question}</div>
+                        <div class="space-y-1.5">${optsHtml}</div>
+                        <div id="quizFeedback_${qIdx}" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            function evaluateQuiz() {
+                let score = 0;
+                QUIZ_DATA.forEach((item, qIdx) => {
+                    const picked = document.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
+                    const fb = document.getElementById(`quizFeedback_${qIdx}`);
+                    fb.classList.remove('hidden');
+
+                    if (picked && Number(picked.value) === item.correctIndex) {
+                        score++;
+                        fb.className = 'p-3 rounded-xl text-xs leading-relaxed bg-emerald-500/15 border border-emerald-500/40 text-emerald-200';
+                        fb.innerHTML = `<b>✅ Tepat!</b> ${item.rationale}`;
+                    } else {
+                        fb.className = 'p-3 rounded-xl text-xs leading-relaxed bg-rose-500/15 border border-rose-500/40 text-rose-200';
+                        fb.innerHTML = `<b>❌ Kurang Tepat.</b> Jawaban benar: <b>${item.options[item.correctIndex]}</b>.<br>${item.rationale}`;
+                    }
+                });
+
+                const finalScore = Math.round((score / QUIZ_DATA.length) * 100);
+                const box = document.getElementById('quizScoreBox');
+                box.classList.remove('hidden');
+                document.getElementById('quizScoreNumber').textContent = `${finalScore} / 100`;
+                document.getElementById('quizScoreDesc').textContent = `Anda menjawab benar ${score} dari ${QUIZ_DATA.length} soal larutan penyangga.`;
+                box.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function exportCsvReport() {
+                const name = (document.getElementById('studentName').value || 'Siswa').trim();
+                const cls = (document.getElementById('studentClass').value || '-').trim();
+                const date = document.getElementById('practiceDate').value || '-';
+
+                const rows = [
+                    ['LAPORAN PRAKTIKUM VIRTUAL KIMIA: LARUTAN PENYANGGA (BUFFER)'],
+                    ['Nama Peserta Didik / Kelompok', name],
+                    ['Kelas / No. Absen', cls],
+                    ['Tanggal Praktikum', date],
+                    [],
+                    ['No', 'Komposisi Larutan', 'Jenis Sistem', 'pH Awal', 'pH + HCl 0,1 M', 'pH + NaOH 0,1 M', 'pH + Pengenceran']
+                ];
+
+                BUFFER_SYSTEMS.forEach(s => {
+                    const r = lkpdStore[s.id];
+                    if (r) {
+                        rows.push([String(s.id), s.formula, s.typeLabel, r.initialPh.replace('.', ','), r.acidPh.replace('.', ','), r.basePh.replace('.', ','), r.waterPh.replace('.', ',')]);
+                    } else {
+                        rows.push([String(s.id), s.formula, s.typeLabel, 'Belum diuji', '-', '-', '-']);
+                    }
+                });
+
+                rows.push([]);
+                ANSWER_IDS.forEach((id, i) => {
+                    const jenis = i < 5 ? 'Konsep' : 'Hitungan';
+                    const val = (document.getElementById(id).value || '-').replace(/[
+;]+/g, ' ');
+                    rows.push([`Jawaban Soal ${i + 1} (${jenis})`, val]);
+                });
+
+                const csv = '﻿' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('
+');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `LKPD_Larutan_Penyangga_10Soal_${name.replace(/[^a-zA-Z0-9_-]/g, '_')}.csv`;
+                link.click();
+                URL.revokeObjectURL(url);
+            }
+
+            function bindEvents() {
+                document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const target = btn.dataset.tab;
+                        document.querySelectorAll('.nav-tab-btn').forEach(b => {
+                            b.className = 'nav-tab-btn px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-2 transition cursor-pointer text-slate-300 hover:text-white hover:bg-slate-800/60';
+                        });
+                        btn.className = 'nav-tab-btn active px-4 py-2.5 rounded-xl text-xs md:text-sm font-bold flex items-center gap-2 transition cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25';
+
+                        document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+                        document.getElementById(`view-${target}`).classList.remove('hidden');
+                    });
+                });
+
+                const btnMacro = document.getElementById('btnModeMacro');
+                const btnMicro = document.getElementById('btnModeMicro');
+                btnMacro.addEventListener('click', () => {
+                    viewMode = 'macro';
+                    btnMacro.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition cursor-pointer';
+                    btnMicro.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer flex items-center gap-1';
+                    document.getElementById('stageMacro').classList.remove('hidden');
+                    document.getElementById('stageMicro').classList.add('hidden');
+                });
+
+                btnMicro.addEventListener('click', () => {
+                    viewMode = 'micro';
+                    btnMicro.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition cursor-pointer flex items-center gap-1';
+                    btnMacro.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+                    document.getElementById('stageMacro').classList.add('hidden');
+                    document.getElementById('stageMicro').classList.remove('hidden');
+                });
+
+                document.getElementById('btnAddAcid').addEventListener('click', () => applyReagent('acid'));
+                document.getElementById('btnAddBase').addEventListener('click', () => applyReagent('base'));
+                document.getElementById('btnAddWater').addEventListener('click', () => applyReagent('water'));
+                document.getElementById('btnRecordToLkpd').addEventListener('click', recordCurrentToLkpd);
+                document.getElementById('btnResetLab').addEventListener('click', () => {
+                    const idx = BUFFER_SYSTEMS.findIndex(s => s.id === activeSys.id);
+                    selectSystem(idx >= 0 ? idx : 0);
+                });
+
+                ['studentName', 'studentClass', ...ANSWER_IDS].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.addEventListener('input', persistState);
+                });
+
+                document.getElementById('btnExportCsv').addEventListener('click', exportCsvReport);
+                document.getElementById('btnPrintLkpd').addEventListener('click', () => window.print());
+
+                document.getElementById('btnSubmitQuiz').addEventListener('click', evaluateQuiz);
+                document.getElementById('btnResetQuiz').addEventListener('click', () => {
+                    document.querySelectorAll('#quizListContainer input[type="radio"]').forEach(r => { r.checked = false; });
+                    document.querySelectorAll('[id^="quizFeedback_"]').forEach(f => f.classList.add('hidden'));
+                    document.getElementById('quizScoreBox').classList.add('hidden');
+                });
+
+                const modal = document.getElementById('teacherModal');
+                document.getElementById('btnOpenTeacher').addEventListener('click', () => modal.classList.remove('hidden'));
+                document.getElementById('btnCloseTeacher').addEventListener('click', () => modal.classList.add('hidden'));
+                document.getElementById('btnVerifyPin').addEventListener('click', () => {
+                    const pin = document.getElementById('teacherPinInput').value.trim();
+                    if (pin === '1234') {
+                        document.getElementById('teacherPinGate').classList.add('hidden');
+                        document.getElementById('teacherKeysContent').classList.remove('hidden');
+                        document.getElementById('teacherPinError').classList.add('hidden');
+                    } else {
+                        document.getElementById('teacherPinError').classList.remove('hidden');
+                    }
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bootstrapApp);
+            } else {
+                bootstrapApp();
+            }
+        })();
+    </script>
+    <script src="./lkpd-integration.js" data-material-key="buffer" data-material-title="Larutan Penyangga (Buffer)" data-storage-key="buffer_lab_lkpd_v1" data-answer-prefix="ans"></script>
+</body>
+</html>
