@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buffer Lab Pro — Virtual Lab Larutan Penyangga & LKPD Interaktif</title>
+    <script>document.documentElement.classList.add('academia-lkpd-pending','academia-lkpd-booting');</script>
+    <style>
+      html.academia-lkpd-pending body > :not(#academiaLkpdGate){visibility:hidden!important;pointer-events:none!important}
+      html.academia-lkpd-booting body::before{content:'Menyiapkan akses LKPD. Jika pesan ini tidak hilang, unggah lkpd-integration.js bersama halaman ini.';position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:2rem;background:#080d19;color:#e9e3f4;text-align:center;font:600 15px/1.5 system-ui,sans-serif}
+    </style>
     <script src="./lkpd-storage-scope.js" data-material-key="buffer" data-storage-key="buffer_lab_lkpd_v1"></script>
     
     <!-- Tailwind CSS -->
@@ -1254,13 +1259,11 @@
                 rows.push([]);
                 ANSWER_IDS.forEach((id, i) => {
                     const jenis = i < 5 ? 'Konsep' : 'Hitungan';
-                    const val = (document.getElementById(id).value || '-').replace(/[
-;]+/g, ' ');
+                    const val = (document.getElementById(id).value || '-').replace(/[\r\n;]+/g, ' ');
                     rows.push([`Jawaban Soal ${i + 1} (${jenis})`, val]);
                 });
 
-                const csv = '﻿' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('
-');
+                const csv = '\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\r\n');
                 const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
