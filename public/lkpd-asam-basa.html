@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LKPD | ACADEMIA</title>
+    <script>document.documentElement.classList.add('academia-lkpd-pending','academia-lkpd-booting');</script>
+    <style>
+      html.academia-lkpd-pending body > :not(#lkpdAccessGate){visibility:hidden!important;pointer-events:none!important}
+      html.academia-lkpd-booting body::before{content:'Menyiapkan akses LKPD…';position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:2rem;background:#f0f9ff;color:#0f172a;text-align:center;font:600 15px/1.5 system-ui,sans-serif}
+    </style>
     <!-- Supabase JS Client via CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
@@ -517,6 +522,34 @@
   .result-content .metric-value{color:#5632ad}.quiz-score-banner{background:linear-gradient(120deg,#7047d1,#5632ad)}
   @media(max-width:700px){.lkpd-member-grid{grid-template-columns:1fr}.lkpd-code-row{flex-direction:column}.lkpd-code-row button{width:100%}.header-actions{width:100%;justify-content:flex-start}.academia-lkpd-header{align-items:flex-start}}
 </style>
+<style id="lkpd-access-ui-v44">
+  /* Keep utility-hidden sections hidden even though this page does not load Tailwind. */
+  .hidden{display:none!important}
+  #lkpdAccessGate{min-height:calc(100svh - 5rem);padding:clamp(1rem,4vw,3rem);align-items:start;background:radial-gradient(ellipse at 12% 5%,#eee8ff 0,transparent 36%),linear-gradient(180deg,#f8f8fc,#f3f5fb)}
+  #lkpdAccessGate .lkpd-gate-card{width:min(100%,72rem);padding:clamp(1.25rem,4vw,3.4rem);border:1px solid #e5e1ef;border-radius:1.5rem;background:rgba(255,255,255,.97);box-shadow:0 24px 70px rgba(32,22,56,.12)}
+  #lkpdAccessGate .lkpd-gate-kicker{padding:.45rem .8rem;font-size:.72rem;letter-spacing:.09em}
+  #lkpdAccessGate .lkpd-gate-card h2{margin:1rem 0 .35rem;font-size:clamp(1.65rem,4vw,2.15rem);line-height:1.15;letter-spacing:-.035em;color:#19172b}
+  #lkpdAccessGate .lkpd-gate-intro{max-width:44rem;font-size:1rem}
+  #lkpdAccessGate .lkpd-gate-form{margin-top:1.5rem}
+  #lkpdAccessGate .lkpd-code-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:.65rem}
+  #lkpdAccessGate .lkpd-code-row input,#lkpdAccessGate .lkpd-member-grid input{min-height:3.25rem;padding:.8rem .95rem;border:1px solid #dfe2ed;border-radius:.8rem;background:#fff;color:#17172a;font:500 .95rem/1.3 'Segoe UI',system-ui,sans-serif;box-shadow:0 1px 2px #17172a08}
+  #lkpdAccessGate .lkpd-code-row input:focus,#lkpdAccessGate .lkpd-member-grid input:focus{outline:3px solid #7047d128;border-color:#7047d1}
+  #lkpdAccessGate .lkpd-code-row button,#lkpdAccessGate .lkpd-start-btn{display:inline-flex;min-height:3.25rem;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.15rem;border:0;border-radius:.8rem;background:linear-gradient(110deg,#7652d5,#5835b2);color:#fff;font:750 .9rem/1.2 'Segoe UI',system-ui,sans-serif;white-space:nowrap;box-shadow:0 8px 20px #6240b42b;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+  #lkpdAccessGate .lkpd-code-row button:hover,#lkpdAccessGate .lkpd-start-btn:hover{transform:translateY(-1px);filter:brightness(1.04);box-shadow:0 11px 24px #6240b438}
+  #lkpdAccessGate button:disabled{opacity:.65;cursor:wait;transform:none}
+  #lkpdAccessGate .lkpd-group-form{margin-top:1.35rem;padding-top:1.25rem;border-top:1px solid #eceaf2}
+  #lkpdAccessGate .lkpd-group-form h3{margin:.9rem 0 .2rem;font-size:1.1rem}
+  #lkpdAccessGate .lkpd-access-summary{margin-top:.75rem;border-color:#e4dbff;border-radius:.9rem;background:#f8f5ff}
+  #lkpdAccessGate .lkpd-member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:1rem}
+  #lkpdAccessGate .lkpd-member-row{display:grid;grid-template-columns:2rem minmax(0,.9fr) minmax(0,1.25fr);align-items:center;gap:.5rem;padding:.6rem;border:1px solid #e8e6ef;border-radius:.9rem;background:#fbfaff}
+  #lkpdAccessGate .lkpd-member-number{width:1.8rem;height:1.8rem;background:#f0eaff;color:#6038bd;font-size:.78rem;font-weight:800}
+  #lkpdAccessGate .lkpd-member-grid input{min-height:2.9rem;padding:.65rem .72rem;font-size:.86rem}
+  #lkpdAccessGate .lkpd-start-btn{width:100%;margin-top:.55rem}
+  #lkpdAccessGate .lkpd-privacy-note{margin-top:.9rem}
+  @media(max-width:700px){#lkpdAccessGate{min-height:calc(100svh - 4rem);padding:1rem .75rem;place-items:start center}#lkpdAccessGate .lkpd-gate-card{padding:1.15rem;border-radius:1.15rem}#lkpdAccessGate .lkpd-gate-intro{font-size:.92rem}#lkpdAccessGate .lkpd-code-row{grid-template-columns:minmax(0,1fr) auto;gap:.5rem}#lkpdAccessGate .lkpd-code-row button{width:auto;padding:.7rem .8rem;font-size:.8rem}#lkpdAccessGate .lkpd-member-grid{grid-template-columns:1fr}#lkpdAccessGate .lkpd-member-row{grid-template-columns:1.8rem minmax(0,.9fr) minmax(0,1.2fr);gap:.4rem;padding:.5rem}#lkpdAccessGate .lkpd-member-grid input{padding:.6rem;font-size:.8rem}}
+  @media(max-width:360px){#lkpdAccessGate .lkpd-code-row{grid-template-columns:1fr}#lkpdAccessGate .lkpd-code-row button{width:100%}#lkpdAccessGate .lkpd-member-row{grid-template-columns:1.7rem minmax(0,1fr)}#lkpdAccessGate .lkpd-member-row input:last-child{grid-column:2}}
+  @media(prefers-reduced-motion:reduce){#lkpdAccessGate *,#lkpdAccessGate *:before,#lkpdAccessGate *:after{transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -534,9 +567,9 @@
       <div class="lkpd-code-row"><input id="lkpdAccessCode" autocomplete="one-time-code" maxlength="24" required placeholder="Masukkan token dari guru"><button id="lkpdCheckTokenBtn" type="submit">Periksa token</button></div>
       <p id="lkpdTokenMessage" class="lkpd-gate-message" aria-live="polite"></p>
     </form>
-    <form id="lkpdGroupForm" class="hidden lkpd-group-form">
-      <div id="lkpdAccessSummary" class="lkpd-access-summary"></div>
-      <h3>Anggota kelompok</h3><p class="muted">Isi NIS dan nama yang cocok dengan data siswa pada kelas tujuan.</p>
+    <form id="lkpdGroupForm" class="lkpd-group-form">
+      <div id="lkpdAccessSummary" class="lkpd-access-summary">Detail materi, kelas, dan tenggat akan tampil setelah token diperiksa.</div>
+      <h3>Anggota kelompok</h3><p class="muted">Isi NIS dan nama lengkap keenam siswa sesuai data ACADEMIA. Token tetap harus valid sebelum LKPD dapat dibuka.</p>
       <div id="lkpdMemberFields" class="lkpd-member-grid"></div>
       <p id="lkpdGroupMessage" class="lkpd-gate-message" aria-live="polite"></p>
       <button id="lkpdStartBtn" class="lkpd-start-btn" type="submit">Validasi anggota & buka LKPD</button>
@@ -866,7 +899,7 @@
 
     function renderGroupFields() {
         const host = document.getElementById('lkpdMemberFields');
-        host.innerHTML = Array.from({length: 6}, (_, i) => `<div class="lkpd-member-row"><span class="lkpd-member-number">${i + 1}</span><input data-member-nis="${i}" required inputmode="numeric" autocomplete="off" placeholder="NIS"><input data-member-name="${i}" required autocomplete="name" placeholder="Nama lengkap"></div>`).join('');
+        host.innerHTML = Array.from({length: 6}, (_, i) => `<div class="lkpd-member-row"><span class="lkpd-member-number">${i + 1}</span><input data-member-nis="${i}" aria-label="NIS anggota ${i + 1}" required inputmode="numeric" autocomplete="off" placeholder="NIS ${i + 1}"><input data-member-name="${i}" aria-label="Nama lengkap anggota ${i + 1}" required autocomplete="name" placeholder="Nama lengkap ${i + 1}"></div>`).join('');
     }
 
     async function checkLkpdAccess(event) {
@@ -882,12 +915,13 @@
             lkpdAccess = data;
             lkpdAccessToken = code;
             document.getElementById('lkpdAccessSummary').innerHTML = `<strong>${escapeGateText(data.title || 'LKPD Asam-Basa')}</strong><br>${escapeGateText(data.subject_name || 'Kimia')} · Kelas ${escapeGateText(data.class_name || '—')}${data.due_at ? ` · Batas ${new Date(data.due_at).toLocaleString('id-ID')}` : ''}`;
+            document.getElementById('lkpdAccessSummary').classList.remove('hidden');
             document.getElementById('lkpdGroupForm').classList.remove('hidden');
             showGateMessage('lkpdTokenMessage', 'Token valid. Masukkan enam anggota kelompok untuk membuka LKPD.', 'success');
             document.getElementById('lkpdMemberFields').querySelector('input')?.focus();
         } catch (error) {
             lkpdAccess = null; lkpdAccessToken = '';
-            document.getElementById('lkpdGroupForm').classList.add('hidden');
+            document.getElementById('lkpdAccessSummary').textContent = 'Token belum valid. Periksa token guru untuk membuka LKPD.';
             showGateMessage('lkpdTokenMessage', 'Token tidak valid, tugas ditutup, atau tenggat sudah lewat. ' + (error?.message || ''), 'error');
         } finally { button.disabled = false; button.textContent = 'Periksa token'; }
     }
@@ -921,6 +955,7 @@
             document.getElementById('lkpdTanggal').valueAsDate = new Date();
             document.getElementById('lkpdAccessGate').classList.add('hidden');
             document.getElementById('lkpdWorkspace').classList.remove('hidden');
+            document.documentElement.classList.remove('academia-lkpd-pending');
             restoreLkpdDraft();
             showGateMessage('lkpdGroupMessage', '');
             window.scrollTo({top: 0, behavior: 'smooth'});
@@ -954,6 +989,7 @@
     document.getElementById('lkpdGroupForm').addEventListener('submit', beginLkpdForGroup);
     document.getElementById('lkpdWorkspace').addEventListener('input', saveLkpdDraft);
     document.getElementById('lkpdWorkspace').addEventListener('change', saveLkpdDraft);
+    document.documentElement.classList.remove('academia-lkpd-booting');
     renderGroupFields();
     // Data 9 Sampel Air Realistis
     const waterSamples = [
