@@ -4,11 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LKPD | ACADEMIA</title>
-    <script>document.documentElement.classList.add('academia-lkpd-pending','academia-lkpd-booting');</script>
-    <style>
-      html.academia-lkpd-pending body > :not(#lkpdAccessGate){visibility:hidden!important;pointer-events:none!important}
-      html.academia-lkpd-booting body::before{content:'Menyiapkan akses LKPD…';position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:2rem;background:#f0f9ff;color:#0f172a;text-align:center;font:600 15px/1.5 system-ui,sans-serif}
-    </style>
     <!-- Supabase JS Client via CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
@@ -926,7 +921,6 @@
             document.getElementById('lkpdTanggal').valueAsDate = new Date();
             document.getElementById('lkpdAccessGate').classList.add('hidden');
             document.getElementById('lkpdWorkspace').classList.remove('hidden');
-            document.documentElement.classList.remove('academia-lkpd-pending');
             restoreLkpdDraft();
             showGateMessage('lkpdGroupMessage', '');
             window.scrollTo({top: 0, behavior: 'smooth'});
@@ -960,7 +954,6 @@
     document.getElementById('lkpdGroupForm').addEventListener('submit', beginLkpdForGroup);
     document.getElementById('lkpdWorkspace').addEventListener('input', saveLkpdDraft);
     document.getElementById('lkpdWorkspace').addEventListener('change', saveLkpdDraft);
-    document.documentElement.classList.remove('academia-lkpd-booting');
     renderGroupFields();
     // Data 9 Sampel Air Realistis
     const waterSamples = [
