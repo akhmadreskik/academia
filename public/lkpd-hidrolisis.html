@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hydrolysis Lab Pro — Virtual Lab & LKPD Interaktif Kimia</title>
+    <script>document.documentElement.classList.add('academia-lkpd-pending','academia-lkpd-booting');</script>
+    <style>
+      html.academia-lkpd-pending body > :not(#academiaLkpdGate){visibility:hidden!important;pointer-events:none!important}
+      html.academia-lkpd-booting body::before{content:'Menyiapkan akses LKPD. Jika pesan ini tidak hilang, unggah lkpd-integration.js bersama halaman ini.';position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:2rem;background:#080d19;color:#e9e3f4;text-align:center;font:600 15px/1.5 system-ui,sans-serif}
+    </style>
     <script src="./lkpd-storage-scope.js" data-material-key="hydrolysis" data-storage-key="hydrolysis_lab_lkpd_v2"></script>
     
     <!-- Tailwind CSS -->
