@@ -1,4 +1,4 @@
-const CACHE_NAME = 'academia-static-v41';
+const CACHE_NAME = 'academia-static-v42';
 const OFFLINE_PAGE = './offline.html';
 
 self.addEventListener('install', event => {
@@ -8,6 +8,11 @@ self.addEventListener('install', event => {
       './index.html',
       './lkpd.html',
       './lkpd-asam-basa.html',
+      './lkpd-buffer.html',
+      './lkpd-hidrolisis.html',
+      './lkpd-titrasi.html',
+      './lkpd-integration.js',
+      './lkpd-storage-scope.js',
       './manifest.webmanifest',
       OFFLINE_PAGE,
       './icons/icon-192.png',
@@ -48,6 +53,4 @@ self.addEventListener('fetch', event => {
     );
   }
 });
-
-
 
