@@ -541,13 +541,13 @@
   #lkpdAccessGate .lkpd-group-form h3{margin:.9rem 0 .2rem;font-size:1.1rem}
   #lkpdAccessGate .lkpd-access-summary{margin-top:.75rem;border-color:#e4dbff;border-radius:.9rem;background:#f8f5ff}
   #lkpdAccessGate .lkpd-member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:1rem}
-  #lkpdAccessGate .lkpd-member-row{display:grid;grid-template-columns:2rem minmax(0,.9fr) minmax(0,1.25fr);align-items:center;gap:.5rem;padding:.6rem;border:1px solid #e8e6ef;border-radius:.9rem;background:#fbfaff}
-  #lkpdAccessGate .lkpd-member-number{width:1.8rem;height:1.8rem;background:#f0eaff;color:#6038bd;font-size:.78rem;font-weight:800}
+  #lkpdAccessGate .lkpd-member-row{display:grid;grid-template-columns:1.25rem minmax(0,.9fr) minmax(0,1.25fr);align-items:center;gap:.5rem;padding:.6rem;border:1px solid #e8e6ef;border-radius:.9rem;background:#fbfaff}
+  #lkpdAccessGate .lkpd-member-number{display:inline;width:auto;height:auto;border-radius:0;background:transparent;color:#6038bd;font-size:.86rem;font-weight:800;text-align:center}
   #lkpdAccessGate .lkpd-member-grid input{min-height:2.9rem;padding:.65rem .72rem;font-size:.86rem}
   #lkpdAccessGate .lkpd-start-btn{width:100%;margin-top:.55rem}
   #lkpdAccessGate .lkpd-privacy-note{margin-top:.9rem}
-  @media(max-width:700px){#lkpdAccessGate{min-height:calc(100svh - 4rem);padding:1rem .75rem;place-items:start center}#lkpdAccessGate .lkpd-gate-card{padding:1.15rem;border-radius:1.15rem}#lkpdAccessGate .lkpd-gate-intro{font-size:.92rem}#lkpdAccessGate .lkpd-code-row{grid-template-columns:minmax(0,1fr) auto;gap:.5rem}#lkpdAccessGate .lkpd-code-row button{width:auto;padding:.7rem .8rem;font-size:.8rem}#lkpdAccessGate .lkpd-member-grid{grid-template-columns:1fr}#lkpdAccessGate .lkpd-member-row{grid-template-columns:1.8rem minmax(0,.9fr) minmax(0,1.2fr);gap:.4rem;padding:.5rem}#lkpdAccessGate .lkpd-member-grid input{padding:.6rem;font-size:.8rem}}
-  @media(max-width:360px){#lkpdAccessGate .lkpd-code-row{grid-template-columns:1fr}#lkpdAccessGate .lkpd-code-row button{width:100%}#lkpdAccessGate .lkpd-member-row{grid-template-columns:1.7rem minmax(0,1fr)}#lkpdAccessGate .lkpd-member-row input:last-child{grid-column:2}}
+  @media(max-width:700px){#lkpdAccessGate{min-height:calc(100svh - 4rem);padding:1rem .75rem;place-items:start center}#lkpdAccessGate .lkpd-gate-card{padding:1.15rem;border-radius:1.15rem}#lkpdAccessGate .lkpd-gate-intro{font-size:.92rem}#lkpdAccessGate .lkpd-code-row{grid-template-columns:minmax(0,1fr) auto;gap:.5rem}#lkpdAccessGate .lkpd-code-row button{width:auto;padding:.7rem .8rem;font-size:.8rem}#lkpdAccessGate .lkpd-member-grid{grid-template-columns:1fr}#lkpdAccessGate .lkpd-member-row{grid-template-columns:1.25rem minmax(0,.9fr) minmax(0,1.2fr);gap:.4rem;padding:.5rem}#lkpdAccessGate .lkpd-member-grid input{padding:.6rem;font-size:.8rem}}
+  @media(max-width:360px){#lkpdAccessGate .lkpd-code-row{grid-template-columns:1fr}#lkpdAccessGate .lkpd-code-row button{width:100%}#lkpdAccessGate .lkpd-member-row{grid-template-columns:1rem minmax(0,1fr)}#lkpdAccessGate .lkpd-member-row input:last-child{grid-column:2}}
   @media(prefers-reduced-motion:reduce){#lkpdAccessGate *,#lkpdAccessGate *:before,#lkpdAccessGate *:after{transition:none!important}}
 </style>
 </head>
@@ -573,7 +573,6 @@
       <div id="lkpdMemberFields" class="lkpd-member-grid"></div>
       <p id="lkpdGroupMessage" class="lkpd-gate-message" aria-live="polite"></p>
       <button id="lkpdStartBtn" class="lkpd-start-btn" type="submit">Validasi anggota & buka LKPD</button>
-      <p class="lkpd-privacy-note">Token dan daftar anggota divalidasi oleh Supabase. Setiap anggota harus terdaftar aktif pada kelas yang sama.</p>
     </form>
   </section>
 </main>
@@ -902,6 +901,14 @@
         host.innerHTML = Array.from({length: 6}, (_, i) => `<div class="lkpd-member-row"><span class="lkpd-member-number">${i + 1}</span><input data-member-nis="${i}" aria-label="NIS anggota ${i + 1}" required inputmode="numeric" autocomplete="off" placeholder="NIS ${i + 1}"><input data-member-name="${i}" aria-label="Nama lengkap anggota ${i + 1}" required autocomplete="name" placeholder="Nama lengkap ${i + 1}"></div>`).join('');
     }
 
+    function setRequiredFieldMessages(form) {
+        form.querySelectorAll('[required]').forEach(field => {
+            field.addEventListener('invalid', () => field.setCustomValidity('Isi terlebih dahulu'));
+            field.addEventListener('input', () => field.setCustomValidity(field.value.trim() ? '' : 'Isi terlebih dahulu'));
+            field.addEventListener('change', () => field.setCustomValidity(field.value.trim() ? '' : 'Isi terlebih dahulu'));
+        });
+    }
+
     async function checkLkpdAccess(event) {
         event.preventDefault();
         const button = document.getElementById('lkpdCheckTokenBtn');
@@ -991,6 +998,8 @@
     document.getElementById('lkpdWorkspace').addEventListener('change', saveLkpdDraft);
     document.documentElement.classList.remove('academia-lkpd-booting');
     renderGroupFields();
+    setRequiredFieldMessages(document.getElementById('lkpdTokenForm'));
+    setRequiredFieldMessages(document.getElementById('lkpdGroupForm'));
     // Data 9 Sampel Air Realistis
     const waterSamples = [
         { id: 1, name: "Air Sungai", desc: "Air permukaan alami berwarna kecokelatan agak keruh karena partikel tanah tersuspensi dan bahan organik.", minPh: 6.80, maxPh: 7.40, color: "rgba(168, 134, 92, 0.75)", dotColor: "#a8865c", isSafeToDrink: false, reason: "Meskipun nilai pH memenuhi rentang baku mutu air minum (6,5 – 8,5), air sungai <b>tidak layak langsung dikonsumsi</b> karena berisiko tinggi mengandung bakteri patogen (<i>E. coli</i>) dan polutan permukaan." },
