@@ -1,4 +1,4 @@
-const CACHE_NAME = 'academia-static-v45';
+const CACHE_NAME = 'academia-static-v46';
 const OFFLINE_PAGE = './offline.html';
 
 self.addEventListener('install', event => {
