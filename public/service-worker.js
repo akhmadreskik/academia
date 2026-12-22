@@ -1,4 +1,4 @@
-const CACHE_NAME = 'academia-static-v46';
+const CACHE_NAME = 'academia-static-v46-web1';
 const OFFLINE_PAGE = './offline.html';
 
 self.addEventListener('install', event => {
@@ -6,6 +6,7 @@ self.addEventListener('install', event => {
     caches.open(CACHE_NAME).then(cache => cache.addAll([
       './',
       './index.html',
+      './academia.css',
       './lkpd.html',
       './lkpd-asam-basa.html',
       './lkpd-buffer.html',
@@ -24,7 +25,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key.startsWith('academia-static-') && key !== CACHE_NAME).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -41,12 +42,12 @@ self.addEventListener('fetch', event => {
   }
 
   const url = new URL(request.url);
-  if (url.origin === self.location.origin) {
+  if (url.origin === self.location.origin && !url.search && !request.headers.has('authorization') && /\.(css|js|png|webmanifest)$/.test(url.pathname)) {
     event.respondWith(
       fetch(request).then(response => {
         if (response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          return caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(()=>{}).then(()=>response);
         }
         return response;
       }).catch(() => caches.match(request))
