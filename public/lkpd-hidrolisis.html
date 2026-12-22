@@ -121,8 +121,8 @@
             th { background: #0f172a !important; color: white !important; }
         }
     </style>
-</head>
-<body class="min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-white">
+<link rel="stylesheet" href="./lab-ui.css"><script src="./lab-core.js"></script></head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-white"><script>document.body.classList.add("lab-screen")</script>
 
     <!-- ==================== HEADER ==================== -->
     <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80 px-4 md:px-8 py-3.5">
@@ -137,7 +137,7 @@
                             HYDROLYSIS LAB PRO
                         </h1>
                         <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                            Siap Pakai Offline/Online
+                            Simulasi · ACADEMIA
                         </span>
                     </div>
                     <p class="text-xs text-slate-400">Praktikum Virtual Hidrolisis Garam, Lensa Sub-Mikroskopis & LKPD Interaktif</p>
@@ -598,7 +598,7 @@
 
             <div id="quizScoreBox" class="hidden mb-6 p-5 rounded-2xl bg-gradient-to-r from-cyan-600 to-indigo-600 text-white text-center shadow-xl">
                 <div class="text-xs uppercase tracking-wider font-bold opacity-90">Skor Akhir Evaluasi Anda</div>
-                <div id="quizScoreNumber" class="text-4xl font-extrabold font-mono my-1">100 / 100</div>
+                <div id="quizScoreNumber" class="text-4xl font-extrabold font-mono my-1">Belum dikerjakan</div>
                 <div id="quizScoreDesc" class="text-xs md:text-sm opacity-95"></div>
             </div>
 
@@ -886,7 +886,7 @@
                 const dateInput = document.getElementById('practiceDate');
                 if (dateInput) dateInput.valueAsDate = new Date();
 
-                loadSavedState();
+
                 renderSaltRack();
                 renderLkpdTable();
                 renderQuizItems();
@@ -897,12 +897,12 @@
 
             function loadSavedState() {
                 try {
-                    const raw = localStorage.getItem('hydrolysis_lab_lkpd_v2');
+                    const raw = LabStore.getItem('hydrolysis_lab_lkpd_v2');
                     if (raw) {
                         const parsed = JSON.parse(raw);
                         lkpdStore = parsed.records || {};
-                        if (parsed.name) document.getElementById('studentName').value = parsed.name;
-                        if (parsed.className) document.getElementById('studentClass').value = parsed.className;
+                        
+                        
                         ANSWER_IDS.forEach(id => {
                             if (parsed[id] && document.getElementById(id)) {
                                 document.getElementById(id).value = parsed[id];
@@ -913,7 +913,7 @@
                 updateBadgeCounter();
             }
 
-            function persistState() {
+            function persistState() {if(Lab.complete())return;
                 try {
                     const payload = {
                         records: lkpdStore,
@@ -924,14 +924,14 @@
                         const el = document.getElementById(id);
                         if (el) payload[id] = el.value;
                     });
-                    localStorage.setItem('hydrolysis_lab_lkpd_v2', JSON.stringify(payload));
+                    LabStore.setItem('hydrolysis_lab_lkpd_v2', JSON.stringify(payload));
                 } catch (e) {}
                 updateBadgeCounter();
             }
 
             function updateBadgeCounter() {
                 const badge = document.getElementById('lkpdBadgeCount');
-                if (badge) badge.textContent = `${Object.keys(lkpdStore).length}/${SALT_SAMPLES.length}`;
+                if (badge) badge.textContent = `${Object.values(lkpdStore).filter(r=>r.verifiedRun).length}/${SALT_SAMPLES.length}`;
             }
 
             function renderSaltRack() {
@@ -939,7 +939,7 @@
                 container.innerHTML = '';
 
                 SALT_SAMPLES.forEach((salt, idx) => {
-                    const isRecorded = Boolean(lkpdStore[salt.id]);
+                    const isRecorded = !!lkpdStore[salt.id]?.verifiedRun;
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'salt-item-btn w-full p-2.5 rounded-xl glass-card flex items-center justify-between text-left cursor-pointer';
@@ -1006,6 +1006,7 @@
             }
 
             function dissolveSalt() {
+                const targetTools=testedTools;
                 if (isDissolved) return;
                 isDissolved = true;
 
@@ -1016,7 +1017,7 @@
                 crystal.classList.add('animate-crystal');
 
                 setTimeout(() => {
-                    document.getElementById('beakerLiquid').style.backgroundColor = activeSalt.liquidColor;
+                    if(targetTools!==testedTools)return; document.getElementById('beakerLiquid').style.backgroundColor = activeSalt.liquidColor;
                     document.getElementById('stagePrompt').innerHTML = `<i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i><span>Larutan <b>${activeSalt.formula} 0,1 M</b> siap diuji indikator!</span>`;
 
                     document.querySelectorAll('.tool-btn').forEach(b => { b.disabled = false; });
@@ -1137,6 +1138,7 @@
             }
 
             function recordCurrentToLkpd() {
+    if(!testedTools.red||!testedTools.blue||!testedTools.ph)return alert('Gunakan kedua lakmus dan pH meter sebelum mencatat.');
                 const weakIons = [
                     ...activeSalt.cations.filter(c => c.isWeak).map(c => c.symbol),
                     ...activeSalt.anions.filter(a => a.isWeak).map(a => a.symbol)
@@ -1146,7 +1148,7 @@
                 const natureStr = measuredPh < 6.95 ? 'Asam' : (measuredPh > 7.05 ? 'Basa' : 'Netral');
 
                 lkpdStore[activeSalt.id] = {
-                    saltId: activeSalt.id,
+                    saltId: activeSalt.id, verifiedRun:true,
                     formula: activeSalt.formula,
                     commonName: activeSalt.commonName,
                     hydrolyzedIons: weakIons.length > 0 ? weakIons.join(', ') : 'Tidak ada (Spektator)',
@@ -1156,7 +1158,7 @@
                     nature: natureStr
                 };
 
-                persistState();
+                persistState(); Lab.update();
                 renderSaltRack();
                 renderLkpdTable();
 
@@ -1175,7 +1177,7 @@
                 tbody.innerHTML = '';
 
                 SALT_SAMPLES.forEach(salt => {
-                    const rec = lkpdStore[salt.id];
+                    const rec = lkpdStore[salt.id]?.verifiedRun && lkpdStore[salt.id];
                     const tr = document.createElement('tr');
                     if (rec) {
                         const badgeClass = rec.nature === 'Asam' ? 'text-rose-400' : (rec.nature === 'Basa' ? 'text-indigo-400' : 'text-emerald-400');
@@ -1273,7 +1275,7 @@
                 const ctx = canvas.getContext('2d');
 
                 function renderFrame() {
-                    if (viewMode === 'micro') {
+                    if (viewMode === 'micro' && !document.hidden && canvas.getClientRects().length) {
                         const rect = canvas.getBoundingClientRect();
                         if (rect.width > 0 && (canvas.width !== rect.width || canvas.height !== rect.height)) {
                             canvas.width = rect.width;
@@ -1341,6 +1343,7 @@
             }
 
             function evaluateQuiz() {
+      if(document.querySelectorAll('#quizListContainer input:checked').length!==QUIZ_DATA.length)return alert('Lengkapi seluruh soal kuis terlebih dahulu.');
                 let score = 0;
                 QUIZ_DATA.forEach((item, qIdx) => {
                     const picked = document.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
@@ -1365,7 +1368,7 @@
                 box.scrollIntoView({ behavior: 'smooth' });
             }
 
-            function exportCsvReport() {
+            function exportCsvReport() {if(Object.values(lkpdStore).some(r=>!r.verifiedRun))return alert('Ulangi pengamatan lama sebelum ekspor CSV.');
                 const name = (document.getElementById('studentName').value || 'Siswa').trim();
                 const cls = (document.getElementById('studentClass').value || '-').trim();
                 const date = document.getElementById('practiceDate').value || '-';
@@ -1456,13 +1459,13 @@
                 });
 
                 document.getElementById('btnExportCsv').addEventListener('click', exportCsvReport);
-                document.getElementById('btnPrintLkpd').addEventListener('click', () => window.print());
+                document.getElementById('btnPrintLkpd').addEventListener('click', ()=>document.getElementById('academiaLkpdExport').click());
 
                 document.getElementById('btnSubmitQuiz').addEventListener('click', evaluateQuiz);
                 document.getElementById('btnResetQuiz').addEventListener('click', () => {
                     document.querySelectorAll('#quizListContainer input[type="radio"]').forEach(r => { r.checked = false; });
                     document.querySelectorAll('[id^="quizFeedback_"]').forEach(f => f.classList.add('hidden'));
-                    document.getElementById('quizScoreBox').classList.add('hidden');
+                    document.getElementById('quizScoreBox').classList.add('hidden'); Lab.update();
                 });
 
                 const modal = document.getElementById('teacherModal');
@@ -1481,7 +1484,34 @@
             }
 
             if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', bootstrapApp);
+                
+ window.LabActivity={
+   restore(d){
+     loadSavedState();
+     if(d.records)Object.assign(lkpdStore,Object.fromEntries(d.records.map(r=>[r.sysId??r.saltId,r])));
+     renderSaltRack();renderLkpdTable();updateBadgeCounter();
+     document.getElementById('quizListContainer').addEventListener('change',()=>{
+       document.getElementById('quizScoreBox').classList.add('hidden');
+       document.querySelectorAll('[id^="quizFeedback_"]').forEach(f=>f.classList.add('hidden'));
+     });
+   },
+   read(){
+     
+    const questions=QUIZ_DATA,prefix='quiz_q_';
+    const quiz_labels={},quiz_choices={};let count=0,right=0;
+    questions.forEach((q,i)=>{
+      const k=prefix+i, picked=document.querySelector('input[name="'+k+'"]:checked');
+      quiz_labels[k]=q.question||q.q;
+      if(picked){count++;quiz_choices[k]=(q.options||q.opts)[Number(picked.value)];if(+picked.value===(q.correctIndex??q.correct))right++}
+    });
+    const score=count===questions.length ? Math.round(right*100/questions.length)+' / 100':null;
+    const total=questions.length;
+     const records=Object.values(lkpdStore).filter(r=>r.verifiedRun);
+     const issue=Object.values(lkpdStore).some(r=>!r.verifiedRun)?'Ulangi data lama yang belum terverifikasi, kemudian catat lagi.':'';
+     return {records,score,quiz_labels,quiz_choices,total,issue};
+   }
+ };
+ document.addEventListener('DOMContentLoaded', bootstrapApp);
             } else {
                 bootstrapApp();
             }
