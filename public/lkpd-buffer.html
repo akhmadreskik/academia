@@ -121,8 +121,8 @@
             th { background: #0f172a !important; color: white !important; }
         }
     </style>
-</head>
-<body class="min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-white">
+<link rel="stylesheet" href="./lab-ui.css"><script src="./lab-core.js"></script></head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-white"><script>document.body.classList.add("lab-screen")</script>
 
     <!-- ==================== HEADER ==================== -->
     <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80 px-4 md:px-8 py-3.5">
@@ -137,7 +137,7 @@
                             BUFFER LAB PRO
                         </h1>
                         <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                            Siap Pakai Offline/Online
+                            Simulasi · ACADEMIA
                         </span>
                     </div>
                     <p class="text-xs text-slate-400">Praktikum Virtual Larutan Penyangga (Buffer), Uji Gangguan Asam/Basa & LKPD Interaktif</p>
@@ -576,7 +576,7 @@
 
             <div id="quizScoreBox" class="hidden mb-6 p-5 rounded-2xl bg-gradient-to-r from-cyan-600 to-indigo-600 text-white text-center shadow-xl">
                 <div class="text-xs uppercase tracking-wider font-bold opacity-90">Skor Akhir Evaluasi Anda</div>
-                <div id="quizScoreNumber" class="text-4xl font-extrabold font-mono my-1">100 / 100</div>
+                <div id="quizScoreNumber" class="text-4xl font-extrabold font-mono my-1">Belum dikerjakan</div>
                 <div id="quizScoreDesc" class="text-xs md:text-sm opacity-95"></div>
             </div>
 
@@ -839,7 +839,7 @@
                 const dateInput = document.getElementById('practiceDate');
                 if (dateInput) dateInput.valueAsDate = new Date();
 
-                loadSavedState();
+
                 renderSystemRack();
                 renderLkpdTable();
                 renderQuizItems();
@@ -850,12 +850,12 @@
 
             function loadSavedState() {
                 try {
-                    const raw = localStorage.getItem('buffer_lab_lkpd_v1');
+                    const raw = LabStore.getItem('buffer_lab_lkpd_v1');
                     if (raw) {
                         const parsed = JSON.parse(raw);
                         lkpdStore = parsed.records || {};
-                        if (parsed.name) document.getElementById('studentName').value = parsed.name;
-                        if (parsed.className) document.getElementById('studentClass').value = parsed.className;
+                        
+                        
                         ANSWER_IDS.forEach(id => {
                             if (parsed[id] && document.getElementById(id)) {
                                 document.getElementById(id).value = parsed[id];
@@ -866,7 +866,7 @@
                 updateBadgeCounter();
             }
 
-            function persistState() {
+            function persistState() {if(Lab.complete())return;
                 try {
                     const payload = {
                         records: lkpdStore,
@@ -877,14 +877,14 @@
                         const el = document.getElementById(id);
                         if (el) payload[id] = el.value;
                     });
-                    localStorage.setItem('buffer_lab_lkpd_v1', JSON.stringify(payload));
+                    LabStore.setItem('buffer_lab_lkpd_v1', JSON.stringify(payload));
                 } catch (e) {}
                 updateBadgeCounter();
             }
 
             function updateBadgeCounter() {
                 const badge = document.getElementById('lkpdBadgeCount');
-                if (badge) badge.textContent = `${Object.keys(lkpdStore).length}/${BUFFER_SYSTEMS.length}`;
+                if (badge) badge.textContent = `${Object.values(lkpdStore).filter(r=>r.verifiedRun).length}/${BUFFER_SYSTEMS.length}`;
             }
 
             function renderSystemRack() {
@@ -892,7 +892,7 @@
                 container.innerHTML = '';
 
                 BUFFER_SYSTEMS.forEach((sys, idx) => {
-                    const isRecorded = Boolean(lkpdStore[sys.id]);
+                    const isRecorded = !!lkpdStore[sys.id]?.verifiedRun;
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'sys-item-btn w-full p-2.5 rounded-xl glass-card flex items-center justify-between text-left cursor-pointer';
@@ -912,7 +912,7 @@
             }
 
             function selectSystem(index) {
-                activeSys = BUFFER_SYSTEMS[index];
+                activeSys = BUFFER_SYSTEMS[index]; previousMode='';dose={};
                 currentPh = activeSys.initialPh;
                 acidClicks = 0;
                 baseClicks = 0;
@@ -965,7 +965,13 @@
                 droplet.classList.add('animate-drop');
             }
 
-            function applyReagent(mode) {
+            let previousMode='',dose={};
+ function applyReagent(mode) {
+   if(previousMode!==mode || mode==='water'){
+     currentPh=activeSys.initialPh;acidClicks=0;baseClicks=0;
+     document.getElementById('beakerLiquid').style.height='65%';
+   }
+   previousMode=mode;
                 if (mode === 'acid') {
                     triggerDropAnimation('#f43f5e');
                     acidClicks++;
@@ -979,7 +985,7 @@
                         currentPh = Math.max(1.2, activeSys.initialPh + activeSys.acidDelta * acidClicks);
                         document.getElementById('lastActionLog').textContent = `Larutan non-buffer tidak memiliki penahan ion H⁺ sehingga pH anjlok drastis menjadi ${currentPh.toFixed(2)}.`;
                     }
-                    recordedState.acid = currentPh.toFixed(2);
+                    dose.acid=acidClicks; recordedState.acid = currentPh.toFixed(2);
                     document.getElementById('valPhAcid').textContent = recordedState.acid;
                 } else if (mode === 'base') {
                     triggerDropAnimation('#818cf8');
@@ -994,7 +1000,7 @@
                         currentPh = Math.min(13.0, activeSys.initialPh + activeSys.baseDelta * baseClicks);
                         document.getElementById('lastActionLog').textContent = `Larutan non-buffer tidak memiliki penahan ion OH⁻ sehingga pH melonjak tajam menjadi ${currentPh.toFixed(2)}.`;
                     }
-                    recordedState.base = currentPh.toFixed(2);
+                    dose.base=baseClicks; recordedState.base = currentPh.toFixed(2);
                     document.getElementById('valPhBase').textContent = recordedState.base;
                 } else if (mode === 'water') {
                     triggerDropAnimation('#38bdf8');
@@ -1050,17 +1056,19 @@
             }
 
             function recordCurrentToLkpd() {
+    if(dose.acid>1||dose.base>1)return alert('Untuk tabel pembanding, ulangi dengan satu klik per perlakuan. Tekan Reset dan uji kembali.');
+    if(Object.values(recordedState).some(x=>x==null))return alert('Lakukan uji HCl, NaOH dan pengenceran terlebih dahulu.');
                 lkpdStore[activeSys.id] = {
-                    sysId: activeSys.id,
+                    sysId: activeSys.id, verifiedRun:true,
                     formula: activeSys.formula,
                     typeLabel: activeSys.typeLabel,
                     initialPh: activeSys.initialPh.toFixed(2),
-                    acidPh: recordedState.acid || currentPh.toFixed(2),
-                    basePh: recordedState.base || currentPh.toFixed(2),
-                    waterPh: recordedState.water || currentPh.toFixed(2)
+                    acidPh: recordedState.acid,
+                    basePh: recordedState.base,
+                    waterPh: recordedState.water
                 };
 
-                persistState();
+                persistState(); Lab.update();
                 renderSystemRack();
                 renderLkpdTable();
 
@@ -1079,7 +1087,7 @@
                 tbody.innerHTML = '';
 
                 BUFFER_SYSTEMS.forEach(sys => {
-                    const rec = lkpdStore[sys.id];
+                    const rec = lkpdStore[sys.id]?.verifiedRun && lkpdStore[sys.id];
                     const tr = document.createElement('tr');
                     if (rec) {
                         const badgeClass = sys.isBuffer ? 'text-emerald-400' : 'text-amber-400';
@@ -1149,7 +1157,7 @@
                 const ctx = canvas.getContext('2d');
 
                 function renderFrame() {
-                    if (viewMode === 'micro') {
+                    if (viewMode === 'micro' && !document.hidden && canvas.getClientRects().length) {
                         const rect = canvas.getBoundingClientRect();
                         if (rect.width > 0 && (canvas.width !== rect.width || canvas.height !== rect.height)) {
                             canvas.width = rect.width;
@@ -1209,6 +1217,7 @@
             }
 
             function evaluateQuiz() {
+      if(document.querySelectorAll('#quizListContainer input:checked').length!==QUIZ_DATA.length)return alert('Lengkapi seluruh soal kuis terlebih dahulu.');
                 let score = 0;
                 QUIZ_DATA.forEach((item, qIdx) => {
                     const picked = document.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
@@ -1233,7 +1242,7 @@
                 box.scrollIntoView({ behavior: 'smooth' });
             }
 
-            function exportCsvReport() {
+            function exportCsvReport() {if(Object.values(lkpdStore).some(r=>!r.verifiedRun))return alert('Ulangi pengamatan lama sebelum ekspor CSV.');
                 const name = (document.getElementById('studentName').value || 'Siswa').trim();
                 const cls = (document.getElementById('studentClass').value || '-').trim();
                 const date = document.getElementById('practiceDate').value || '-';
@@ -1320,13 +1329,13 @@
                 });
 
                 document.getElementById('btnExportCsv').addEventListener('click', exportCsvReport);
-                document.getElementById('btnPrintLkpd').addEventListener('click', () => window.print());
+                document.getElementById('btnPrintLkpd').addEventListener('click', ()=>document.getElementById('academiaLkpdExport').click());
 
                 document.getElementById('btnSubmitQuiz').addEventListener('click', evaluateQuiz);
                 document.getElementById('btnResetQuiz').addEventListener('click', () => {
                     document.querySelectorAll('#quizListContainer input[type="radio"]').forEach(r => { r.checked = false; });
                     document.querySelectorAll('[id^="quizFeedback_"]').forEach(f => f.classList.add('hidden'));
-                    document.getElementById('quizScoreBox').classList.add('hidden');
+                    document.getElementById('quizScoreBox').classList.add('hidden'); Lab.update();
                 });
 
                 const modal = document.getElementById('teacherModal');
@@ -1345,7 +1354,34 @@
             }
 
             if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', bootstrapApp);
+                
+ window.LabActivity={
+   restore(d){
+     loadSavedState();
+     if(d.records)Object.assign(lkpdStore,Object.fromEntries(d.records.map(r=>[r.sysId??r.saltId,r])));
+     renderSystemRack();renderLkpdTable();updateBadgeCounter();
+     document.getElementById('quizListContainer').addEventListener('change',()=>{
+       document.getElementById('quizScoreBox').classList.add('hidden');
+       document.querySelectorAll('[id^="quizFeedback_"]').forEach(f=>f.classList.add('hidden'));
+     });
+   },
+   read(){
+     
+    const questions=QUIZ_DATA,prefix='quiz_q_';
+    const quiz_labels={},quiz_choices={};let count=0,right=0;
+    questions.forEach((q,i)=>{
+      const k=prefix+i, picked=document.querySelector('input[name="'+k+'"]:checked');
+      quiz_labels[k]=q.question||q.q;
+      if(picked){count++;quiz_choices[k]=(q.options||q.opts)[Number(picked.value)];if(+picked.value===(q.correctIndex??q.correct))right++}
+    });
+    const score=count===questions.length ? Math.round(right*100/questions.length)+' / 100':null;
+    const total=questions.length;
+     const records=Object.values(lkpdStore).filter(r=>r.verifiedRun);
+     const issue=Object.values(lkpdStore).some(r=>!r.verifiedRun)?'Ulangi data lama yang belum terverifikasi, kemudian catat lagi.':'';
+     return {records,score,quiz_labels,quiz_choices,total,issue};
+   }
+ };
+ document.addEventListener('DOMContentLoaded', bootstrapApp);
             } else {
                 bootstrapApp();
             }
