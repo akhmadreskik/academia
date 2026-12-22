@@ -1,0 +1,158 @@
+/* ACADEMIA V46 — website */
+:root{--ink:#201b35;--sub:#58647a;--rule:#e4e5ee;--paper:#f8f9fa;--brand:#5e3bb4;--tint:#f2eefe;--ease:cubic-bezier(.22,1,.36,1)}
+#loginView.hidden,#appView.hidden,#studentSubmissionView.hidden,#appView .page.hidden,.topbar-popover.hidden{display:none!important}
+:where(button,a,summary,input,select,textarea):focus-visible{outline:3px solid #9875ef;outline-offset:2px}
+#loginView .login-input-row:focus-within,.field:focus-within{border-color:#946deb;box-shadow:0 0 0 3px #9173e32b}
+#loginView .login-input-row input{min-width:0;font-size:16px}
+#loginView .login-form.card,#loginView .student-submit-cta{width:min(100%,480px)}
+#loginView .login-panel{gap:16px}
+#loginView .login-form-heading{font-size:clamp(28px,2.4vw,38px);letter-spacing:-.025em}
+#loginView .login-form.card{padding:clamp(20px,2vw,32px)}
+#loginView .login-intro h1{letter-spacing:-.035em;line-height:1.02}
+#loginView .login-form .btn.primary,#loginView .student-submit-primary{background:#6943be}
+#appView{background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+#appView main>div:last-child{max-width:1536px;margin-inline:auto;padding:clamp(16px,2vw,32px)}
+#appView .page .muted,#appView .page .dashboard-action small{color:var(--sub)}
+#appView .page>.card,#appView .dashboard-work-card{border:1px solid var(--rule);border-radius:16px;box-shadow:0 2px 8px #201b3505}
+#appView .page h1:not(.dashboard-hero h1){font-size:clamp(20px,2vw,28px);letter-spacing:-.025em;line-height:1.2;margin-bottom:4px}
+#appView .page :is(.grid,.flex)>*,dialog .grid>*{min-width:0}
+#appView .page :is(p,h2,h3,small){overflow-wrap:anywhere}
+#appView .page .btn,dialog .btn,.student-class-pills button,.page .field,dialog .field{min-height:44px}
+#appView .page .btn:active,#appView .dashboard-action:active{transform:scale(.98)}
+#appView .dashboard-work-grid{align-items:start}
+#appView .dashboard-work-card{min-height:0;padding:20px}
+#appView .dashboard-panel-heading{padding-bottom:12px}
+#appView .dashboard-panel-heading h2{font-size:18px}
+#appView .dashboard-action-grid{gap:0;margin:0}
+#appView .dashboard-action{min-height:0;padding:20px 16px 12px;gap:8px;transition:background .18s var(--ease),transform .18s var(--ease)}
+#appView .dashboard-action strong{font-size:15px;line-height:1.35}
+#appView .dashboard-action small{font-size:14px;line-height:1.45}
+#appView .dashboard-action-arrow{position:static;margin-top:auto}
+#appView .dashboard-action-icon{width:40px;height:40px;margin:0}
+#appView .dashboard-attention-next button{min-height:44px}
+#appView .dashboard-stat-value{font-variant-numeric:tabular-nums}
+#appView .table-wrap{max-width:100%;scrollbar-color:#cdc6df transparent}
+#appView tbody tr:hover{background:#faf9fe}
+#appView .grade-table td:nth-child(2),#appView .grade-table th:nth-child(2){position:sticky;left:0;background:white;z-index:2;min-width:clamp(104px,23vw,220px);max-width:240px;white-space:normal;overflow-wrap:anywhere;box-shadow:1px 0 var(--rule)}
+#appView .grade-table th:nth-child(2){z-index:12;background:#f8fafc}
+#appView .grade-table input{min-width:76px;text-align:center}
+#appView .grade-table input[aria-busy]{background:var(--tint);color:var(--brand)}
+.academic-filter{display:grid;gap:4px;align-content:start;font-size:13px;font-weight:650;color:var(--sub)}
+.academic-filter .field{width:100%;max-width:none;font-size:15px;font-weight:500;color:var(--ink)}
+#page-reports>.card.flex{align-items:end}
+#page-reports .academic-filter{flex:1 1 192px}
+#appView .att-segment button{min-height:44px;min-width:44px;padding:4px 8px}
+#appView .att-segment button.active[data-val=present]{background:#047857}
+#appView .att-segment button.active[data-val=sick]{background:#92400e}
+#appView .att-segment button.active[data-val=permission]{background:#1d4ed8}
+#appView .att-segment button.active[data-val=absent]{background:#be123c}
+#studentImportMenu .quick-menu-panel{width:min(280px,calc(100vw - 72px));z-index:22}
+#studentSearch{min-width:0}
+#studentResultCount{white-space:nowrap}
+body>main.wrap .grid:has(>.available){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(min-width:1280px){body>main.wrap .grid:has(>.available){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1279px){#appView .academic-term{display:none}#appView .dashboard-work-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1023px){
+ #appView .header-tools{gap:4px}
+ #appView .admin-identity-copy,#appView .admin-chevron{display:none}
+ #appView .topbar-popover{position:fixed;inset:76px 12px auto auto;width:min(360px,calc(100vw - 24px));max-height:72dvh;overflow:auto}
+ #appView .dashboard-hero{min-height:0;padding:24px}
+ #appView .dashboard-hero h1{font-size:clamp(32px,5vw,44px)}
+ #appView .dashboard-work-card{padding:16px}
+ #appView .dashboard-action-grid{grid-template-columns:minmax(0,1fr)}
+ #appView .dashboard-action{display:grid;grid-template-columns:40px minmax(0,1fr) 20px;grid-template-rows:auto auto;align-items:center;gap:4px 12px;padding:12px 0;border:0;border-bottom:1px solid var(--rule)}
+ #appView .dashboard-action:last-child{border:0;padding-bottom:4px}
+ #appView .dashboard-action-icon{grid-area:1/1/3/2}
+ #appView .dashboard-action strong{grid-area:1/2}
+ #appView .dashboard-action small{grid-area:2/2}
+ #appView .dashboard-action-arrow{grid-area:1/3/3/4;margin:0}
+}
+@media(max-width:760px){
+ body>main.wrap .grid:has(>.available){grid-template-columns:1fr}
+ #loginView.login-shell:not(.hidden){display:flex;flex-direction:column;background:#211735}
+ #loginView .login-intro{display:block;padding:16px 20px 4px;min-height:auto;background:transparent}
+ #loginView .login-intro>:not(:first-child){display:none}
+ #loginView .login-panel{padding:12px 16px 24px;min-height:auto;gap:12px;background:linear-gradient(#211735,#513a73 80%,#211735)}
+ #loginView .login-form.card{padding:20px}
+ #loginView .login-form-heading{margin-top:12px}
+ #loginView .login-options{flex-wrap:wrap;gap:4px}
+ #loginView .student-submit-cta a{min-height:48px;font-size:13px}
+ #appView main>header{position:sticky;top:0;z-index:24;background:white;padding:8px;gap:4px;align-items:center}
+ #appView main>header{flex-wrap:nowrap;padding-top:calc(8px + env(safe-area-inset-top))}
+ #appView .header-identity{gap:0;flex:1 1 0;width:auto;min-width:0}
+ #appView .header-tools{gap:0;flex:none;width:auto}
+ #appView #pageTitle{white-space:normal;max-width:none;margin:0}
+ #appView .header-breadcrumb,#appView .header-tools>[data-install-app]{display:none}
+ #appView #pageTitle{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+ #appView :is(.topbar-icon-btn,.admin-identity,#openSidebarBtn,#globalSearchToggleBtn){width:44px;min-width:44px;height:44px;padding:8px;border:0;box-shadow:none}
+ #appView #logoutBtn{display:none}
+ #appView #adminProfilePopover .mobile-exit{display:block;min-height:44px;color:#ac213f}
+ #appView .dashboard-section-kicker{margin:12px 0;font-size:11px}
+ #appView .dashboard-hero{padding:20px}
+ #appView .dashboard-hero-art{display:none}
+ #appView .dashboard-hero{grid-template-columns:minmax(0,1fr)}
+ #appView .dashboard-hero-copy>p:not(.dashboard-hero-eyebrow){font-size:14px}
+ #appView #stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #appView #stats .dashboard-stat{padding:12px;min-height:0}
+ #appView #stats .dashboard-stat-icon{position:static;width:32px;height:32px;margin-bottom:8px}
+ #appView #stats .dashboard-stat-value{font-size:26px;margin-top:8px}
+ #appView #stats .text-sm{max-width:none;font-size:13px}
+ #appView .page>.card:not(details){padding:12px}
+ #appView .page .btn{white-space:normal;line-height:1.35}
+ #appView .page .field,dialog .field{min-width:0;max-width:100%;font-size:16px}
+ #page-students>.card:first-child>div:first-child>div:last-child{display:flex;width:100%;gap:8px}
+ #studentImportMenu,#scanRosterBtn{flex:1 1 auto}
+ #studentImportMenu summary{width:100%}
+ #studentImportMenu .quick-menu-panel{left:0;right:auto}
+ #addStudentBtn{width:100%;order:-1}
+ #studentClassPills{margin-top:12px}
+ #studentClassPills+div>div{width:100%;justify-content:space-between}
+ #page-students .students-table-wrap{max-height:none}
+ #appView #studentsBody tr:not(.empty-row){box-shadow:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:12px 0;gap:8px}
+ #appView #studentsBody td.student-name-cell:before,#appView #studentsBody td:last-child:before{display:none}
+ #appView #studentsBody td:last-child>div{gap:8px}
+ #appView #studentsBody button,#classesBody button{min-height:44px;min-width:44px;padding:4px 8px}
+ #studentsBody [data-edit]{background:var(--tint);border-radius:8px}
+ #studentsBody [data-archive]{color:var(--sub)}
+ #page-grades>.card.grid,#page-attendance>.card.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #appView .attendance-recap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+ .attendance-recap>strong,.attendance-recap>div{grid-column:1/-1;width:100%}
+ .attendance-recap button,#page-reports .btn{flex:1 1 120px}
+ #appView .table-wrap:has(#attendanceBody){border:0;max-height:65dvh}
+ #page-attendance table:has(#attendanceBody),#attendanceBody{display:block;width:100%;min-width:0}
+ #page-attendance table:has(#attendanceBody) thead{display:none}
+ #attendanceBody tr{display:grid;grid-template-columns:auto 1fr;gap:8px;border-bottom:1px solid var(--rule);padding:16px 0}
+ #attendanceBody tr td{padding:0;border:0;white-space:normal;overflow-wrap:anywhere;min-width:0}
+ #attendanceBody td:nth-child(2):before{content:"NIS "}
+ #attendanceBody td:nth-child(n+3),#attendanceBody td[colspan]{grid-column:1/-1}
+ #attendanceBody .att-segment{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px}
+ #appView #attendanceBody .att-segment button{padding:4px;font-size:13px}
+ #page-lkpd label,#assignmentTeacherList>*{min-width:0;overflow-wrap:anywhere}
+ #page-lkpd .grid,#assignmentTeacherList{grid-template-columns:minmax(0,1fr)}
+ #page-lkpd #createLkpdTaskBtn,#createAssignmentBtn,#addClassBtn,#page-reports .academic-filter{width:100%;flex-basis:100%}
+ dialog{max-width:100%;max-height:90dvh;overflow:auto;border-radius:20px 20px 0 0;margin:auto auto 0}
+}
+@media(min-width:761px){.mobile-exit{display:none!important}}
+@media(max-width:400px){#page-grades>.card.grid,#page-attendance>.card.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#appView *,#loginView *{animation:none!important;transition:none!important}}
+
+@media(min-width:641px) and (max-width:760px){
+ #appView .header-tools{position:static}
+ #globalSearchToggleBtn{display:grid!important;place-items:center}
+ #globalSearchWrap{display:none}
+ #globalSearchWrap.search-open{display:block;position:absolute;top:100%;right:12px;width:min(360px,calc(100vw - 24px))}
+}
+@media(max-width:640px){
+ #appView .global-search-wrap.search-open{width:calc(100vw - 24px);right:12px}
+ #appView .dashboard-attention-next button{flex-wrap:wrap}
+ #page-assignments>.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #page-assignments>.grid>.card{display:flex;flex-direction:column;justify-content:space-between;padding:8px;overflow-wrap:anywhere}
+}
+@media(min-width:761px) and (max-width:1120px){
+ #appView .global-search input{width:128px}
+ #appView .global-search kbd,#appView .admin-identity-copy,#appView .admin-chevron{display:none}
+}
+@media print{
+ #appView main>header,#appView #sidebar,#page-reports>div:not(#reportResult){display:none!important}
+ #reportResult{overflow:visible!important;border:0!important;box-shadow:none!important}
+}
