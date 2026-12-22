@@ -1,4 +1,4 @@
-const CACHE_NAME = 'academia-static-v46-web1';
+const CACHE_NAME = 'academia-static-v46-lab-r2';
 const OFFLINE_PAGE = './offline.html';
 
 self.addEventListener('install', event => {
@@ -13,7 +13,7 @@ self.addEventListener('install', event => {
       './lkpd-hidrolisis.html',
       './lkpd-titrasi.html',
       './lkpd-integration.js',
-      './lkpd-storage-scope.js',
+      './lab-core.js', './lab-ui.css',
       './manifest.webmanifest',
       OFFLINE_PAGE,
       './icons/icon-192.png',
