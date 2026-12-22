@@ -463,7 +463,7 @@
     @media(prefers-reduced-motion:reduce){#loginView .student-submit-cta a,#loginView .login-form .btn.primary{transition:none}}
   </style>
 <link rel="stylesheet" href="./academia.css">
-</head>
+<link rel="stylesheet" href="./lab-ui.css"><script src="./lab-core.js"></script></head>
 <body>
 <div id="loginView" class="login-shell">
   <section class="login-intro" aria-label="Tentang ACADEMIA">
@@ -1271,14 +1271,17 @@ function downloadLkpdSubmissionCsv(submissionId){
   }else{
     const data=row.material_data||{};
     rows.push([],['DATA PRAKTIKUM']);
-    (data.lab_records||[]).forEach((record,index)=>rows.push([`Percobaan ${index+1}`,JSON.stringify(record)]));
+    const tpl=document.createElement('template');tpl.innerHTML=Lab.table(task.material_key,data.lab_records||[]);
+    for(const tr of tpl.content.querySelectorAll('tr'))rows.push([...tr.cells].map(td=>td.textContent));
     rows.push([],['JAWABAN LKPD']);
     Object.entries(data.answers||{}).forEach(([key,value])=>rows.push([data.answer_labels?.[key]||key,value]));
     rows.push([],['JAWABAN KUIS']);
-    Object.entries(data.quiz_answers||{}).forEach(([key,value])=>rows.push([key,value]));
+    Object.entries(data.quiz_answers||{}).forEach(([key,value])=>rows.push([data.quiz_labels?.[key]||key,data.quiz_choices?.[key]??value]));
   }
+  const inquiry=row.material_data?.inquiry;
+  if(inquiry)rows.push([],['Hipotesis',inquiry.hypothesis],['Kesimpulan',inquiry.conclusion],['Refleksi',inquiry.reflection]);
   rows.push([],['Nilai LKPD',row.score??'Belum dinilai'],['Umpan balik',row.feedback||'']);
-  const csv='\uFEFF'+rows.map(line=>line.map(value=>`"${String(value??'').replace(/"/g,'""')}"`).join(';')).join('\r\n');
+  const csv='\uFEFF'+rows.map(line=>line.map(value=>`"${String(value??'').replace(/^([=+@-])/,"'$1").replace(/"/g,'""')}"`).join(';')).join('\r\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'})),link=document.createElement('a');
   const firstNis=(row.members||[])[0]?.nis||'kelompok';link.href=url;link.download=`LKPD_${(task.title||'LKPD').replace(/[^a-zA-Z0-9_-]/g,'_')}_${firstNis}.csv`;link.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
@@ -1293,15 +1296,13 @@ function printLkpdSubmissionPdf(submissionId){
     const observations=Object.entries(row.observations||{}).map(([key,item])=>`<tr><td>${escapeHtml(key)}</td><td>${escapeHtml(item.nama_sampel||'')}</td><td>${escapeHtml(item.ph||'')}</td><td>${escapeHtml(item.sifat||'')}</td><td>${escapeHtml(item.status||'')}</td></tr>`).join('');
     const labels=['Klasifikasi larutan','Perhitungan asam lemah','Perhitungan basa lemah','Derajat ionisasi','Analisis baku mutu air','Kesimpulan praktikum'];
     const answers=labels.map((label,index)=>`<div class="answer"><strong>${index+1}. ${label}</strong><br>${escapeHtml(row.answers?.[`soal_${index+1}`]||'Belum dijawab')}</div>`).join('');
-    body=`<h2>Data Pengamatan</h2><table><thead><tr><th>No</th><th>Sampel</th><th>pH</th><th>Sifat</th><th>Kelayakan</th></tr></thead><tbody>${observations}</tbody></table><h2>Jawaban Diskusi</h2>${answers}<h2>Ringkasan Kuis</h2><p>Skor kuis: ${row.quiz_score??0}/100</p>`;
+    body=`<h2>Data Pengamatan</h2>${Lab.table("asam_basa",Object.values(row.observations||{}))}<h2>Jawaban Diskusi</h2>${answers}<h2>Ringkasan Kuis</h2><p>Skor kuis: ${row.quiz_score??0}/100</p>`;
   }else{
     const data=row.material_data||{};
-    const lab=(data.lab_records||[]).map((record,index)=>`<tr><td>${index+1}</td><td>${escapeHtml(JSON.stringify(record))}</td></tr>`).join('');
-    const answers=Object.entries(data.answers||{}).map(([key,value],index)=>`<div class="answer"><strong>${index+1}. ${escapeHtml(data.answer_labels?.[key]||key)}</strong><br>${escapeHtml(value||'Belum dijawab')}</div>`).join('');
-    const quiz=Object.entries(data.quiz_answers||{}).map(([key,value])=>`<tr><td>${escapeHtml(key)}</td><td>${escapeHtml(value)}</td></tr>`).join('');
-    body=`<h2>Data Simulasi</h2><table><thead><tr><th>No</th><th>Rekaman percobaan</th></tr></thead><tbody>${lab||'<tr><td colspan="2">Tidak ada rekaman</td></tr>'}</tbody></table><h2>Jawaban LKPD</h2>${answers}<h2>Jawaban Kuis</h2><table><thead><tr><th>Butir</th><th>Jawaban</th></tr></thead><tbody>${quiz||'<tr><td colspan="2">Tidak ada jawaban</td></tr>'}</tbody></table>`;
+    const answers=Object.entries(data.answers||{}).sort(([a],[b])=>a.localeCompare(b,'id',{numeric:true})).map(([key,value],index)=>`<div class="answer"><strong>${index+1}. ${escapeHtml(data.answer_labels?.[key]||key)}</strong><br>${escapeHtml(value||'Belum dijawab')}</div>`).join('');
+    body=`<h2>Data Simulasi</h2>${Lab.table(task.material_key,data.lab_records||[])}<h2>Jawaban LKPD</h2>${answers}<h2>Jawaban Kuis</h2>${Lab.quiz(data)}`;
   }
-  host.innerHTML=`<h1>ACADEMIA · ${escapeHtml(task.title||'LKPD')}</h1><p>Laporan kelompok · ${escapeHtml(classes.find(item=>item.id===task.class_id)?.name||'Kelas')} · ${escapeHtml(subjects.find(item=>item.id===task.subject_id)?.name||'Mapel')}</p><p>Tahun ajaran ${escapeHtml(task.academic_year)} · Semester ${escapeHtml(task.semester)} · Dikirim ${escapeHtml(row.submitted_at?new Date(row.submitted_at).toLocaleString('id-ID'):'—')}</p><h2>Anggota Kelompok</h2><ol>${members}</ol>${body}<h2>Nilai dan Umpan Balik</h2><p>Nilai: ${row.score??'Belum dinilai'}</p><p>${escapeHtml(row.feedback||'Belum ada umpan balik.')}</p>`;
+  host.innerHTML=`<h1>ACADEMIA · ${escapeHtml(task.title||'LKPD')}</h1><p>Laporan kelompok · ${escapeHtml(classes.find(item=>item.id===task.class_id)?.name||'Kelas')} · ${escapeHtml(subjects.find(item=>item.id===task.subject_id)?.name||'Mapel')}</p><p>Tahun ajaran ${escapeHtml(task.academic_year)} · Semester ${escapeHtml(task.semester)} · Dikirim ${escapeHtml(row.submitted_at?new Date(row.submitted_at).toLocaleString('id-ID'):'—')}</p><h2>Anggota Kelompok</h2><ol>${members}</ol>${Lab.notes(row.material_data)}${body}<h2>Nilai dan Umpan Balik</h2><p>Nilai: ${row.score??'Belum dinilai'}</p><p>${escapeHtml(row.feedback||'Belum ada umpan balik.')}</p>`;
   host.style.display='block';window.print();window.setTimeout(()=>{host.style.display='none';},1000);
 }
 async function deleteLkpdSubmission(submissionId){
@@ -1323,21 +1324,19 @@ function openLkpdSubmissionDetail(submissionId){
     contentHtml=`<section><h3 class="font-bold mb-2">Data pengamatan (${Object.keys(row.observations||{}).length}/9 sampel)</h3><div class="table-wrap"><table class="w-full"><thead><tr><th>No</th><th>Sampel</th><th>pH</th><th>Sifat</th><th>Kelayakan</th></tr></thead><tbody>${observationRows}</tbody></table></div></section><section><h3 class="font-bold mb-2">Jawaban diskusi</h3><div class="space-y-2">${answerHtml}</div></section><section class="rounded-lg bg-violet-50 p-3"><strong>Skor kuis kelompok: ${row.quiz_score??0}/100</strong>${row.feedback?`<p class="muted text-sm mt-1">Umpan balik: ${escapeHtml(row.feedback)}</p>`:''}</section>`;
   }else{
     const data=row.material_data||{};
-    const labRows=(data.lab_records||[]).map((record,index)=>`<tr><td>${index+1}</td><td class="whitespace-pre-wrap">${escapeHtml(typeof record==='object'?JSON.stringify(record,null,2):record)}</td></tr>`).join('')||'<tr><td colspan="2" class="muted">Belum ada data percobaan.</td></tr>';
-    const answers=Object.entries(data.answers||{}).map(([key,value],index)=>`<article class="rounded-lg border border-slate-200 p-3"><h4 class="font-semibold text-sm">${index+1}. ${escapeHtml(data.answer_labels?.[key]||key)}</h4><p class="muted text-sm mt-1 whitespace-pre-wrap">${escapeHtml(value||'Belum dijawab')}</p></article>`).join('')||'<p class="muted">Tidak ada jawaban tersimpan.</p>';
-    const quiz=Object.entries(data.quiz_answers||{}).map(([key,value])=>`<li>${escapeHtml(key)}: ${escapeHtml(value)}</li>`).join('')||'<li class="muted">Tidak ada jawaban kuis tersimpan.</li>';
-    contentHtml=`<section><h3 class="font-bold mb-2">Data simulasi (${(data.lab_records||[]).length} percobaan)</h3><div class="table-wrap"><table class="w-full"><thead><tr><th>No</th><th>Rekaman</th></tr></thead><tbody>${labRows}</tbody></table></div></section><section><h3 class="font-bold mb-2">Jawaban LKPD</h3><div class="space-y-2">${answers}</div></section><section><h3 class="font-bold mb-2">Jawaban kuis</h3><ul class="list-disc pl-5 text-sm">${quiz}</ul><p class="muted text-sm mt-2">Skor otomatis: ${escapeHtml(data.quiz_score_display||'tidak tersedia; penilaian dilakukan guru')}</p></section><section class="rounded-lg bg-violet-50 p-3"><strong>Nilai LKPD: ${row.score??'Belum dinilai'}</strong>${row.feedback?`<p class="muted text-sm mt-1">Umpan balik: ${escapeHtml(row.feedback)}</p>`:''}</section>`;
+    const answers=Object.entries(data.answers||{}).sort(([a],[b])=>a.localeCompare(b,'id',{numeric:true})).map(([key,value],index)=>`<article class="rounded-lg border border-slate-200 p-3"><h4 class="font-semibold text-sm">${index+1}. ${escapeHtml(data.answer_labels?.[key]||key)}</h4><p class="muted text-sm mt-1 whitespace-pre-wrap">${escapeHtml(value||'Belum dijawab')}</p></article>`).join('')||'<p class="muted">Tidak ada jawaban tersimpan.</p>';
+    contentHtml=`<section><h3 class="font-bold mb-2">Data simulasi (${(data.lab_records||[]).length} percobaan)</h3>${Lab.table(task.material_key,data.lab_records||[])}</section><section><h3 class="font-bold mb-2">Jawaban LKPD</h3><div class="space-y-2">${answers}</div></section><section><h3 class="font-bold mb-2">Jawaban kuis</h3>${Lab.quiz(data)}<p class="muted text-sm mt-2">Skor otomatis: ${escapeHtml(data.quiz_score_display||'tidak tersedia; penilaian dilakukan guru')}</p></section><section class="rounded-lg bg-violet-50 p-3"><strong>Nilai LKPD: ${row.score??'Belum dinilai'}</strong>${row.feedback?`<p class="muted text-sm mt-1">Umpan balik: ${escapeHtml(row.feedback)}</p>`:''}</section>`;
   }
   $('lkpdSubmissionDetailTitle').textContent='Jawaban Kelompok · '+(row.score==null?'Belum dinilai':`Nilai ${row.score}`);
   $('lkpdSubmissionDetailMeta').textContent=`Dikirim ${row.submitted_at?new Date(row.submitted_at).toLocaleString('id-ID'):'—'} · ${row.practical_date||row.material_data?.practice_date||'Tanggal tidak diisi'}`;
-  $('lkpdSubmissionDetailBody').innerHTML=`<section class="rounded-lg bg-slate-50 p-3"><h3 class="font-bold">Anggota kelompok</h3><ol class="grid sm:grid-cols-2 gap-x-5 gap-y-1 mt-2 text-sm">${members}</ol></section>${contentHtml}`;
+  $('lkpdSubmissionDetailBody').innerHTML=`<section class="rounded-lg bg-slate-50 p-3"><h3 class="font-bold">Anggota kelompok</h3><ol class="grid sm:grid-cols-2 gap-x-5 gap-y-1 mt-2 text-sm">${members}</ol></section>${Lab.notes(row.material_data)}${contentHtml}`;
   $('lkpdSubmissionDetailDialog').showModal();
 }
 async function openLkpdGradeDialog(submissionId){
   const row=lkpdSubmissionRows.find(item=>item.id===submissionId),task=lkpdTaskRows.find(item=>item.id===row?.task_id);if(!row||!task)return;
   const {data:component,error}=await db.from('assessment_components').select('id,name,max_score').eq('id',task.assessment_component_id).maybeSingle();
   if(error||!component)return alertBox('Komponen nilai LKPD tidak ditemukan: '+(error?.message||''),'error');
-  selectedLkpdGradeSubmissionId=row.id;$('lkpdGradeTitle').textContent=(row.members||[]).map(member=>member.full_name).join(', ');$('lkpdGradeSubmissionId').value=row.id;$('lkpdGradeScore').max=String(component.max_score??100);$('lkpdGradeScore').value=row.score??'';$('lkpdGradeMax').textContent=`Komponen: ${component.name} · Nilai maksimal ${component.max_score??100}. Nilai ini diterapkan kepada keenam siswa.`;$('lkpdGradeFeedback').value=row.feedback||'';$('lkpdGradeStatus').textContent='';$('lkpdGradeDialog').showModal();
+  selectedLkpdGradeSubmissionId=row.id;$('lkpdGradeTitle').textContent=(row.members||[]).map(member=>member.full_name).join(', ');$('lkpdGradeSubmissionId').value=row.id;$('lkpdGradeScore').max=String(component.max_score??100);$('lkpdGradeScore').value=row.score??'';$('lkpdGradeMax').textContent=`Komponen: ${component.name} · Nilai maksimal ${component.max_score??100}. Nilai ini diterapkan kepada keenam siswa.`;$('lkpdGradeFeedback').value=row.feedback||'';$('lkpdGradeStatus').textContent='';Lab.rubric($('lkpdGradeScore'));$('lkpdGradeDialog').showModal();
 }
 async function saveLkpdGrade(event){
   event.preventDefault();const button=$('saveLkpdGradeBtn'),score=Number($('lkpdGradeScore').value),max=Number($('lkpdGradeScore').max||100);
