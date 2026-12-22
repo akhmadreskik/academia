@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TitraLab Pro 2026 — Virtual Lab Titrasi Asam-Basa & LKPD Interaktif</title>
+    <script>document.documentElement.classList.add('academia-lkpd-pending','academia-lkpd-booting');</script>
+    <style>
+      html.academia-lkpd-pending body > :not(#academiaLkpdGate){visibility:hidden!important;pointer-events:none!important}
+      html.academia-lkpd-booting body::before{content:'Menyiapkan akses LKPD. Jika pesan ini tidak hilang, unggah lkpd-integration.js bersama halaman ini.';position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:2rem;background:#080d19;color:#e9e3f4;text-align:center;font:600 15px/1.5 system-ui,sans-serif}
+    </style>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -154,8 +159,8 @@
             }
         }
     </style>
-</head>
-<body class="min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-white">
+<link rel="stylesheet" href="./lab-ui.css"><script src="./lab-core.js"></script></head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-cyan-500 selection:text-white"><script>document.body.classList.add("lab-screen")</script>
 
     <!-- ==================== HEADER UTAMA ==================== -->
     <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80 px-4 md:px-8 py-3.5 no-print">
@@ -1030,7 +1035,7 @@
                         }
                         document.getElementById('selectedToolsCounter').textContent = `${selectedToolIds.size} / 6`;
                         document.getElementById('preLabResultBanner').classList.add('hidden');
-                        calculatePreLabScore();
+                        calculatePreLabScore(); Lab.update();
                         renderPreLabTools();
                     });
                     grid.appendChild(btn);
@@ -1083,9 +1088,9 @@
             }
 
             // ==================== TAHAP 2: ENGINE KIMIA TITRASI REALISTIS ====================
-            function setupUnknownXRandom() {
+            function setupUnknownXRandom(saved) {
                 const nature = document.getElementById('unknownXNature').value;
-                const randomM = Number((0.065 + Math.random() * 0.08).toFixed(4));
+                const randomM = saved ?? Number((0.065 + Math.random() * 0.08).toFixed(4));
                 const mode = TITRATION_MODES['unknown-x'];
                 mode.mAnalyte = randomM;
                 mode.mTitrant = 0.1000;
@@ -1184,7 +1189,7 @@
                 return Math.min(13.8, Math.max(0.4, Number(ph.toFixed(2))));
             }
 
-            function resetTitrationRun() {
+            let runSaved=false; function resetTitrationRun() {runSaved=false;
                 const cfg = TITRATION_MODES[currentModeKey];
                 addedTitrantVol = 0.00;
                 curvePoints = [];
@@ -1358,14 +1363,17 @@
             }
 
             function recordCurrentTitration() {
+   if(addedTitrantVol<=0)return alert('Tambahkan titran terlebih dahulu.');
+   if(runSaved)return alert('Percobaan ini sudah dicatat. Atur ulang titrasi untuk memulai ulangan.');
+   runSaved=true;
                 const cfg = TITRATION_MODES[currentModeKey];
                 const ind = INDICATORS[currentIndicatorKey];
                 const latestPh = curvePoints[curvePoints.length - 1].ph;
                 const colorInfo = ind.getColor(latestPh);
 
                 recordedTitrations.push({
-                    no: recordedTitrations.length + 1,
-                    modeTitle: cfg.title,
+                    no: recordedTitrations.length + 1, mode:currentModeKey, batch:currentModeKey==='unknown-x'?cfg.analyteName+cfg.mAnalyte:'',
+                    modeTitle: currentModeKey==='unknown-x'?cfg.analyteName:cfg.title,
                     indicator: ind.name,
                     vAnalyte: `${cfg.vAnalyte.toFixed(1)} mL`,
                     vTitrant: `${addedTitrantVol.toFixed(2)} mL`,
@@ -1373,7 +1381,7 @@
                     colorLabel: colorInfo.label
                 });
 
-                renderLkpdTable();
+                renderLkpdTable(); Lab.update();
 
                 const btn = document.getElementById('btnRecordTitrationData');
                 const orig = btn.innerHTML;
@@ -1451,113 +1459,7 @@
                 document.getElementById('exitGroupModal').classList.remove('hidden');
             }
 
-            function exportFinalGroupPdf() {
-                calculatePreLabScore();
-                const groupName = document.getElementById('groupTitleInput').value.trim();
-                const groupClass = document.getElementById('groupClassInput').value.trim();
-                const members = [1, 2, 3, 4, 5, 6].map(n => document.getElementById(`member${n}`).value.trim());
-
-                if (!groupName || !groupClass || members.some(m => m.length === 0)) {
-                    document.getElementById('groupValidationMsg').classList.remove('hidden');
-                    return;
-                }
-
-                const nowStr = new Date().toLocaleDateString('id-ID', {
-                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-                });
-
-                const membersRowsHtml = [0, 1, 2].map(i => `
-                    <tr>
-                        <td style="padding: 6px 10px; width: 50%;"><b>${i + 1}.</b> ${escapeHtml(members[i])}</td>
-                        <td style="padding: 6px 10px; width: 50%;"><b>${i + 4}.</b> ${escapeHtml(members[i + 3])}</td>
-                    </tr>
-                `).join('');
-
-                const titrationRowsHtml = recordedTitrations.length === 0
-                    ? `<tr><td colspan="7" style="padding: 8px; text-align: center; font-style: italic;">Belum ada data percobaan titrasi yang dicatat.</td></tr>`
-                    : recordedTitrations.map(r => `
-                        <tr>
-                            <td style="padding: 6px 8px; text-align: center;">${r.no}</td>
-                            <td style="padding: 6px 8px;">${escapeHtml(r.modeTitle)}</td>
-                            <td style="padding: 6px 8px;">${escapeHtml(r.indicator)}</td>
-                            <td style="padding: 6px 8px; text-align: center;">${escapeHtml(r.vAnalyte)}</td>
-                            <td style="padding: 6px 8px; text-align: center; font-weight: bold;">${escapeHtml(r.vTitrant)}</td>
-                            <td style="padding: 6px 8px; text-align: center;">${escapeHtml(r.finalPh)}</td>
-                            <td style="padding: 6px 8px;">${escapeHtml(r.colorLabel)}</td>
-                        </tr>
-                    `).join('');
-
-                const answersHtml = LKPD_IDS.map((id, idx) => {
-                    const ans = (document.getElementById(id).value || '').trim();
-                    return `
-                        <div class="pdf-box">
-                            <div style="font-weight: bold; font-size: 10pt; margin-bottom: 4px;">${escapeHtml(LKPD_QUESTIONS_TEXT[idx])}</div>
-                            <div style="font-size: 10pt; color: #1e293b; white-space: pre-wrap;">${ans ? escapeHtml(ans) : '<i>(Belum dijawab)</i>'}</div>
-                        </div>
-                    `;
-                }).join('');
-
-                const pdfContainer = document.getElementById('printablePdfSheet');
-                pdfContainer.innerHTML = `
-                    <div style="border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; text-align: center;">
-                        <div style="font-size: 10pt; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; color: #334155;">Laporan Praktikum Virtual Kimia — Titrasi Asam-Basa</div>
-                        <h1 style="font-size: 15pt; font-weight: 800; margin: 4px 0;">LEMBAR KERJA PESERTA DIDIK (LKPD) TITRALAB PRO 2026</h1>
-                        <div style="font-size: 9pt; color: #475569;">Tanggal Cetak: ${escapeHtml(nowStr)}</div>
-                    </div>
-
-                    <table style="width: 100%; margin-bottom: 14px; font-size: 10pt;">
-                        <tr>
-                            <td style="padding: 6px 10px; width: 25%; font-weight: bold; background: #f1f5f9;">Nama Kelompok</td>
-                            <td style="padding: 6px 10px; width: 25%;">${escapeHtml(groupName)}</td>
-                            <td style="padding: 6px 10px; width: 25%; font-weight: bold; background: #f1f5f9;">Skor Kuis Alat Pra-Lab</td>
-                            <td style="padding: 6px 10px; width: 25%; font-weight: bold;">${preLabScore} / 100</td>
-                        </tr>
-                        <tr>
-                            <td style="padding: 6px 10px; font-weight: bold; background: #f1f5f9;">Kelas</td>
-                            <td style="padding: 6px 10px;">${escapeHtml(groupClass)}</td>
-                            <td style="padding: 6px 10px; font-weight: bold; background: #f1f5f9;">Jumlah Percobaan</td>
-                            <td style="padding: 6px 10px;">${recordedTitrations.length} percobaan</td>
-                        </tr>
-                    </table>
-
-                    <h2 style="font-size: 11pt; font-weight: bold; margin-bottom: 6px;">I. Daftar Anggota Kelompok (6 Siswa)</h2>
-                    <table style="width: 100%; margin-bottom: 16px; font-size: 10pt;">
-                        <tbody>${membersRowsHtml}</tbody>
-                    </table>
-
-                    <h2 style="font-size: 11pt; font-weight: bold; margin-bottom: 6px;">II. Tabel Data Pengamatan Titrasi Asam-Basa</h2>
-                    <table style="width: 100%; margin-bottom: 18px; font-size: 9.5pt;">
-                        <thead>
-                            <tr>
-                                <th style="padding: 6px 8px;">No</th>
-                                <th style="padding: 6px 8px; text-align: left;">Jenis Percobaan</th>
-                                <th style="padding: 6px 8px; text-align: left;">Indikator</th>
-                                <th style="padding: 6px 8px;">Vol. Analit</th>
-                                <th style="padding: 6px 8px;">Vol. Titran</th>
-                                <th style="padding: 6px 8px;">pH Akhir</th>
-                                <th style="padding: 6px 8px; text-align: left;">Perubahan Warna</th>
-                            </tr>
-                        </thead>
-                        <tbody>${titrationRowsHtml}</tbody>
-                    </table>
-
-                    <h2 style="font-size: 11pt; font-weight: bold; margin-bottom: 8px;">III. Jawaban Evaluasi & Stoikiometri Titrasi (10 Soal)</h2>
-                    ${answersHtml}
-                `;
-
-                const originalTitle = document.title;
-                document.title = `Laporan_Titrasi_${groupName.replace(/[^a-zA-Z0-9_-]/g, '_')}_6Siswa`;
-                document.getElementById('exitGroupModal').classList.add('hidden');
-
-                setTimeout(() => {
-                    window.print();
-                    document.title = originalTitle;
-                }, 150);
-            }
-
-            // ==================== EVENT BINDING ====================
-            let swirlTimer = null;
-
+            // Laporan memakai Lab.print bersama seluruh praktikum.
             function bindAllEvents() {
                 document.querySelectorAll('.stage-nav-btn').forEach(btn => {
                     btn.addEventListener('click', () => switchStage(btn.dataset.stage));
@@ -1586,17 +1488,17 @@
 
                 document.getElementById('titrationModeSelect').addEventListener('change', (e) => {
                     currentModeKey = e.target.value;
-                    if (currentModeKey === 'unknown-x') setupUnknownXRandom();
+                    if (currentModeKey === 'unknown-x') setupUnknownXRandom(TITRATION_MODES['unknown-x'].mAnalyte);
                     resetTitrationRun();
                 });
 
                 document.getElementById('unknownXNature').addEventListener('change', () => {
-                    setupUnknownXRandom();
+                    setupUnknownXRandom(); Lab.update();
                     resetTitrationRun();
                 });
 
                 document.getElementById('btnRandomizeX').addEventListener('click', () => {
-                    setupUnknownXRandom();
+                    setupUnknownXRandom(); Lab.update();
                     resetTitrationRun();
                 });
 
@@ -1649,7 +1551,7 @@
                 document.getElementById('btnCloseExitModal').addEventListener('click', () => {
                     document.getElementById('exitGroupModal').classList.add('hidden');
                 });
-                document.getElementById('btnExportFinalGroupPdf').addEventListener('click', exportFinalGroupPdf);
+                document.getElementById('btnExportFinalGroupPdf').addEventListener('click',()=>document.getElementById('academiaLkpdExport').click());
 
                 const tModal = document.getElementById('teacherModal');
                 document.getElementById('btnOpenTeacher').addEventListener('click', () => tModal.classList.remove('hidden'));
@@ -1666,7 +1568,29 @@
             }
 
             if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', init);
+                
+ window.LabActivity={
+   restore(d){
+     if(d.sample){document.getElementById('unknownXNature').value=d.sample.nature;setupUnknownXRandom(d.sample.m)} recordedTitrations=d.records||[];renderLkpdTable();
+     selectedToolIds=new Set(d.tools||[]);renderPreLabTools();
+     document.getElementById('selectedToolsCounter').textContent=selectedToolIds.size+' / 6';
+   },
+   read(){
+     
+    const questions=PRELAB_QUESTIONS,prefix='preq_';
+    const quiz_labels={},quiz_choices={};let count=0,right=0;
+    questions.forEach((q,i)=>{
+      const k=prefix+i, picked=document.querySelector('input[name="'+k+'"]:checked');
+      quiz_labels[k]=q.question||q.q;
+      if(picked){count++;quiz_choices[k]=(q.options||q.opts)[Number(picked.value)];if(+picked.value===(q.correctIndex??q.correct))right++}
+    });
+    const score=count===questions.length && selectedToolIds.size===6 ? calculatePreLabScore()+' / 100':null;
+    const total=questions.length;
+     const issue=selectedToolIds.size!==6?'Pilih enam alat pada prates.':!recordedTitrations.some(r=>r.batch&&recordedTitrations.filter(z=>z.batch===r.batch&&z.indicator===r.indicator).length>=2)?'Lakukan dua titrasi larutan X yang sama dengan indikator yang sama. Atur ulang sebelum percobaan kedua.':'';
+     return {sample:{nature:document.getElementById('unknownXNature').value,m:TITRATION_MODES['unknown-x'].mAnalyte},records:recordedTitrations,labels:LKPD_QUESTIONS_TEXT,score,total,quiz_labels,quiz_choices,tools:[...selectedToolIds],issue};
+   }
+ };
+ document.addEventListener('DOMContentLoaded', init);
             } else {
                 init();
             }
