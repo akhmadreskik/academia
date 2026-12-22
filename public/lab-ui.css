@@ -1,0 +1,79 @@
+/* Ruang kerja bersama. Kontrol simulasi mempertahankan gaya aslinya. */
+#lab-paper{display:none}
+#lab-guide{position:relative;z-index:3;margin:16px auto;width:min(94%,1200px);scroll-margin-top:90px;border-radius:16px;border:1px solid #cdc4ed;background:#faf9ff;color:#251946;font:15px/1.5 system-ui;text-align:left;box-shadow:0 4px 20px #19112d0a}
+#lab-guide summary,#lab-rubric summary{cursor:pointer;padding:14px 18px;color:#523297;font-weight:700;min-height:48px}
+#lab-guide summary span{float:right;font-size:13px;font-weight:500}
+#lab-guide>div{border-top:1px solid #dfd9f1;padding:18px}
+#lab-guide h2{font:600 21px/1.25 Georgia,serif;color:#211637;margin:0 0 8px}
+#lab-guide p{margin:4px 0 14px;color:#524d68}
+#lab-guide .lab-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#lab-guide label{font:600 14px/1.5 system-ui;color:#251946}
+#lab-guide textarea{display:block;width:100%;box-sizing:border-box;font:400 16px/1.4 system-ui;color:#221739;background:white;border:1px solid #cfc8e4;border-radius:10px;padding:10px;margin:6px 0;resize:vertical}
+#lab-guide button{background:#5c37ae;color:white;font-weight:600;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;margin-left:12px}
+#lab-guide #lab-next{color:#613c99;font-size:14px;margin-top:12px}
+#lab-rubric{border:1px solid #ded7ed;border-radius:12px;padding:8px;margin:10px 0}
+#lab-rubric label{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px}
+#lab-rubric input{width:85px;border:1px solid #cac1de;border-radius:8px;padding:8px}
+#lab-rubric output{display:block;color:#593ab0}
+#lkpdSubmissionDetailBody td,#lkpdSubmissionDetailBody th{padding:10px;border-bottom:1px solid #ded9ee;min-width:75px}
+#academiaLkpdGate[hidden],#lkpdGroupForm.hidden,#lkpdAccessGate.hidden{display:none!important}
+#academiaLkpdGate{background:#f5f6fb;align-items:safe center;overscroll-behavior:contain}
+#academiaLkpdGate .academia-lkpd-gate-card{background:white;color:#211637;max-width:780px;box-shadow:0 12px 52px #2818490f}
+#academiaLkpdGate :is(label,h1,h2){color:#221638}
+#academiaLkpdGate p:not(.academia-lkpd-message){color:#535272}
+#academiaLkpdGate input{font-size:16px;background:#fff;color:#221638;border:1px solid #d4cfe7}
+#academiaLkpdGate button,#lkpdAccessGate button{background:#633ab7;color:white;min-height:46px}
+#academiaLkpdGate .academia-lkpd-number{background:none;color:#6142ab}
+#academiaLkpdGate a{color:#563899;display:inline-block;padding:10px 0;font-weight:600}
+html body .academia-lkpd-topbar{padding-top:calc(10px + env(safe-area-inset-top));background:#25183f}
+html body .academia-lkpd-actionbar{bottom:calc(8px + env(safe-area-inset-bottom))}
+body.lab-screen{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+body.lab-screen #btnOpenTeacher,body.lab-screen #teacherModal{display:none!important}
+body.lab-screen button:focus-visible,body.lab-screen textarea:focus-visible,body.lab-screen input:focus-visible{outline:3px solid #9674f7;outline-offset:2px}
+@media(max-width:740px){
+ #lab-guide .lab-fields{grid-template-columns:1fr}
+ #lab-guide summary span{display:block;float:none;margin-top:4px}
+ #lab-guide button{display:block;margin:10px 0 0;width:100%}
+ #academiaLkpdGate .academia-lkpd-roster{grid-template-columns:1fr}
+ #academiaLkpdGate{padding:calc(14px + env(safe-area-inset-top)) 10px 28px}
+ body.lab-screen :is(button,input:not([type=radio],[type=checkbox],[type=range]),textarea){min-height:44px}
+ body.lab-screen textarea{font-size:16px}
+ body.lab-screen .academia-lkpd-actionbar{width:calc(100% - 16px);right:8px;left:8px;display:flex;flex-wrap:wrap;gap:6px}
+ body.lab-screen .academia-lkpd-actionbar span{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.lab-screen .academia-lkpd-actionbar button{flex:1}
+ body.lab-screen{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@media print{
+ html body.lab-screen>*:not(#lab-paper){display:none!important}
+ body.lab-screen #lab-paper,body.lab-screen #lab-paper *{visibility:visible!important;color:#17172b;background:white;overflow:visible!important}
+ body.lab-screen #lab-paper{display:block!important;font:11pt/1.45 system-ui;text-align:left}
+ #lab-paper h1{font-size:20pt;margin:6pt 0}#lab-paper h2{font-size:14pt;margin:12pt 0 4pt}
+ #lab-paper td,#lab-paper th{font-size:8pt;padding:4pt;border:1px solid #bbb;white-space:normal;overflow-wrap:anywhere}
+ #lab-paper table{width:100%;table-layout:fixed}#lab-paper th:first-child{width:6%}
+ #lab-paper tr,#lab-paper section{break-inside:avoid}
+ #lab-paper p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6pt 0}
+ body.lab-screen{padding:0!important;overflow:visible!important;height:auto!important}
+}
+@media(prefers-reduced-motion:reduce){body.lab-screen *{scroll-behavior:auto!important;transition-duration:0s!important}}
+
+#lab-chart{margin:12px 0;padding:14px;background:white;border:1px solid #d9d3ed;border-radius:12px}
+.lab-bar{display:grid;grid-template-columns:60px 1fr 52px;align-items:center;gap:5px;font-size:13px;font-variant-numeric:tabular-nums}
+.lab-bar i{height:8px;border-radius:6px}
+.lab-bar:last-child{margin-bottom:8px}
+#academiaLkpdGate .academia-lkpd-member{min-width:0}
+#academiaLkpdGate .academia-lkpd-member input{min-width:0}
+#academiaLkpdGate .academia-lkpd-member span{background:none;border:0}
+#lkpdSubmissionDetailBody tr:nth-child(even){background:#f7f6fb}
+#lkpdSubmissionDetailBody th{background:#efeafb;color:#42287d;text-align:left}
+@media(max-width:650px){
+body.lab-screen .academia-lkpd-topbar{position:relative}
+body.lab-screen .academia-lkpd-nav button{font-size:12px}
+body.lab-screen .academia-lkpd-actionbar #academiaLkpdActionState{flex-basis:100%;max-width:100%;font-size:12px;text-align:center}
+body.lab-screen :is(.nav-tab-btn,.stage-nav-btn,.tab-btn){white-space:normal;line-height:1.35;font-size:13px}
+body.lab-screen :is(.tab-view,.stage-view)>*{min-width:0}
+}
+@media print{
+ #lkpdAdminPrintReport table{table-layout:fixed}
+ #lkpdAdminPrintReport td,#lkpdAdminPrintReport th{overflow-wrap:anywhere;white-space:normal}
+ #lkpdAdminPrintReport tr{break-inside:avoid}
+}
