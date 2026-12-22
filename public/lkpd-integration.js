@@ -11,12 +11,11 @@
   };
   const SUPABASE_URL = 'https://fdxzsszqwoturvkxmxas.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_nmHZzscFNlAIpf7PDgLWGg_AWBK9cco';
-  const SESSION_KEY = `academia-lkpd-session-v1:${config.key}`;
+  
   let client = null;
   let access = null;
   let session = null;
   let materialTitle = config.title;
-  let lastAttemptedSubmissionId = null;
 
   if (!config.key) return;
 
@@ -50,7 +49,7 @@
     gate.setAttribute('role', 'dialog');
     gate.setAttribute('aria-modal', 'true');
     gate.setAttribute('aria-labelledby', 'academiaLkpdGateTitle');
-    gate.innerHTML = `<div class="academia-lkpd-gate-card"><span class="academia-lkpd-gate-kicker">ACADEMIA · LKPD Online</span><h1 id="academiaLkpdGateTitle">Mulai ${escapeHtml(config.title)}</h1><p>Masukkan token dari guru dan data tepat enam anggota kelompok. NIS serta nama akan dicocokkan dengan daftar siswa pada kelas tugas.</p><form id="academiaLkpdTokenForm" class="academia-lkpd-gate-form"><label for="academiaLkpdToken">Token akses</label><div class="academia-lkpd-code-row"><input id="academiaLkpdToken" autocomplete="one-time-code" maxlength="24" required placeholder="Masukkan token dari guru"><button id="academiaLkpdCheck" type="submit">Periksa token</button></div><p id="academiaLkpdTokenMessage" class="academia-lkpd-message" aria-live="polite"></p></form><p id="academiaLkpdAccessSummary" class="academia-lkpd-summary" hidden></p><form id="academiaLkpdGroupForm" class="academia-lkpd-roster-wrap" hidden><strong>Anggota kelompok (wajib 6 siswa)</strong><p>Isi NIS dan nama lengkap sesuai Data Siswa ACADEMIA.</p><div id="academiaLkpdMembers" class="academia-lkpd-roster"></div><p id="academiaLkpdGroupMessage" class="academia-lkpd-message" aria-live="polite"></p><button id="academiaLkpdStart" class="academia-lkpd-primary academia-lkpd-submit" type="submit">Validasi enam siswa & buka LKPD</button></form><p class="academia-lkpd-footnote">Jika nama atau NIS tidak cocok, minta guru memeriksa Data Siswa dan kelas pada token.</p></div>`;
+    gate.innerHTML = `<div class="academia-lkpd-gate-card"><a href="./lkpd.html">← Semua LKPD</a><br><span class="academia-lkpd-gate-kicker">ACADEMIA · LKPD Online</span><h1 id="academiaLkpdGateTitle">Mulai ${escapeHtml(config.title)}</h1><p>Masukkan token dari guru dan data tepat enam anggota kelompok. NIS serta nama akan dicocokkan dengan daftar siswa pada kelas tugas.</p><form id="academiaLkpdTokenForm" class="academia-lkpd-gate-form"><label for="academiaLkpdToken">Token akses</label><div class="academia-lkpd-code-row"><input id="academiaLkpdToken" autocomplete="one-time-code" maxlength="24" required placeholder="Masukkan token dari guru"><button id="academiaLkpdCheck" type="submit">Periksa token</button></div><p id="academiaLkpdTokenMessage" class="academia-lkpd-message" aria-live="polite"></p></form><p id="academiaLkpdAccessSummary" class="academia-lkpd-summary" hidden></p><form id="academiaLkpdGroupForm" class="academia-lkpd-roster-wrap" hidden><strong>Anggota kelompok (wajib 6 siswa)</strong><p>Isi NIS dan nama lengkap sesuai Data Siswa ACADEMIA.</p><div id="academiaLkpdMembers" class="academia-lkpd-roster"></div><p id="academiaLkpdGroupMessage" class="academia-lkpd-message" aria-live="polite"></p><button id="academiaLkpdStart" class="academia-lkpd-primary academia-lkpd-submit" type="submit">Validasi enam siswa & buka LKPD</button></form><p class="academia-lkpd-footnote">Jika nama atau NIS tidak cocok, minta guru memeriksa Data Siswa dan kelas pada token.</p></div>`;
     document.body.append(gate);
     document.documentElement.classList.remove('academia-lkpd-booting');
 
@@ -65,15 +64,16 @@
     document.body.append(printHost);
 
     document.getElementById('academiaLkpdMembers').innerHTML = Array.from({length:6}, (_, index) => `<div class="academia-lkpd-member"><span class="academia-lkpd-number">${index + 1}</span><input type="text" data-member-nis="${index}" required autocomplete="off" inputmode="numeric" aria-label="NIS siswa ${index + 1}" placeholder="NIS ${index + 1}"><input type="text" data-member-name="${index}" required autocomplete="name" aria-label="Nama lengkap siswa ${index + 1}" placeholder="Nama lengkap"></div>`).join('');
+    gate.querySelectorAll('input').forEach(el=>{el.oninvalid=()=>el.setCustomValidity('Isi terlebih dahulu');el.oninput=()=>el.setCustomValidity('')});
     lockWorkspace(true);
 
     document.getElementById('academiaLkpdChangeGroup').addEventListener('click', () => {
       if (!confirm('Ganti token atau kelompok? Draf kelompok tersimpan terpisah dan dapat dilanjutkan kembali.')) return;
-      sessionStorage.removeItem(SESSION_KEY);
+
       location.reload();
     });
     document.getElementById('academiaLkpdToken').addEventListener('input', event => {
-      event.target.value = event.target.value.toUpperCase().replace(/[^A-F0-9]/g, '').slice(0, 24);
+      access=null;document.getElementById('academiaLkpdGroupForm').hidden=true;document.getElementById('academiaLkpdAccessSummary').hidden=true;event.target.value = event.target.value.toUpperCase().replace(/[^A-F0-9]/g, '').slice(0, 24);
     });
     document.getElementById('academiaLkpdTokenForm').addEventListener('submit', checkToken);
     document.getElementById('academiaLkpdGroupForm').addEventListener('submit', startGroup);
@@ -87,8 +87,7 @@
           document.getElementById('academiaLkpdSubmit').click();
         }
       }, true);
-      document.addEventListener('input', saveTitrationDraft);
-      document.addEventListener('change', saveTitrationDraft);
+
     }
   }
 
@@ -137,7 +136,7 @@
       const supabase = await ensureClient();
       const {data, error} = await supabase.rpc('get_lkpd_material_access', {p_code: code, p_material_key: config.key});
       if (error) throw error;
-      access = data;
+      if(code!==document.getElementById('academiaLkpdToken').value)return;access = data;
       materialTitle = data.title || config.title;
       document.getElementById('academiaLkpdAccessSummary').innerHTML = `<strong>${escapeHtml(materialTitle)}</strong><br>${escapeHtml(data.subject_name || 'Mapel')} · Kelas ${escapeHtml(data.class_name || '—')}${data.due_at ? ` · Batas ${escapeHtml(new Date(data.due_at).toLocaleString('id-ID'))}` : ''}`;
       document.getElementById('academiaLkpdAccessSummary').hidden = false;
@@ -173,10 +172,9 @@
       const code = document.getElementById('academiaLkpdToken').value.trim().toUpperCase();
       const {data, error} = await supabase.rpc('start_lkpd_material_group', {p_code: code, p_material_key: config.key, p_members: members});
       if (error) throw error;
-      const mustReloadForGroupIsolation = Boolean(lastAttemptedSubmissionId && lastAttemptedSubmissionId !== data.submission_id);
+      if (!data?.submission_id) throw Error('ID kelompok tidak tersedia.');
       session = {code, submissionId:data.submission_id, members:data.members || members, access, materialKey:config.key};
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      if (mustReloadForGroupIsolation) { location.reload(); return; }
+
       openWorkspace();
       gateMessage('academiaLkpdGroupMessage', 'Kelompok tervalidasi.', 'success');
     } catch (error) {
@@ -187,44 +185,15 @@
     }
   }
 
-  function getSavedSession() {
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
-      if (saved?.materialKey === config.key && saved?.code && saved?.submissionId && saved?.members?.length === 6) { lastAttemptedSubmissionId = saved.submissionId; return saved; }
-    } catch {}
-    return null;
-  }
-
-  async function restoreSession() {
-    const saved = getSavedSession();
-    if (!saved) return;
-    try {
-      const supabase = await ensureClient();
-      const {data:accessData, error:accessError} = await supabase.rpc('get_lkpd_material_access', {p_code:saved.code, p_material_key:config.key});
-      if (accessError) throw accessError;
-      const {data:startData, error:startError} = await supabase.rpc('start_lkpd_material_group', {p_code:saved.code, p_material_key:config.key, p_members:saved.members});
-      if (startError) throw startError;
-      if (startData.submission_id !== saved.submissionId) saved.submissionId = startData.submission_id;
-      session = {...saved, access:accessData, members:startData.members || saved.members};
-      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      access = accessData;
-      materialTitle = accessData.title || config.title;
-      openWorkspace();
-    } catch (error) {
-      sessionStorage.removeItem(SESSION_KEY);
-      gateMessage('academiaLkpdTokenMessage', `Sesi sebelumnya tidak aktif. Masukkan kembali token dan enam anggota kelompok. ${error?.message || ''}`.trim(), 'error');
-    }
-  }
-
   function openWorkspace() {
     if (!session) return;
-    lockWorkspace(false);
+    if(!window.LabActivity) throw Error('Simulasi gagal dimuat. Muat ulang halaman.');
     const className = session.access?.class_name || '—';
     const memberNames = session.members.map(member => member.full_name).join(', ');
     const nameField = document.getElementById('studentName');
     const classField = document.getElementById('studentClass');
-    if (nameField) { nameField.value = memberNames; nameField.readOnly = true; nameField.setAttribute('aria-label', 'Enam anggota kelompok tervalidasi'); nameField.dispatchEvent(new Event('input', {bubbles:true})); }
-    if (classField) { classField.value = className; classField.readOnly = true; classField.setAttribute('aria-label', 'Kelas sesuai token'); classField.dispatchEvent(new Event('input', {bubbles:true})); }
+    if (nameField) { nameField.value = memberNames; nameField.readOnly = true; nameField.setAttribute('aria-label', 'Enam anggota kelompok tervalidasi'); }
+    if (classField) { classField.value = className; classField.readOnly = true; classField.setAttribute('aria-label', 'Kelas sesuai token'); }
     const groupTitle = document.getElementById('groupTitleInput');
     const groupClass = document.getElementById('groupClassInput');
     if (groupTitle) { groupTitle.value = `Kelompok ${session.members[0]?.full_name || ''}`; groupTitle.readOnly = true; }
@@ -237,7 +206,17 @@
     }
     document.getElementById('academiaLkpdActionState').textContent = `${memberNames} · ${className}`;
     document.getElementById('academiaLkpdSubmit').disabled = false;
-    document.title = `${materialTitle} | LKPD ACADEMIA`;
+    const adapter=window.LabActivity;
+    if(!config.isTitration) LabStore.id='academia-lkpd-draft:'+config.key+':'+session.submissionId;
+    const host=document.createElement('div');
+    document.querySelector('.academia-lkpd-topbar').after(host);
+    Lab.start(config.key,session.submissionId,host,collectData,d=>{
+      adapter.restore(d);
+      if(config.isTitration && !d.answers)restoreTitrationDraft();
+      for(const a of answerFields())if(d.answers?.[a.id]!=null)document.getElementById(a.id).value=d.answers[a.id];
+    },()=>{});
+    document.getElementById('academiaLkpdActionState').textContent=className+' · 6 anggota';
+    document.getElementById('academiaLkpdActionState').title=memberNames;lockWorkspace(false);
     restoreTitrationDraft();
   }
 
@@ -251,50 +230,32 @@
     });
   }
 
-  function tableRows(tableId) {
-    const body = document.getElementById(tableId);
-    if (!body) return [];
-    return Array.from(body.querySelectorAll('tr')).map(row => Array.from(row.querySelectorAll('th,td')).map(cell => cell.innerText.trim())).filter(cells => cells.length && cells.some(Boolean) && !/\bbelum\b/i.test(cells.join(' ')));
-  }
-
-  function savedState() {
-    if (!config.storageKey) return {};
-    try { return JSON.parse(localStorage.getItem(config.storageKey) || '{}') || {}; } catch { return {}; }
-  }
-
   function selectedQuiz() {
     return Object.fromEntries(Array.from(document.querySelectorAll('input[type="radio"]:checked')).map(input => [input.name || input.id, input.value]));
   }
 
   function collectData() {
-    const state = savedState();
-    const records = config.isTitration ? tableRows('titrationLkpdTableBody') : Object.entries(state.records || {}).map(([id, record]) => ({id, ...record}));
+    const extra=window.LabActivity.read();
+    const labels=Object.fromEntries(answerFields().map((a,i)=>[a.id,extra.labels?.[i]||a.label]));
+
     return {
-      schema_version:1,
+      schema_version:2,
       material_key:config.key,
       answers:Object.fromEntries(answerFields().map(answer => [answer.id, answer.value])),
-      answer_labels:Object.fromEntries(answerFields().map(answer => [answer.id, answer.label])),
-      lab_records:records,
-      quiz_answers:selectedQuiz(),
-      quiz_score_display:document.getElementById('quizScoreNumber')?.innerText?.trim() || document.getElementById('summaryPreLabScore')?.innerText?.trim() || '',
-      practice_date:document.getElementById('practiceDate')?.value || new Date().toISOString().slice(0,10),
-      saved_state:config.isTitration ? {} : state,
+      answer_labels:labels,lab_records:extra.records,quiz_answers:selectedQuiz(),
+      inquiry:Lab.values(),quiz_score_display:extra.score,quizTotal:extra.total,issue:extra.issue,
+      sample:extra.sample,tools:extra.tools,quiz_labels:extra.quiz_labels,quiz_choices:extra.quiz_choices,
+      practice_date:document.getElementById('practiceDate')?.value || new Date().toLocaleDateString('sv-SE'),
+
       submitted_from:location.pathname
     };
   }
 
-  function validateCompletion(data) {
-    const unanswered = answerFields().filter(answer => !answer.value);
-    if (unanswered.length) return `Lengkapi semua 10 jawaban. Jawaban yang belum diisi: ${unanswered.map(item => item.id.replace(config.answerPrefix, '')).join(', ')}.`;
-    if (!Array.isArray(data.lab_records) || data.lab_records.length < 1) return 'Catat sekurang-kurangnya satu percobaan pada simulasi sebelum mengirim LKPD.';
-    return '';
-  }
-
   async function submitMaterial() {
     if (!session) return alert('Token dan kelompok enam siswa harus divalidasi sebelum mengirim.');
-    const data = collectData();
-    const validation = validateCompletion(data);
-    if (validation) return alert(validation);
+    const data = collectData(); delete data.sample; data.lab_records=data.lab_records.map(({batch,...record})=>record);
+    if(!Lab.ready()||document.getElementById('academiaLkpdSubmit').disabled)return;
+
     if (!confirm(`Kirim ${materialTitle} untuk enam anggota kelompok ke guru? Setelah dikirim, guru akan memeriksa dan memasukkan nilai ke Manajemen Nilai.`)) return;
     const button = document.getElementById('academiaLkpdSubmit');
     button.disabled = true;
@@ -309,7 +270,7 @@
         p_material_data:data
       });
       if (error) throw error;
-      button.textContent = 'LKPD Terkirim';
+      Lab.finish(); try{localStorage.removeItem('academia-lkpd-form-draft-'+session.submissionId);localStorage.removeItem('academia-lkpd-draft:'+config.key+':'+session.submissionId)}catch{} button.textContent = 'LKPD Terkirim';
       document.getElementById('academiaLkpdActionState').textContent = 'Terkirim ke guru. Nilai akan muncul setelah diperiksa.';
       alert('LKPD berhasil dikirim. Guru dapat membukanya di menu LKPD dan memasukkan nilai ke komponen Tugas untuk keenam siswa.');
     } catch (error) {
@@ -319,45 +280,7 @@
     }
   }
 
-  function reportTable(headers, rows) {
-    const head = headers?.length ? `<thead><tr>${headers.map(value => `<th>${escapeHtml(value)}</th>`).join('')}</tr></thead>` : '';
-    const body = rows?.length ? rows.map(row => `<tr>${row.map(value => `<td>${escapeHtml(typeof value === 'object' ? JSON.stringify(value) : value)}</td>`).join('')}</tr>`).join('') : `<tr><td>Belum ada percobaan tercatat.</td></tr>`;
-    return `<table>${head}<tbody>${body}</tbody></table>`;
-  }
-
-  function exportPdf() {
-    if (!session) return alert('Masukkan token dan validasi enam siswa terlebih dahulu untuk membuat laporan kelompok.');
-    if (config.isTitration) {
-      const openButton = document.getElementById('btnOpenExitModal');
-      const pdfButton = document.getElementById('btnExportFinalGroupPdf');
-      if (!openButton || !pdfButton) return alert('Tombol laporan Titrasi tidak ditemukan.');
-      openButton.click();
-      window.setTimeout(() => pdfButton.click(), 80);
-      return;
-    }
-    const data = collectData();
-    const group = session.members.map((member,index) => `<li>${index+1}. ${escapeHtml(member.full_name)} <span>(${escapeHtml(member.nis)})</span></li>`).join('');
-    const answers = answerFields().map((answer,index) => `<div class="answer"><strong>${index+1}. ${escapeHtml(answer.label)}</strong><br>${answer.value ? escapeHtml(answer.value).replace(/\n/g,'<br>') : '<em>Belum diisi</em>'}</div>`).join('');
-    const records = Array.isArray(data.lab_records) ? data.lab_records : [];
-    const headers = config.key === 'buffer'
-      ? ['ID','Sistem','Jenis','pH awal','pH + asam','pH + basa','pH pengenceran']
-      : ['ID','Sampel garam','Pengamatan','pH','Sifat larutan'];
-    const recordRows = records.map(record => {
-      if (Array.isArray(record)) return record;
-      return Object.values(record).map(value => typeof value === 'object' ? JSON.stringify(value) : value);
-    });
-    const rosterRows = session.members.map((member,index) => `<li>${index+1}. ${escapeHtml(member.full_name)} (${escapeHtml(member.nis)})</li>`).join('');
-    const quizRows = Object.entries(data.quiz_answers).map(([question,answer]) => [question,answer]);
-    const host = document.getElementById('academiaLkpdPrintReport');
-    host.innerHTML = `<h1>ACADEMIA · ${escapeHtml(materialTitle)}</h1><p>Laporan kelompok LKPD Online</p><div class="report-meta"><div><strong>Kelas:</strong> ${escapeHtml(session.access?.class_name || '—')}</div><div><strong>Mata pelajaran:</strong> ${escapeHtml(session.access?.subject_name || '—')}</div><div><strong>Tanggal:</strong> ${escapeHtml(data.practice_date)}</div><div><strong>Status:</strong> Pratinjau / arsip kelompok</div><div><strong>Waktu ekspor:</strong> ${escapeHtml(new Date().toLocaleString('id-ID'))}</div></div><h2>Anggota kelompok</h2><ol class="members">${rosterRows}</ol><h2>Data praktikum</h2>${reportTable(headers,recordRows)}<h2>Jawaban LKPD</h2>${answers}<h2>Jawaban kuis</h2>${reportTable(['Butir','Jawaban'],quizRows)}<div class="report-foot">ACADEMIA · Simpan sebagai PDF melalui dialog cetak browser. Token akses tidak dicantumkan pada laporan.</div>`;
-    window.print();
-  }
-
-  function saveTitrationDraft() {
-    if (!session || !config.isTitration) return;
-    const answers = Object.fromEntries(Array.from({length:10}, (_, index) => [`t_ans${index+1}`, document.getElementById(`t_ans${index+1}`)?.value || '']));
-    try { localStorage.setItem(`academia-lkpd-form-draft-${session.submissionId}`, JSON.stringify(answers)); } catch {}
-  }
+  function exportPdf(){if(session) Lab.print(materialTitle,session.members,session.access?.class_name)}
 
   function restoreTitrationDraft() {
     if (!session || !config.isTitration) return;
