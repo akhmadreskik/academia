@@ -1,4 +1,4 @@
-const CACHE_NAME = 'academia-static-v46-lab-r2';
+const CACHE_NAME = 'academia-static-v46-covers-r4';
 const OFFLINE_PAGE = './offline.html';
 
 self.addEventListener('install', event => {
@@ -6,7 +6,7 @@ self.addEventListener('install', event => {
     caches.open(CACHE_NAME).then(cache => cache.addAll([
       './',
       './index.html',
-      './academia.css',
+      './academia.css', './studio.css', './studio.js', './sekolah.png',
       './lkpd.html',
       './lkpd-asam-basa.html',
       './lkpd-buffer.html',
