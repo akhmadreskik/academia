@@ -463,7 +463,40 @@
     @media(prefers-reduced-motion:reduce){#loginView .student-submit-cta a,#loginView .login-form .btn.primary{transition:none}}
   </style>
 <link rel="stylesheet" href="./academia.css">
-<link rel="stylesheet" href="./lab-ui.css"><script src="./lab-core.js"></script></head>
+<link rel="stylesheet" href="./lab-ui.css"><script src="./lab-core.js"></script><link rel="stylesheet" href="./studio.css"><style id="academic-covers">
+#appView .lesson-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,31%);align-items:center;gap:8px 22px;padding:clamp(22px,2.6vw,42px);border:1px solid #e3d9fd;border-radius:22px;background:linear-gradient(109deg,#fff 1%,#faf8ff 44%,#eee7ff);margin-bottom:18px;container-type:inline-size}
+#appView .lesson-heading{grid-column:1;grid-row:1;align-self:end;min-width:0}
+#appView .lesson-heading:nth-last-child(2){align-self:center;grid-row:1/3}
+#appView .lesson-heading strong{display:block;color:#65449b;font:700 14px/1.4 Figtree,system-ui,sans-serif}
+#appView .page .lesson-heading h1{font:400 clamp(32px,4.35cqw,60px)/1.1 Gloock,Georgia,serif!important;letter-spacing:-.034em!important;margin:10px 0!important;color:#21193a;overflow-wrap:normal}
+#appView .page .lesson-heading p{display:block!important;color:#5c5875;font-size:16px;line-height:1.5;max-width:580px;margin:0}
+#appView .lesson-art{grid-column:2;grid-row:1/3;justify-self:end;width:100%;max-width:345px;pointer-events:none;overflow:visible}
+#appView .lesson-actions{display:flex;flex-wrap:wrap;gap:9px;align-self:start;grid-column:1;grid-row:2;margin-top:8px;align-items:center}
+#appView .lesson-actions .btn{min-height:44px}
+#appView .lesson-actions .quick-menu-panel{left:0;right:auto;z-index:45}
+#appView .lesson-actions .quick-menu-panel .btn{justify-content:flex-start}
+@media(prefers-reduced-motion:no-preference){#appView .lesson-art{animation:lesson-drift 5s ease-in-out infinite alternate}}
+@keyframes lesson-drift{to{transform:translateY(-5px)}}
+@media(max-width:760px){
+#appView .lesson-cover{padding:18px;gap:10px;grid-template-columns:minmax(0,1fr) 29%;border-radius:17px;margin-bottom:12px}
+#appView .lesson-art{grid-row:1;align-self:center;width:112%;max-width:none}
+#appView .page .lesson-heading h1{font-size:clamp(23px,7.6cqw,32px)!important;margin:6px 0!important}
+#appView .page .lesson-heading p{font-size:13px!important}
+#appView .lesson-heading strong{font-size:12px}
+#appView .lesson-actions{grid-column:1/-1;gap:8px;margin-top:4px}
+#appView .lesson-actions>.btn,#appView .lesson-actions details{flex:auto}
+#appView .lesson-actions .btn{font-size:13px;padding:9px 11px}
+#appView .lesson-actions details summary{justify-content:center}
+#appView #page-students .lesson-actions{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+#appView #page-students .lesson-actions #addStudentBtn{grid-column:1/-1;grid-row:1}
+#appView #page-students .lesson-actions #studentImportMenu{grid-column:1;grid-row:2}
+#appView #page-students .lesson-actions #scanRosterBtn{grid-column:2;grid-row:2}
+#appView #page-students .lesson-actions #studentImportMenu summary{padding-inline:4px;white-space:normal}
+}
+@media(max-width:360px){#appView .lesson-cover{padding:14px;grid-template-columns:minmax(0,1fr) 23%}#appView .lesson-art{width:100%}}
+@media print{#appView .lesson-cover{display:none!important}}
+</style>
+</head>
 <body>
 <div id="loginView" class="login-shell">
   <section class="login-intro" aria-label="Tentang ACADEMIA">
@@ -482,7 +515,7 @@
     </div>
       <div class="login-footnote"><span>✓</span>Data tersusun rapi <span>✓</span>Akses praktis <span>✓</span>Terhubung ke cloud</div>
   </section>
-  <section class="login-panel">
+  <section class="login-panel"><div class="sky" aria-hidden="true"><b></b><i><svg viewBox="0 0 24 10"><path d="M1 2Q8 1 12 8Q15 1 23 2" stroke="currentColor" fill="none"/></svg></i><i><svg viewBox="0 0 24 10"><path d="M1 2Q8 1 12 8Q15 1 23 2" stroke="currentColor" fill="none"/></svg></i><i><svg viewBox="0 0 24 10"><path d="M1 2Q8 1 12 8Q15 1 23 2" stroke="currentColor" fill="none"/></svg></i><em></em><em></em></div>
     <svg class="login-panel-art" viewBox="0 0 520 420" aria-hidden="true" focusable="false">
       <circle cx="260" cy="210" r="176" fill="none" stroke="#F6F1E9" stroke-opacity=".18"/>
       <ellipse cx="260" cy="210" rx="214" ry="118" fill="none" stroke="#E0D3FF" stroke-opacity=".16" transform="rotate(-24 260 210)"/>
@@ -564,7 +597,7 @@
         <div class="nav-section-label mt-2">Bahan Pembelajaran</div>
         <div class="space-y-1">
           <button type="button" class="navbtn" data-page="soal-uh" data-icon="questions" data-label="Bank Soal"></button>
-          <button type="button" class="navbtn" data-page="soal-osn" data-icon="medal" data-label="Soal OSN"></button>
+          <button type="button" class="navbtn" data-page="soal-osn" data-icon="medal" data-label="Olimpiade Kimia"></button>
           <button type="button" class="navbtn" data-page="learning-docs" data-icon="book" data-label="Perangkat Pembelajaran"></button>
           <button type="button" class="navbtn" data-page="interactive" data-icon="game" data-label="Ruang Interaktif"></button>
           <button type="button" class="navbtn" data-page="lkpd" data-icon="book" data-label="LKPD"></button>
@@ -625,7 +658,22 @@
         </section>
 
         <section id="page-students" class="page hidden">
-          <div class="card p-4 md:p-5 mb-4"><div class="flex flex-wrap justify-between items-center gap-3"><div><h1 class="text-xl font-bold">Direktori Siswa</h1><p class="muted text-sm">Pilih kelas untuk menyaring rombongan belajar.</p></div><div class="flex flex-wrap gap-2"><details id="studentImportMenu" class="quick-menu"><summary class="btn soft cursor-pointer">Impor / Template <span aria-hidden="true">⌄</span></summary><div class="quick-menu-panel"><button id="downloadStudentTemplateBtn" class="btn" type="button">Unduh Template Excel</button><button id="importStudentsBtn" class="btn" type="button">Impor dari Excel</button><p class="muted text-xs p-2">Isi satu siswa per baris. NIS, nama lengkap, dan kelas aktif wajib diisi. Baris NIS CONTOH dilewati.</p></div></details><input id="studentsCsvInput" class="hidden" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"><button id="scanRosterBtn" class="btn soft" type="button">Baca Foto</button><button id="addStudentBtn" class="btn primary" type="button">＋ Tambah Siswa</button></div></div><div id="studentClassPills" class="student-class-pills mt-4" role="group" aria-label="Filter kelas"></div><div class="flex flex-wrap items-center justify-between gap-3 mt-1"><label class="field flex items-center gap-2 w-full sm:max-w-sm"><svg class="w-4 h-4 muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="studentSearch" type="search" aria-label="Cari siswa berdasarkan nama, NIS atau NISN" class="w-full border-0 bg-transparent outline-none" placeholder="Cari nama atau NIS…"></label><div class="flex items-center gap-2"><span id="studentResultCount" class="muted text-xs"></span><select id="studentStatusFilter" aria-label="Status siswa" class="field !w-auto"><option value="active">Siswa aktif</option><option value="archived">Diarsipkan</option><option value="">Semua status</option></select></div><select id="studentClassFilter" class="hidden"><option value="">Semua kelas</option></select></div></div>
+          <div class="lesson-cover"><div class="lesson-heading"><strong>Data siswa</strong><h1>Direktori Siswa</h1><p>Pilih kelas atau cari nama siswa untuk melihat data dan statusnya.</p></div><svg class="lesson-art" viewBox="0 0 320 190" aria-hidden="true" focusable="false" style="color:#6844c6" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="paper-students" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9b3ff"/></linearGradient></defs>
+<ellipse cx="165" cy="162" rx="124" ry="12" fill="#463663" opacity=".08"/>
+<g transform="rotate(-11 160 94)" opacity=".21" fill="none" stroke="currentColor"><ellipse cx="160" cy="94" rx="155" ry="77"/><ellipse cx="160" cy="94" rx="140" ry="69"/></g>
+<g fill="currentColor"><circle cx="296" cy="31" r="4"/><circle cx="28" cy="122" r="3"/><path d="M60 28l5 14 12 4-12 4-5 15-4-15-13-4 13-4z"/></g>
+<g transform="translate(43 61) rotate(-6 90 60)">
+<path d="M0 19Q46 5 89 29Q131 5 178 19L194 101Q147 94 92 111Q44 90 -9 100Z" fill="currentColor"/>
+<path d="M6 9Q46 -4 88 24Q128 -5 171 8L185 89Q137 81 91 103Q44 78 -4 90Z" fill="url(#paper-students)" stroke="white" stroke-width="6"/>
+<path d="M88 24L91 103M19 28Q42 22 70 38M18 42Q41 36 70 52M17 56Q41 50 70 66M107 38Q134 22 156 28M107 52Q134 36 157 42" stroke="#a484dd" fill="none"/>
+<path fill="currentColor" d="M32 59l17 2-4 52-8-9-10 7Z"/></g><g transform="rotate(8 222 91)">
+<rect x="156" y="38" width="134" height="110" rx="15" fill="currentColor"/>
+<rect x="160" y="42" width="126" height="98" rx="12" fill="white"/>
+<path d="M165 68V56Q165 47 174 47H272Q281 47 281 56V68Z" fill="url(#paper-students)"/>
+<rect x="207" y="24" width="32" height="31" rx="8" fill="currentColor"/><path d="M216 36h14" stroke="white" stroke-width="5"/>
+<circle cx="193" cy="92" r="13" fill="currentColor"/><path d="M171 125q0-21 22-21t22 21Z" fill="currentColor"/>
+<path d="M228 85h38m-38 13h27m-27 15h33" stroke="currentColor" stroke-width="5"/></g></svg><div class="lesson-actions"><details id="studentImportMenu" class="quick-menu"><summary class="btn soft cursor-pointer">Impor / Template <span aria-hidden="true">⌄</span></summary><div class="quick-menu-panel"><button id="downloadStudentTemplateBtn" class="btn" type="button">Unduh Template Excel</button><button id="importStudentsBtn" class="btn" type="button">Impor dari Excel</button><p class="muted text-xs p-2">Isi satu siswa per baris. NIS, nama lengkap, dan kelas aktif wajib diisi. Baris NIS CONTOH dilewati.</p></div></details><input id="studentsCsvInput" class="hidden" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"><button id="scanRosterBtn" class="btn soft" type="button">Baca Foto</button><button id="addStudentBtn" class="btn primary" type="button">＋ Tambah Siswa</button></div></div><div class="card p-4 md:p-5 mb-4"><div id="studentClassPills" class="student-class-pills" role="group" aria-label="Filter kelas"></div><div class="flex flex-wrap items-center justify-between gap-3 mt-1"><label class="field flex items-center gap-2 w-full sm:max-w-sm"><svg class="w-4 h-4 muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="studentSearch" type="search" aria-label="Cari siswa berdasarkan nama, NIS atau NISN" class="w-full border-0 bg-transparent outline-none" placeholder="Cari nama atau NIS…"></label><div class="flex items-center gap-2"><span id="studentResultCount" class="muted text-xs"></span><select id="studentStatusFilter" aria-label="Status siswa" class="field !w-auto"><option value="active">Siswa aktif</option><option value="archived">Diarsipkan</option><option value="">Semua status</option></select></div><select id="studentClassFilter" class="hidden"><option value="">Semua kelas</option></select></div></div>
           
           
           <p id="studentCsvStatus" class="hidden text-sm mb-3" aria-live="polite"></p>
@@ -636,13 +684,40 @@
         </section>
 
         <section id="page-classes" class="page hidden">
-          <div class="flex flex-wrap justify-between items-center gap-3 mb-4"><div><h1 class="text-2xl font-bold">Manajemen Kelas</h1><p class="muted text-sm">Tambah, ubah nama dan tahun ajaran, atur status, atau hapus kelas yang belum memiliki data terkait.</p></div><button id="addClassBtn" class="btn primary" type="button">＋ Tambah Kelas</button></div>
+          <div class="lesson-cover"><div class="lesson-heading"><strong>Rombongan belajar</strong><h1>Manajemen Kelas</h1><p>Kelola kelas, tahun ajaran, dan mata pelajaran yang aktif.</p></div><svg class="lesson-art" viewBox="0 0 320 190" aria-hidden="true" focusable="false" style="color:#147b86" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="paper-classes" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9b3ff"/></linearGradient></defs>
+<ellipse cx="165" cy="162" rx="124" ry="12" fill="#463663" opacity=".08"/>
+<g transform="rotate(-11 160 94)" opacity=".21" fill="none" stroke="currentColor"><ellipse cx="160" cy="94" rx="155" ry="77"/><ellipse cx="160" cy="94" rx="140" ry="69"/></g>
+<g fill="currentColor"><circle cx="296" cy="31" r="4"/><circle cx="28" cy="122" r="3"/><path d="M60 28l5 14 12 4-12 4-5 15-4-15-13-4 13-4z"/></g>
+<g transform="translate(43 61) rotate(-6 90 60)">
+<path d="M0 19Q46 5 89 29Q131 5 178 19L194 101Q147 94 92 111Q44 90 -9 100Z" fill="currentColor"/>
+<path d="M6 9Q46 -4 88 24Q128 -5 171 8L185 89Q137 81 91 103Q44 78 -4 90Z" fill="url(#paper-classes)" stroke="white" stroke-width="6"/>
+<path d="M88 24L91 103M19 28Q42 22 70 38M18 42Q41 36 70 52M17 56Q41 50 70 66M107 38Q134 22 156 28M107 52Q134 36 157 42" stroke="#a484dd" fill="none"/>
+<path fill="currentColor" d="M32 59l17 2-4 52-8-9-10 7Z"/></g><path d="M160 79V48h117v101H160Z" fill="white"/><path d="M175 79h92v68h-92z" fill="url(#paper-classes)"/>
+<path d="M146 79l73-48 73 48zM149 150h140v9H149z" fill="currentColor"/>
+<path d="M176 84v61m30-61v61m28-61v61m30-61v61" stroke="white" stroke-width="12"/>
+<path d="M176 90v50m30-50v50m28-50v50m30-50v50" stroke="currentColor" stroke-width="4"/>
+<circle cx="219" cy="59" r="12" fill="white"/><path d="M219 52v8l6 3" fill="none" stroke="currentColor" stroke-width="3"/></svg><div class="lesson-actions"><button id="addClassBtn" class="btn primary" type="button">＋ Tambah Kelas</button></div></div>
           <div class="card p-4 overflow-x-auto"><table class="w-full"><thead><tr><th>Kelas</th><th>Tahun Ajaran</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="classesBody"></tbody></table></div>
           <div class="card p-4 mt-4"><div class="flex flex-wrap justify-between items-center gap-3"><div><h2 class="font-bold">Mata Pelajaran</h2><p class="muted text-sm">Klik mapel untuk memilih, lalu gunakan Edit atau Hapus.</p></div><div class="flex flex-wrap gap-2"><button id="addSubjectBtn" class="btn primary" type="button">＋ Tambah Mapel</button><button id="editSubjectBtn" class="btn soft" type="button" disabled>Edit Mapel</button><button id="deleteSubjectBtn" class="btn danger" type="button" disabled>Hapus Mapel</button></div></div><div id="subjectsList" class="mt-3 flex flex-wrap gap-2"></div></div>
         </section>
 
         <section id="page-grades" class="page hidden">
-          <div class="mb-4"><h1 class="text-2xl font-bold">Manajemen Nilai</h1><p class="muted text-sm">Pilih kelas dan mata pelajaran untuk melihat nilai siswa.</p></div>
+          <div class="lesson-cover"><div class="lesson-heading"><strong>Evaluasi belajar</strong><h1>Manajemen Nilai</h1><p>Pilih kelas dan mata pelajaran untuk mengelola komponen dan nilai siswa.</p></div><svg class="lesson-art" viewBox="0 0 320 190" aria-hidden="true" focusable="false" style="color:#6941ba" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="paper-grades" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9b3ff"/></linearGradient></defs>
+<ellipse cx="165" cy="162" rx="124" ry="12" fill="#463663" opacity=".08"/>
+<g transform="rotate(-11 160 94)" opacity=".21" fill="none" stroke="currentColor"><ellipse cx="160" cy="94" rx="155" ry="77"/><ellipse cx="160" cy="94" rx="140" ry="69"/></g>
+<g fill="currentColor"><circle cx="296" cy="31" r="4"/><circle cx="28" cy="122" r="3"/><path d="M60 28l5 14 12 4-12 4-5 15-4-15-13-4 13-4z"/></g>
+<g transform="translate(43 61) rotate(-6 90 60)">
+<path d="M0 19Q46 5 89 29Q131 5 178 19L194 101Q147 94 92 111Q44 90 -9 100Z" fill="currentColor"/>
+<path d="M6 9Q46 -4 88 24Q128 -5 171 8L185 89Q137 81 91 103Q44 78 -4 90Z" fill="url(#paper-grades)" stroke="white" stroke-width="6"/>
+<path d="M88 24L91 103M19 28Q42 22 70 38M18 42Q41 36 70 52M17 56Q41 50 70 66M107 38Q134 22 156 28M107 52Q134 36 157 42" stroke="#a484dd" fill="none"/>
+<path fill="currentColor" d="M32 59l17 2-4 52-8-9-10 7Z"/></g><g transform="rotate(9 224 95)">
+<rect x="168" y="28" width="104" height="134" rx="10" fill="currentColor"/><rect x="174" y="35" width="92" height="119" rx="6" fill="white"/>
+<rect x="198" y="20" width="44" height="25" rx="6" fill="currentColor"/>
+<path d="M190 66h43m-43 15h29m-29 15h38" stroke="#c5adee" stroke-width="6"/>
+<path d="M195 115l10 10 21-21" fill="none" stroke="currentColor" stroke-width="6"/></g>
+<circle cx="262" cy="130" r="29" fill="#ffcb65" stroke="white" stroke-width="5"/><path d="M262 111l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z" fill="white"/></svg></div>
           <div class="card p-4 mb-4 grid md:grid-cols-4 gap-3">
             <label class="academic-filter">Kelas<select id="gradeClass" class="field"></select></label><label class="academic-filter">Mata pelajaran<select id="gradeSubject" class="field"></select></label><label class="academic-filter">Tahun ajaran<input id="gradeYear" class="field" placeholder="Tahun ajaran, contoh 2026/2027" value="2026/2027"></label><label class="academic-filter">Semester<select id="gradeSemester" class="field"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></label>
           </div>
@@ -652,7 +727,21 @@
         </section>
 
         <section id="page-assignments" class="page hidden">
-          <div class="flex flex-wrap justify-between items-center gap-3 mb-4"><div><h1 class="text-2xl font-bold">Pengumpulan Tugas</h1><p class="muted text-sm">Buat tugas, bagikan kode kepada kelas, periksa hasil, lalu simpan nilai ke komponen Tugas.</p></div><button id="createAssignmentBtn" type="button" class="btn primary">＋ Buat Tugas</button></div>
+          <div class="lesson-cover"><div class="lesson-heading"><strong>Tugas kelas</strong><h1>Pengumpulan Tugas</h1><p>Bagikan kode tugas, periksa kiriman siswa, lalu simpan nilainya.</p></div><svg class="lesson-art" viewBox="0 0 320 190" aria-hidden="true" focusable="false" style="color:#375ebb" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="paper-assignments" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9b3ff"/></linearGradient></defs>
+<ellipse cx="165" cy="162" rx="124" ry="12" fill="#463663" opacity=".08"/>
+<g transform="rotate(-11 160 94)" opacity=".21" fill="none" stroke="currentColor"><ellipse cx="160" cy="94" rx="155" ry="77"/><ellipse cx="160" cy="94" rx="140" ry="69"/></g>
+<g fill="currentColor"><circle cx="296" cy="31" r="4"/><circle cx="28" cy="122" r="3"/><path d="M60 28l5 14 12 4-12 4-5 15-4-15-13-4 13-4z"/></g>
+<g transform="translate(43 61) rotate(-6 90 60)">
+<path d="M0 19Q46 5 89 29Q131 5 178 19L194 101Q147 94 92 111Q44 90 -9 100Z" fill="currentColor"/>
+<path d="M6 9Q46 -4 88 24Q128 -5 171 8L185 89Q137 81 91 103Q44 78 -4 90Z" fill="url(#paper-assignments)" stroke="white" stroke-width="6"/>
+<path d="M88 24L91 103M19 28Q42 22 70 38M18 42Q41 36 70 52M17 56Q41 50 70 66M107 38Q134 22 156 28M107 52Q134 36 157 42" stroke="#a484dd" fill="none"/>
+<path fill="currentColor" d="M32 59l17 2-4 52-8-9-10 7Z"/></g><path d="M155 77l66-50 67 50v79H155z" fill="currentColor"/>
+<rect x="173" y="31" width="97" height="106" rx="7" fill="white"/>
+<path d="M190 52h61m-61 13h46m-46 13h34" stroke="#c0bbf1" stroke-width="5"/>
+<path d="M155 77l66 42 67-42v79H155z" fill="url(#paper-assignments)"/>
+<path d="M155 156l66-48 67 48z" fill="currentColor"/>
+<circle cx="271" cy="83" r="26" fill="currentColor" stroke="white" stroke-width="4"/><path d="M271 96V70m-11 11 11-11 11 11" fill="none" stroke="white" stroke-width="5"/></svg><div class="lesson-actions"><button id="createAssignmentBtn" type="button" class="btn primary">＋ Buat Tugas</button></div></div>
           <div class="grid sm:grid-cols-3 gap-3 mb-4"><div class="card p-4"><span class="muted text-xs">Tugas dibuat</span><strong id="assignmentCount" class="block text-2xl mt-1">0</strong></div><div class="card p-4"><span class="muted text-xs">Menunggu diperiksa</span><strong id="submissionPendingCount" class="block text-2xl mt-1">0</strong></div><div class="card p-4"><span class="muted text-xs">Sudah dinilai</span><strong id="submissionGradedCount" class="block text-2xl mt-1">0</strong></div></div>
           <div class="card p-4 md:p-5 mb-4"><div class="flex flex-wrap items-center justify-between gap-3 mb-3"><div><h2 class="font-bold">Daftar Tugas</h2><p class="muted text-xs mt-1">Pilih tugas untuk melihat pengumpulan siswa.</p></div><button id="reloadAssignmentsBtn" class="btn soft" type="button">Muat Ulang</button></div><div id="assignmentTeacherList" class="grid md:grid-cols-2 xl:grid-cols-3 gap-3"><p class="muted text-sm">Memuat tugas…</p></div></div>
           <div id="assignmentSubmissionsPanel" class="card p-4 md:p-5 hidden"><div class="flex flex-wrap items-start justify-between gap-3 mb-4"><div><p class="muted text-xs uppercase tracking-wide">Pengumpulan untuk</p><h2 id="selectedAssignmentTitle" class="font-bold text-lg mt-1"></h2><p id="selectedAssignmentMeta" class="muted text-sm mt-1"></p></div><div class="flex flex-wrap gap-2"><button id="regenerateAssignmentCodeBtn" class="btn soft" type="button">Buat Kode Baru</button><button id="toggleAssignmentOpenBtn" class="btn soft" type="button"></button></div></div><div class="table-wrap"><table class="w-full"><thead><tr><th>NIS</th><th>Nama Siswa</th><th>Dikirim</th><th>Status</th><th>Nilai</th><th>Berkas / Aksi</th></tr></thead><tbody id="assignmentSubmissionsBody"><tr><td colspan="6" class="muted">Pilih tugas untuk memuat pengumpulan.</td></tr></tbody></table></div></div>
@@ -672,8 +761,8 @@
         </section>
 
         <section id="page-soal-osn" class="page hidden">
-          <div class="mb-4"><h1 class="text-2xl font-bold">Kumpulan Soal OSN</h1><p class="muted text-sm">Koleksi soal Olimpiade Sains Nasional dari Google Drive.</p></div>
-          <div class="card p-5"><h2 class="font-bold mb-2">Folder Google Drive</h2><p id="osnDriveStatus" class="muted text-sm">Folder soal OSN sudah dihubungkan. Jika diminta, login ke akun Google yang diberi akses ke folder.</p><a id="osnDriveLink" class="btn primary inline-block mt-4" href="https://drive.google.com/drive/folders/1gaZlJUfDmEdsAa79-nzk_PbCaJ3og3oS?usp=sharing" target="_blank" rel="noopener noreferrer">Buka Kumpulan Soal OSN</a></div>
+          <div class="mb-4"><h1 class="text-2xl font-bold">Olimpiade Kimia</h1><p class="muted text-sm">Koleksi soal Olimpiade Sains Nasional dari Google Drive.</p></div>
+          <div class="card p-5"><h2 class="font-bold mb-2">Folder Google Drive</h2><p id="osnDriveStatus" class="muted text-sm">Folder soal OSN sudah dihubungkan. Jika diminta, login ke akun Google yang diberi akses ke folder.</p><a id="osnDriveLink" class="btn primary inline-block mt-4" href="https://drive.google.com/drive/folders/1gaZlJUfDmEdsAa79-nzk_PbCaJ3og3oS?usp=sharing" target="_blank" rel="noopener noreferrer">Buka Olimpiade Kimia</a></div>
         </section>
 
         <section id="page-learning-docs" class="page hidden">
@@ -692,14 +781,43 @@
         </section>
 
         <section id="page-attendance" class="page hidden">
-          <div class="mb-4"><h1 class="text-2xl font-bold">Absensi Pertemuan Kelas</h1><p class="muted text-sm">Pilih rombongan belajar dan tandai kehadiran dalam satu layar.</p></div>
+          <div class="lesson-cover"><div class="lesson-heading"><strong>Kehadiran siswa</strong><h1>Absensi Pertemuan</h1><p>Pilih kelas dan tanggal pertemuan, lalu tandai kehadiran siswa.</p></div><svg class="lesson-art" viewBox="0 0 320 190" aria-hidden="true" focusable="false" style="color:#087e79" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="paper-attendance" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9b3ff"/></linearGradient></defs>
+<ellipse cx="165" cy="162" rx="124" ry="12" fill="#463663" opacity=".08"/>
+<g transform="rotate(-11 160 94)" opacity=".21" fill="none" stroke="currentColor"><ellipse cx="160" cy="94" rx="155" ry="77"/><ellipse cx="160" cy="94" rx="140" ry="69"/></g>
+<g fill="currentColor"><circle cx="296" cy="31" r="4"/><circle cx="28" cy="122" r="3"/><path d="M60 28l5 14 12 4-12 4-5 15-4-15-13-4 13-4z"/></g>
+<g transform="translate(43 61) rotate(-6 90 60)">
+<path d="M0 19Q46 5 89 29Q131 5 178 19L194 101Q147 94 92 111Q44 90 -9 100Z" fill="currentColor"/>
+<path d="M6 9Q46 -4 88 24Q128 -5 171 8L185 89Q137 81 91 103Q44 78 -4 90Z" fill="url(#paper-attendance)" stroke="white" stroke-width="6"/>
+<path d="M88 24L91 103M19 28Q42 22 70 38M18 42Q41 36 70 52M17 56Q41 50 70 66M107 38Q134 22 156 28M107 52Q134 36 157 42" stroke="#a484dd" fill="none"/>
+<path fill="currentColor" d="M32 59l17 2-4 52-8-9-10 7Z"/></g><g transform="rotate(6 222 92)">
+<rect x="157" y="37" width="128" height="116" rx="14" fill="currentColor"/>
+<rect x="162" y="67" width="118" height="80" rx="8" fill="white"/>
+<path d="M185 27v21m70-21v21" stroke="currentColor" stroke-width="9"/>
+<path d="M180 85h5m18 0h5m18 0h5m18 0h5m-74 21h5m18 0h5m18 0h5m-51 20h5m18 0h5" stroke="#95d4cc" stroke-width="10"/></g>
+<circle cx="260" cy="134" r="31" fill="currentColor" stroke="white" stroke-width="4"/><path d="M245 134l11 11 19-22" fill="none" stroke="white" stroke-width="6"/></svg></div>
           <div class="card p-4 md:p-5 grid sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-4"><label class="text-xs font-bold muted">PILIH KELAS<select id="attendanceClass" class="field mt-1"></select></label><label class="text-xs font-bold muted">MATA PELAJARAN<select id="attendanceSubject" class="field mt-1"></select></label><label class="text-xs font-bold muted">TANGGAL PERTEMUAN<input id="attendanceDate" type="date" class="field mt-1"></label><label class="text-xs font-bold muted">PERTEMUAN KE<input id="meetingNumber" type="number" min="1" value="1" class="field mt-1" placeholder="Pertemuan ke"></label></div>
           <div class="card p-4 md:p-5"><div class="attendance-recap mb-4"><strong class="mr-1 text-sm">Rekap Sesi:</strong><span class="attendance-recap-chip attendance-recap-present">Hadir: <b id="attendanceCountPresent">0</b></span><span class="attendance-recap-chip attendance-recap-sick">Sakit: <b id="attendanceCountSick">0</b></span><span class="attendance-recap-chip attendance-recap-permission">Izin: <b id="attendanceCountPermission">0</b></span><span class="attendance-recap-chip attendance-recap-absent">Alpa: <b id="attendanceCountAbsent">0</b></span><div class="ml-auto flex flex-wrap gap-2"><button id="markAllPresentBtn" type="button" class="btn soft">✓ Tandai Semua Hadir</button><button id="cancelAttendanceEditBtn" class="btn soft hidden" type="button">Batal Edit</button><button id="saveAttendanceBtn" class="btn primary" type="button">Simpan Absensi</button></div></div><div class="flex items-center justify-between gap-3 mb-3"><div><h2 class="font-bold">Daftar Kehadiran</h2><p class="muted text-xs mt-1">Pilih status siswa sekali sentuh, lalu simpan sesi.</p></div></div><div class="table-wrap"><table class="w-full"><thead><tr><th>No</th><th>NIS</th><th>Nama Siswa</th><th>Status Kehadiran (1-klik)</th><th>Catatan</th></tr></thead><tbody id="attendanceBody"></tbody></table></div></div>
           <div class="card p-4 mt-4"><div class="mb-3"><h2 class="font-bold">Riwayat Sesi Absensi</h2><p class="muted text-sm">Edit untuk memuat kembali sesi ke formulir, atau hapus satu sesi beserta data kehadirannya.</p></div><div class="table-wrap"><table class="w-full"><thead><tr><th>Kelas</th><th>Mata Pelajaran</th><th>Tanggal</th><th>Pertemuan</th><th>Aksi</th></tr></thead><tbody id="attendanceSessionsBody"><tr><td colspan="5" class="muted">Memuat riwayat absensi…</td></tr></tbody></table></div></div>
         </section>
 
         <section id="page-reports" class="page hidden">
-          <div class="mb-4"><h1 class="text-2xl font-bold">Laporan Akademik</h1><p class="muted text-sm">Pilih periode untuk membuat rekap nilai kelas.</p></div>
+          <div class="lesson-cover"><div class="lesson-heading"><strong>Rekap hasil belajar</strong><h1>Laporan Akademik</h1><p>Pilih kelas, mata pelajaran, dan periode untuk membuat rekap nilai.</p></div><svg class="lesson-art" viewBox="0 0 320 190" aria-hidden="true" focusable="false" style="color:#6541b8" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="paper-reports" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9b3ff"/></linearGradient></defs>
+<ellipse cx="165" cy="162" rx="124" ry="12" fill="#463663" opacity=".08"/>
+<g transform="rotate(-11 160 94)" opacity=".21" fill="none" stroke="currentColor"><ellipse cx="160" cy="94" rx="155" ry="77"/><ellipse cx="160" cy="94" rx="140" ry="69"/></g>
+<g fill="currentColor"><circle cx="296" cy="31" r="4"/><circle cx="28" cy="122" r="3"/><path d="M60 28l5 14 12 4-12 4-5 15-4-15-13-4 13-4z"/></g>
+<g transform="translate(43 61) rotate(-6 90 60)">
+<path d="M0 19Q46 5 89 29Q131 5 178 19L194 101Q147 94 92 111Q44 90 -9 100Z" fill="currentColor"/>
+<path d="M6 9Q46 -4 88 24Q128 -5 171 8L185 89Q137 81 91 103Q44 78 -4 90Z" fill="url(#paper-reports)" stroke="white" stroke-width="6"/>
+<path d="M88 24L91 103M19 28Q42 22 70 38M18 42Q41 36 70 52M17 56Q41 50 70 66M107 38Q134 22 156 28M107 52Q134 36 157 42" stroke="#a484dd" fill="none"/>
+<path fill="currentColor" d="M32 59l17 2-4 52-8-9-10 7Z"/></g><g transform="rotate(7 218 98)">
+<path d="M164 28h88l26 25v108H164z" fill="white" stroke="currentColor" stroke-width="5"/>
+<path d="M249 29v28h27" fill="url(#paper-reports)"/>
+<path d="M181 48h44m-44 13h31" stroke="#c3afea" stroke-width="5"/>
+<path d="M187 136v-24m26 24V97m26 39V86" stroke="currentColor" stroke-width="14" stroke-linecap="butt"/>
+<path d="M181 99l24-20 15 3 23-18" stroke="#0c9686" fill="none" stroke-width="4"/></g>
+<circle cx="263" cy="131" r="29" stroke="white" stroke-width="4" fill="#9c79ea"/><path d="M263 131V104a27 27 0 0 1 27 27Z" fill="#ffcf76"/></svg></div>
           <div class="card p-4 flex flex-wrap gap-3"><label class="academic-filter">Kelas laporan<select id="reportClass" class="field max-w-xs"></select></label><label class="academic-filter">Mata pelajaran laporan<select id="reportSubject" class="field max-w-xs"></select></label><label class="academic-filter">Tahun ajaran<input class="field" id="reportYear" required></label><label class="academic-filter">Semester<select class="field" id="reportSemester"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></label><button id="generateReportBtn" class="btn primary">Buat Laporan</button><button id="printReportBtn" class="btn soft">Cetak / PDF</button><button id="exportReportBtn" class="btn soft">Ekspor CSV</button></div>
           <div id="reportResult" class="card p-4 mt-4 overflow-x-auto">Pilih kelas dan mata pelajaran, lalu buat laporan.</div>
         </section>
@@ -835,6 +953,7 @@ document.getElementById('loginForm')?.addEventListener('submit',event=>{
 },true);
 </script>
 
+<script src="./studio.js"></script>
 <script>
 const SUPABASE_URL = "https://fdxzsszqwoturvkxmxas.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nmHZzscFNlAIpf7PDgLWGg_AWBK9cco";
@@ -844,6 +963,7 @@ const $ = id => document.getElementById(id);
 let currentUser=null, profile=null, students=[], classes=[], subjects=[], components=[], interactiveTopics=[], activeInteractiveTopicId=null, gradeLedgerRows=[], attendanceSessions=[], editingAttendanceSessionId=null, currentPage='dashboard', realtimeChannel=null, lastReport=[], rosterPhotoUrl=null, editingComponentId=null, selectedSubjectId=null, deferredInstallPrompt=null, assignmentRows=[], assignmentSubmissionRows=[], selectedAssignmentId=null, editingAssignmentId=null, publicAssignmentPreview=null, lastGeneratedAssignmentCode='', lkpdTaskRows=[], lkpdSubmissionRows=[], selectedLkpdTaskId=null, selectedLkpdGradeSubmissionId=null, lkpdComponentRows=[], lkpdShareUrl='', lkpdLastCreatedCode='';
 function withTimeout(task,milliseconds,message){let timer;return Promise.race([Promise.resolve(task),new Promise((_,reject)=>{timer=window.setTimeout(()=>reject(new Error(message)),milliseconds);})]).finally(()=>window.clearTimeout(timer));}
 function transitionAuthView(showApp){
+  if(!showApp)window.AcademiaStudio?.reset();
   const target=showApp?$('appView'):$('loginView'),reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const update=()=>{if(showApp){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');}else{$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');if($('recoveryDialog')?.open)$('recoveryDialog').close();}};
   update();window.scrollTo({top:0,behavior:"instant"});if(!reduced){target.classList.add('app-entering');window.setTimeout(()=>target.classList.remove('app-entering'),320);}
@@ -992,7 +1112,7 @@ function showPage(page){
     closeHeaderPopovers();if(currentPage!==page)window.scrollTo({top:0,behavior:'instant'});currentPage=page;
     document.querySelectorAll('.page').forEach(section=>section.classList.add('hidden'));
     $('page-'+page)?.classList.remove('hidden');
-    const pageLabels={dashboard:'Ringkasan',students:'Data Siswa',classes:'Manajemen Kelas',grades:'Manajemen Nilai',assignments:'Pengumpulan Tugas',lkpd:'LKPD','soal-uh':'Bank Soal','soal-osn':'Kumpulan Soal OSN','learning-docs':'Perangkat Pembelajaran',interactive:'Ruang Interaktif',attendance:'Absensi Pertemuan',reports:'Laporan Akademik',notifications:'Notifikasi',audit:'Audit Trail'};
+    const pageLabels={dashboard:'Ringkasan',students:'Data Siswa',classes:'Manajemen Kelas',grades:'Manajemen Nilai',assignments:'Pengumpulan Tugas',lkpd:'LKPD','soal-uh':'Bank Soal','soal-osn':'Olimpiade Kimia','learning-docs':'Perangkat Pembelajaran',interactive:'Ruang Interaktif',attendance:'Absensi Pertemuan',reports:'Laporan Akademik',notifications:'Notifikasi',audit:'Audit Trail'};
     $('breadcrumbPage').textContent=pageLabels[page]||page;
     $('pageTitle').textContent=page==='dashboard'?'Ringkasan Akademik':pageLabels[page]||page;
     document.querySelectorAll('.navbtn[data-page]').forEach(button=>{const active=button.dataset.page===page;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
@@ -1004,6 +1124,7 @@ function showPage(page){
     if(page==='assignments')loadTeacherAssignments();
     if(page==='lkpd')loadLkpdManager();
     if(page==='interactive')loadInteractiveTopics();
+    window.AcademiaStudio?.mount(page);
     if(page==='attendance'){prepareAttendance();loadAttendanceSessions();}
     if(page==='notifications')loadNotifications();
     if(page==='reports'){ $('reportYear').value=$('gradeYear').value; $('reportSemester').value=$('gradeSemester').value;resetReport(); }
