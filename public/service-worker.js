@@ -1,4 +1,4 @@
-const CACHE_NAME = 'academia-static-v46-covers-r4';
+const CACHE_NAME = 'academia-static-v46-schedule-r5';
 const OFFLINE_PAGE = './offline.html';
 
 self.addEventListener('install', event => {
@@ -49,11 +49,3 @@ self.addEventListener('fetch', event => {
           const copy = response.clone();
           return caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(()=>{}).then(()=>response);
         }
-        return response;
-      }).catch(() => caches.match(request))
-    );
-  }
-});
-
-
-
