@@ -1,0 +1,124 @@
+/* ACADEMIA V46 / R3 */
+#loginView .login-panel{background:#564177 url(sekolah.png) center bottom/cover no-repeat;justify-content:flex-start;gap:12px;padding:clamp(26px,6vh,78px) 5% clamp(185px,25vh,350px)}
+#loginView .login-panel:before{inset:0;width:auto;aspect-ratio:auto;border:none;box-shadow:none;border-radius:0;background:linear-gradient(90deg,#302345bd,transparent 23%)}
+#loginView .login-panel:after{background:radial-gradient(ellipse at 46% 58%,#ffb85b45,transparent 47%)}
+#loginView .login-panel-art{display:none}
+#loginView .login-form.card,#loginView .student-submit-cta{width:min(100%,clamp(410px,28vw,520px));background:#211932ed;backdrop-filter:blur(9px)}
+#loginView .login-form.card{padding:clamp(20px,1.65vw,34px)}
+#loginView .login-form-heading{margin-top:12px;font-size:clamp(28px,2.18vw,42px)}
+#loginView .login-form-subtitle{margin:.35rem 0 1rem;font-size:13px}
+#loginView .login-input-row{min-height:44px}
+#loginView .login-input-row input{height:38px}
+#loginView .login-options{margin:5px 0 8px}
+#loginView .login-label{margin:7px 0 5px}
+#loginView .login-form-divider{margin:14px 0 10px}
+#loginView .login-secure-note{margin-top:10px}
+#loginError:empty{display:none}
+#loginView .student-submit-cta{padding:13px 16px;gap:10px}
+#loginView .student-submit-cta a{min-height:44px}
+#loginView .sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;top:45%;left:0;color:#302442;width:18px}
+.sky i:nth-child(2){top:43%;margin-left:28px}
+.sky i:nth-child(3){top:46%;margin-left:52px}
+.sky b{position:absolute;width:55%;height:10%;background:radial-gradient(ellipse,#ffe8fc40,transparent 70%);top:20%;right:-10%}
+.sky em{position:absolute;left:6%;top:0;width:7px;height:12px;background:#bf8de4;border-radius:80% 10% 70% 20%;opacity:0}
+.sky em:last-child{left:92%;animation-delay:-6s}
+@media(min-width:901px){
+#loginView.login-shell{grid-template-columns:52fr 48fr}
+#loginView .login-intro{padding:3.5vw 4.2vw;background:radial-gradient(ellipse at 12% 86%,#493274,transparent 50%),linear-gradient(105deg,#161226,#302345)}
+#loginView .login-panel:before{background:linear-gradient(90deg,#302345,transparent 16%)}
+#loginView .login-art{height:clamp(184px,16vw,298px)}
+}
+@media(max-width:700px){
+#loginView.login-shell .login-panel{padding:25px 15px 185px;background-position:center bottom;background-size:100% auto;background-color:#312246}
+#loginView .login-panel:before{background:linear-gradient(#211735,transparent 65%)}
+#loginView .login-input-row input{font-size:16px}
+}
+.studio{--ink:#201939;--dim:#605d79;--purple:#633cc3;color:var(--ink);font-size:15px;line-height:1.5;container-type:inline-size;margin-bottom:24px;overflow-wrap:anywhere}
+.studio *{box-sizing:border-box}
+.studio :is(button,a,input,select,textarea){font:inherit;min-width:0;max-width:100%}
+.studio :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ded9ef;background:#fff;color:#4f349a;padding:9px 15px;min-height:44px;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .18s,transform .18s}
+.studio button:disabled{opacity:.55;cursor:wait}
+.studio .solid{background:#6641c7;color:white;border-color:#6641c7}
+.studio .danger{color:#ad2645}
+.studio :is(button,a):hover{transform:translateY(-2px);box-shadow:0 5px 15px #31215110;border-color:#9779ea}
+.studio :focus-visible{outline:3px solid #976ae6;outline-offset:2px}
+.studio :is(input,textarea,select){background:white;border:1px solid #dcd8ed;border-radius:11px;color:var(--ink);min-height:44px;padding:9px 12px}
+.studio h2,.studio h3{color:var(--ink);line-height:1.25;margin:0;font-weight:760;font-size:20px}
+.studio [data-list]{scroll-margin-top:100px}
+.studio .period select{width:auto}
+.studio .bar .over{margin:10px 0}
+.studio>.bar:first-child{margin-bottom:14px}
+.studio .tile{height:100%}
+.studio .cover>div{min-width:0}
+#loginView .login-form.card .login-input-row{padding-block:0}
+#loginView .login-form.card .login-input-row input{min-height:40px}
+#loginView .login-panel .student-submit-cta a{min-height:44px}
+@media(min-width:901px){
+#loginView .login-panel{padding-top:clamp(24px,4vh,66px);padding-bottom:clamp(142px,21vh,315px)}
+#loginView .login-form.card{padding-block:18px}
+#loginView .login-form.card .login-form-heading{margin-top:10px}
+#loginView .login-form.card .login-secure-note{margin-top:6px}
+#loginView .login-form.card .login-options{margin:3px 0 5px}
+#loginView .login-form.card .login-form-subtitle{margin-bottom:10px}
+#loginView .login-footnote{display:none}
+}
+.studio p,.studio small{margin:4px 0;color:var(--dim);font-size:14px;white-space:pre-line}
+.studio .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.studio .spread{justify-content:space-between}
+.studio .over{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#70579d;margin:24px 0 13px}
+.studio>.over:first-child{margin-top:0}
+.studio .cover{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:clamp(20px,3cqw,45px);border-radius:22px;background:linear-gradient(110deg,#fff,#eee6ff);border:1px solid #e1d8fc;overflow:hidden}
+.studio .cover h2{font:400 clamp(32px,4.35cqw,62px)/1.1 Gloock,Georgia,serif;letter-spacing:-.036em;margin:10px 0}
+.studio .cover p{max-width:540px;margin-bottom:18px;font-size:16px}
+.studio .cover>svg{width:32%;max-width:370px;flex:none;overflow:visible}
+.studio .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.studio .tile,.studio .box{border:1px solid #e2dfec;border-radius:17px;padding:clamp(16px,2cqw,26px);background:white;text-align:left;min-width:0}
+.studio .box{margin:16px 0}
+.studio .tile{display:block;position:relative;color:var(--ink);font-size:17px;line-height:1.3}
+.studio .tile small{display:block;font-weight:400;margin-top:6px}
+.studio .tile:after{content:'↗';position:absolute;top:18px;right:18px;color:var(--purple)}
+.studio .glyph{display:grid;place-items:center;color:var(--purple);background:#f1ebff;width:42px;height:42px;border-radius:12px;margin-bottom:15px;font-size:16px;font-weight:750}
+.studio .glyph svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.studio .line{border-top:1px solid #edeaf5;padding:14px 0;margin-top:10px}
+.studio .line>div:first-child{flex:1 1 230px;min-width:0}
+.studio .meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:14px;margin-top:18px}
+.studio progress{width:100%;height:10px;accent-color:#7248cd;border-radius:9px;overflow:hidden}
+.studio progress::-webkit-progress-bar{background:#ede9fa}
+.studio progress::-webkit-progress-value{background:#7853d6}
+.studio .notice{background:#fff7e6;color:#83421c;border-radius:12px;padding:12px;margin:14px 0}
+dialog.studio{width:min(690px,95vw);max-height:90dvh;border:0;border-radius:20px;padding:0;margin:auto;background:#fff;overscroll-behavior:contain}
+dialog.studio::backdrop{background:#140d2d88}
+dialog.studio>form,dialog.studio>div{padding:24px}
+.studio .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.studio label{display:grid;gap:6px;font-size:14px;font-weight:650}
+.studio label:has(textarea),.studio label.wide{grid-column:1/-1}
+.studio .chart{width:min(100%,340px);margin:auto;display:block}
+@container(max-width:720px){
+.studio .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.studio .tile{font-size:15px;padding:14px}
+.studio .tile small{font-size:12px}
+.studio .cover{position:relative;isolation:isolate;display:block}
+.studio .cover h2{max-width:74%;font-size:29px}
+.studio .cover p{max-width:70%;font-size:14px}
+.studio .cover>svg{position:absolute;width:38%;right:-4%;top:18%;z-index:-1}
+.studio .fields{grid-template-columns:1fr}
+.studio :is(input,select,textarea){font-size:16px;width:100%}
+.studio .bar{gap:7px}
+.studio .bar :is(button,a){padding:9px 11px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+#loginView .login-panel:after{animation:rGlow 7s ease-in-out infinite alternate}
+.sky b{animation:rCloud 20s ease-in-out infinite alternate}
+.sky i{animation:rFly 28s linear infinite}
+.sky em{animation:rFall 13s linear infinite}
+#loginView .login-form.card,#loginView .student-submit-cta,.studio .box{animation:rOpen .25s ease-out}
+.studio .cover>svg{animation:rFloat 5s ease-in-out alternate infinite}
+}
+@keyframes rFloat{to{transform:translateY(-6px)}}
+@keyframes rGlow{from{opacity:.1}to{opacity:.85}}
+@keyframes rOpen{from{opacity:0;transform:translateY(7px)}}
+@keyframes rCloud{to{transform:translateX(-135%)}}
+@keyframes rFly{from{transform:translate(-100px,0)}to{transform:translate(60vw,-100px)}}
+@keyframes rFall{0%{transform:translateY(-20px)}15%,70%{opacity:.8}100%{transform:translate(32px,90vh) rotate(430deg);opacity:0}}
+@media print{body:has(dialog.studio[open])>*:not(dialog.studio){display:none!important}dialog.studio[open]{position:static;max-height:none;width:100%;overflow:visible}dialog.studio button{display:none!important}}
